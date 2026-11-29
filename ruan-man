@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruan 5 Anos</title>
+  <meta name="description" content="Clique aqui para abrir! • crispoparte.com.br">
+
+  <!-- PRÉVIA DO LINK (WHATSAPP / INSTAGRAM / FACEBOOK) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="crispoparte.com.br">
+  <meta property="og:url" content="https://crispoparte.com.br/ruan-man">
+  <meta property="og:title" content="Ruan 5 Anos">
+  <meta property="og:description" content="Clique aqui para abrir! • crispoparte.com.br">
+  <meta property="og:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1795985123/minha-arte_j3sjqs.png">
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1795985123/minha-arte_j3sjqs.png">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ruan 5 Anos">
+  <meta name="twitter:description" content="Clique aqui para abrir! • crispoparte.com.br">
+  <meta name="twitter:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1795985123/minha-arte_j3sjqs.png">
+
+  <!-- REDIRECIONAMENTO INSTANTÂNEO PARA A PÁGINA DO APLICATIVO -->
+  <meta http-equiv="refresh" content="0; url=https://crispoparte.pages.dev/ruan-man">
+  <script>window.location.replace("https://crispoparte.pages.dev/ruan-man");</script>
+</head>
+<body style="margin:0;background:#000;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100dvh;">
+  <p>Abrindo convite...</p>
+</body>
+</html>
