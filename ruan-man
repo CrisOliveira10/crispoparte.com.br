@@ -1,31 +1,76 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Ruan 5 Anos</title>
-  <meta name="description" content="Clique aqui para abrir! • crispoparte.com.br">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite do Ruan-Man | Você foi convidado!</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body {
+    background: #0a0a1a;
+    color: white;
+    text-align: center;
+    padding: 20px 15px 40px;
+    background-image: radial-gradient(circle at 50% 0%, #1a1a3a 0%, #0a0a1a 70%);
+  }
+  .topo { margin: 15px 0 10px; font-size: 13px; letter-spacing: 2px; color: #ffcc00; font-weight: bold; text-transform: uppercase; }
+  h1 { font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+  h1 span { color: #e62429; }
+  p.sub { color: #ccc; font-size: 15px; line-height: 1.5; max-width: 420px; margin: 0 auto 20px; }
+  
+  .previa {
+    max-width: 420px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid #e62429;
+    box-shadow: 0 10px 40px rgba(230,36,41,0.4);
+  }
+  .previa img { width: 100%; display: block; }
 
-  <!-- PRÉVIA DO LINK (WHATSAPP / INSTAGRAM / FACEBOOK) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="crispoparte.com.br">
-  <meta property="og:url" content="https://crispoparte.com.br/ruan-man">
-  <meta property="og:title" content="Ruan 5 Anos">
-  <meta property="og:description" content="Clique aqui para abrir! • crispoparte.com.br">
-  <meta property="og:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1795985123/minha-arte_j3sjqs.png">
-  <meta property="og:image:secure_url" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1795985123/minha-arte_j3sjqs.png">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
+  .seta { font-size: 28px; margin: 18px 0 5px; animation: pula 1s infinite; }
+  @keyframes pula { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ruan 5 Anos">
-  <meta name="twitter:description" content="Clique aqui para abrir! • crispoparte.com.br">
-  <meta name="twitter:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1795985123/minha-arte_j3sjqs.png">
-
-  <!-- REDIRECIONAMENTO INSTANTÂNEO PARA A PÁGINA DO APLICATIVO -->
-  <meta http-equiv="refresh" content="0; url=https://crispoparte.pages.dev/ruan-man">
-  <script>window.location.replace("https://crispoparte.pages.dev/ruan-man");</script>
+  .btn {
+    display: block;
+    max-width: 420px;
+    margin: 10px auto;
+    background: #e62429;
+    color: white;
+    text-decoration: none;
+    padding: 18px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(230,36,41,0.5);
+  }
+  .btn small { display: block; font-size: 12px; font-weight: normal; margin-top: 4px; opacity: 0.9; }
+  .aviso { font-size: 12px; color: #888; margin-top: 15px; }
+</style>
 </head>
-<body style="margin:0;background:#000;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100dvh;">
-  <p>Abrindo convite...</p>
+<body>
+
+  <div class="topo">🕷️ Você recebeu um convite especial</div>
+
+  <h1>Seja bem-vindo à<br>festa do <span>RUAN-MAN!</span></h1>
+  
+  <p class="sub">
+    O nosso pequeno herói preparou uma surpresa pra você.<br>
+    Dá uma espiadinha na prévia do convite aqui embaixo e depois clique no botão para abrir o convite completo com todas as informações da festa!
+  </p>
+
+  <div class="previa">
+    <img src="https://res.cloudinary.com/dtshawz5x/image/upload/v1796068609/minha-arte_1_azggle.png" alt="Prévia do Convite do Ruan-Man">
+  </div>
+
+  <div class="seta">👇</div>
+
+  <a class="btn" href="https://crispoparte.pages.dev/ruan-man" target="_blank">
+    🕷️ ABRIR CONVITE COMPLETO
+    <small>Toque aqui para ver local, data e confirmar presença</small>
+  </a>
+
+  <p class="aviso">crispoparte.com.br • Feito com carinho pela Cris Pop Arte</p>
+
 </body>
 </html>
