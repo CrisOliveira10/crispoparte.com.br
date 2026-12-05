@@ -55,7 +55,7 @@
     .zoom-progress-fill { animation: zoomCountdownBar 4.5s linear forwards; }
   </style>
 </head>
-<body class="relative min-h-screen">
+<body id="inicio" class="relative min-h-screen">
   <!-- Video / Photo / Theme Backdrop -->
   <div class="fixed inset-0 w-screen h-screen z-0 overflow-hidden theme-backdrop pointer-events-none">
     <video id="bg-video" autoplay loop muted playsinline preload="auto" class="w-full h-full object-cover opacity-0 transition-opacity duration-700"></video>
@@ -296,7 +296,7 @@
         <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-5">
           <div>
             <label for="rsvp-name" class="block text-xs uppercase tracking-wider font-bold mb-1.5" style="color:#0A4652;">Seu Nome Completo *</label>
-            <input type="text" id="rsvp-name" required placeholder="Ex: Mariana Silva e Família" class="w-full px-4 py-3.5 rounded-2xl bg-white/85 border border-black/15 text-slate-900 text-sm font-medium focus:outline-none" />
+            <input type="text" id="rsvp-name" required placeholder="Ex: Cris Oliveira" class="w-full px-4 py-3.5 rounded-2xl bg-white/85 border border-black/15 text-slate-900 text-sm font-medium focus:outline-none" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="cursor-pointer">
@@ -312,29 +312,48 @@
               </div>
             </label>
           </div>
-          <div id="age-counters-wrapper" class="space-y-3 bg-white/70 p-5 rounded-2xl border border-black/10">
-            <div class="flex items-center justify-between py-1.5 border-b border-black/10">
-              <span class="text-sm font-bold" style="color:#0A4652;">Adultos (+12 anos)</span>
-              <div class="flex items-center gap-3">
-                <button type="button" onclick="updateAgeCount('adults', -1)" class="w-8 h-8 rounded-xl text-white font-bold" style="background:#0A4652;">-</button>
-                <span id="count-adults" class="w-6 text-center font-bold" style="color:#0A4652;">1</span>
-                <button type="button" onclick="updateAgeCount('adults', 1)" class="w-8 h-8 rounded-xl text-white font-bold" style="background:#0A4652;">+</button>
+          <div id="age-counters-wrapper" class="space-y-4 bg-white/70 p-4 sm:p-5 rounded-2xl border border-black/10">
+            <!-- Acompanhantes Dinâmicos -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-black/10">
+              <div>
+                <p class="text-xs sm:text-sm font-bold" style="color:#0A4652;">Acompanhantes</p>
+                <p class="text-[11px] opacity-75" style="color:#0A4652;">Você já está contado(a) automaticamente como 1 adulto.</p>
               </div>
+              <button
+                type="button"
+                onclick="addCompanion()"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold text-white shadow-sm flex items-center gap-1.5 transition-transform hover:scale-[1.02]"
+                style="background:#0A4652;"
+              >
+                <i class="fa-solid fa-user-plus" style="color:#B68D36;"></i> + Add Acompanhante
+              </button>
             </div>
-            <div class="flex items-center justify-between py-1.5 border-b border-black/10">
-              <span class="text-sm font-bold" style="color:#0A4652;">Crianças (6 a 12 anos)</span>
-              <div class="flex items-center gap-3">
-                <button type="button" onclick="updateAgeCount('kids6to12', -1)" class="w-8 h-8 rounded-xl text-white font-bold" style="background:#0A4652;">-</button>
-                <span id="count-kids6to12" class="w-6 text-center font-bold" style="color:#0A4652;">0</span>
-                <button type="button" onclick="updateAgeCount('kids6to12', 1)" class="w-8 h-8 rounded-xl text-white font-bold" style="background:#0A4652;">+</button>
+
+            <div id="companions-list" class="space-y-2.5">
+              <p class="text-xs italic opacity-70 text-center py-1" style="color:#0A4652;">Nenhum acompanhante adicionado (apenas você).</p>
+            </div>
+
+            <!-- Resumo da Soma Automática por Classificação -->
+            <div class="pt-3 border-t border-black/10 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] uppercase tracking-wider font-bold opacity-80" style="color:#0A4652;">Soma Automática</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold text-white" style="background:#0A4652;">
+                  Total: <span id="count-total" style="color:#B68D36;">1</span> pessoa(s)
+                </span>
               </div>
-            </div>
-            <div class="flex items-center justify-between py-1.5">
-              <span class="text-sm font-bold" style="color:#0A4652;">Crianças (0 a 5 anos)</span>
-              <div class="flex items-center gap-3">
-                <button type="button" onclick="updateAgeCount('kids0to5', -1)" class="w-8 h-8 rounded-xl text-white font-bold" style="background:#0A4652;">-</button>
-                <span id="count-kids0to5" class="w-6 text-center font-bold" style="color:#0A4652;">0</span>
-                <button type="button" onclick="updateAgeCount('kids0to5', 1)" class="w-8 h-8 rounded-xl text-white font-bold" style="background:#0A4652;">+</button>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl bg-white/85 border border-black/10 py-2 px-1.5">
+                  <span id="count-adults" class="block font-serif text-2xl font-bold leading-none" style="color:#0A4652;">1</span>
+                  <span class="block text-[10px] font-bold uppercase mt-1 opacity-80" style="color:#0A4652;">Adultos (+12)</span>
+                </div>
+                <div class="rounded-xl bg-white/85 border border-black/10 py-2 px-1.5">
+                  <span id="count-kids6to12" class="block font-serif text-2xl font-bold leading-none" style="color:#0A4652;">0</span>
+                  <span class="block text-[10px] font-bold uppercase mt-1 opacity-80" style="color:#0A4652;">Crianças (6–12)</span>
+                </div>
+                <div class="rounded-xl bg-white/85 border border-black/10 py-2 px-1.5">
+                  <span id="count-kids0to5" class="block font-serif text-2xl font-bold leading-none" style="color:#0A4652;">0</span>
+                  <span class="block text-[10px] font-bold uppercase mt-1 opacity-80" style="color:#0A4652;">Crianças (0–5)</span>
+                </div>
               </div>
             </div>
           </div>
@@ -437,7 +456,7 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
     <p class="font-serif text-2xl font-bold">Jamilly &amp; Lucas</p>
     <p class="text-xs uppercase tracking-widest mt-1 opacity-80">20 de Novembro de 2027 • Salvador - BA</p>
     <p class="text-[11px] opacity-60 mt-4">© 2026–2027 Convite Interativo Crispoparte. Todos os direitos reservados.</p>
-    <button type="button" onclick="window.location.hash='#admin'; checkAdminHash();" class="mt-3 text-[11px] opacity-55 hover:opacity-100 inline-flex items-center gap-1.5">
+    <button type="button" onclick="openAdminPanel()" class="mt-3 text-[11px] opacity-55 hover:opacity-100 inline-flex items-center gap-1.5">
       <i class="fa-solid fa-lock text-[10px]"></i> Área dos Noivos
     </button>
   </footer>
@@ -570,112 +589,235 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
       }
       const target = frac * (bgVideo.duration - 0.12);
       const diff = target - bgVideo.currentTime;
-      if (diff > 0.06) { bgVideo.playbackRate = Math.min(3, Math.max(0.6, diff * 2.5)); if (bgVideo.paused) bgVideo.play().catch(() => {}); startVideoSyncLoop(); }
-      else if (diff < -0.08) { bgVideo.pause(); bgVideo.currentTime = Math.max(0.01, bgVideo.currentTime + Math.max(diff * 0.4, -0.35)); startVideoSyncLoop(); }
-      else { bgVideo.pause(); }
+      if (Math.abs(diff) > 0.06) {
+        if (diff > 0 && diff < 2.2) {
+          bgVideo.playbackRate = Math.min(3, Math.max(0.6, diff * 2.5));
+          if (bgVideo.paused) bgVideo.play().catch(() => {});
+        } else {
+          if (!bgVideo.paused) bgVideo.pause();
+          try { bgVideo.currentTime = target; } catch (e) {}
+        }
+        startVideoSyncLoop();
+      } else if (!bgVideo.paused) {
+        bgVideo.pause();
+      }
     }
 
-    // Music Player
+    // Background Music
     const bgMusic = document.getElementById('bg-music');
     let userPausedMusic = false;
+    function syncMusicUI(playing) {
+      const btn = document.getElementById('music-toggle-btn');
+      const p1 = document.getElementById('icon-music-play');
+      const p2 = document.getElementById('icon-music-pause');
+      const lbl = document.getElementById('music-status-label');
+      if (!btn) return;
+      btn.classList.toggle('playing', playing);
+      if (p1) p1.classList.toggle('hidden', playing);
+      if (p2) p2.classList.toggle('hidden', !playing);
+      if (lbl) lbl.textContent = playing ? 'Pausar' : 'Música';
+    }
     function toggleBackgroundMusic() {
       if (!bgMusic) return;
-      const btn = document.getElementById('music-toggle-btn');
       if (bgMusic.paused) {
         userPausedMusic = false;
         bgMusic.volume = 0.45;
-        bgMusic.play().then(() => {
-          btn.classList.add('playing');
-          document.getElementById('icon-music-play').classList.add('hidden');
-          document.getElementById('icon-music-pause').classList.remove('hidden');
-          document.getElementById('music-status-label').textContent = 'Pausar';
-        }).catch(() => {});
+        bgMusic.play().then(() => syncMusicUI(true)).catch(() => {});
       } else {
         userPausedMusic = true;
         bgMusic.pause();
-        btn.classList.remove('playing');
-        document.getElementById('icon-music-play').classList.remove('hidden');
-        document.getElementById('icon-music-pause').classList.add('hidden');
-        document.getElementById('music-status-label').textContent = 'Música';
+        syncMusicUI(false);
       }
     }
-    window.addEventListener('click', (e) => {
+    window.addEventListener('click', function startOnce(e) {
       const btn = document.getElementById('music-toggle-btn');
       if (!bgMusic || userPausedMusic || !bgMusic.paused || (btn && btn.contains(e.target))) return;
       bgMusic.volume = 0.45;
-      bgMusic.play().then(() => {
-        btn.classList.add('playing');
-        document.getElementById('icon-music-play').classList.add('hidden');
-        document.getElementById('icon-music-pause').classList.remove('hidden');
-        document.getElementById('music-status-label').textContent = 'Pausar';
-      }).catch(() => {});
-    }, { once: true, passive: true });
+      bgMusic.play().then(() => { syncMusicUI(true); window.removeEventListener('click', startOnce); }).catch(() => {});
+    }, { passive: true });
 
-    // Countdown
-    function updateCountdown() {
-      const d = Math.max(0, WEDDING_DATE - Date.now());
-      const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      s('cd-days', String(Math.floor(d / 86400000)).padStart(3, '0'));
-      s('cd-hours', String(Math.floor((d / 3600000) % 24)).padStart(2, '0'));
-      s('cd-minutes', String(Math.floor((d / 60000) % 60)).padStart(2, '0'));
-      s('cd-seconds', String(Math.floor((d / 1000) % 60)).padStart(2, '0'));
+    // Embedded Maps & Countdown
+    function toggleEmbeddedMap(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
     }
-    updateCountdown(); setInterval(updateCountdown, 1000);
+    function updateCountdown() {
+      const dist = Math.max(0, WEDDING_DATE - Date.now());
+      const d = Math.floor(dist / 86400000);
+      const h = Math.floor((dist / 3600000) % 24);
+      const m = Math.floor((dist / 60000) % 60);
+      const s = Math.floor((dist / 1000) % 60);
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('cd-days', String(d).padStart(3, '0'));
+      set('cd-hours', String(h).padStart(2, '0'));
+      set('cd-minutes', String(m).padStart(2, '0'));
+      set('cd-seconds', String(s).padStart(2, '0'));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-    function toggleEmbeddedMap(id) { const el = document.getElementById(id); if (el) el.classList.toggle('hidden'); }
-
-    // Smart Photo Gallery
+    // Smart Photo Gallery (1 Photo Centered / 2+ Infinite Marquee + Zoom)
     let photoZoomTimer = null;
-    function getPhotoTransform(p) {
-      const fx = p.focusX !== undefined ? Number(p.focusX) : 50;
-      const fy = p.focusY !== undefined ? Number(p.focusY) : 25;
-      const z = Number(p.zoom) || 1;
+    function getPhotoImgStyle(ph) {
+      const fx = ph.focusX !== undefined ? Number(ph.focusX) : 50;
+      const fy = ph.focusY !== undefined ? Number(ph.focusY) : 25;
+      const z = Number(ph.zoom || 1);
       return 'object-position:' + fx + '% ' + fy + '%; transform-origin:' + fx + '% ' + fy + '%; transform:scale(' + z + ');';
     }
     function renderCoupleGallery() {
       const root = document.getElementById('couple-gallery-root');
-      if (!root || !COUPLE_PHOTOS.length) return;
+      const helper = document.getElementById('gallery-helper-text');
+      if (!root) return;
+      if (!COUPLE_PHOTOS.length) { root.innerHTML = ''; return; }
       if (COUPLE_PHOTOS.length === 1) {
-        const p = COUPLE_PHOTOS[0];
-        root.innerHTML = '<div class="flex justify-center"><figure onclick="openPhotoZoom(0)" class="cursor-pointer max-w-md w-full rounded-3xl bg-white/90 p-3 shadow-xl"><div class="w-full aspect-[4/5] rounded-2xl overflow-hidden"><img src="'+p.url+'" alt="'+escapeHtml(p.caption)+'" style="'+getPhotoTransform(p)+'" class="w-full h-full object-cover origin-center" /></div><figcaption class="pt-3 pb-1 text-center font-serif text-2xl font-bold">'+escapeHtml(p.caption)+'</figcaption></figure></div>';
+        const ph = COUPLE_PHOTOS[0];
+        if (helper) helper.textContent = 'Um registro especial desse capítulo inesquecível.';
+        root.innerHTML = '<div class="flex justify-center"><figure onclick="openPhotoZoom(0)" class="cursor-pointer max-w-md w-full rounded-3xl overflow-hidden bg-white/85 shadow-xl p-3"><div class="rounded-2xl overflow-hidden aspect-[4/5]"><img src="' + ph.url + '" alt="' + escapeHtml(ph.caption) + '" style="' + getPhotoImgStyle(ph) + '" class="w-full h-full object-cover" /></div><figcaption class="pt-3 pb-1 text-center font-serif text-2xl font-bold">' + escapeHtml(ph.caption) + '</figcaption></figure></div>';
         return;
       }
-      const dur = Math.max(20, COUPLE_PHOTOS.length * 7);
-      const cards = () => COUPLE_PHOTOS.map((p, i) => '<figure onclick="openPhotoZoom('+i+')" class="shrink-0 w-56 sm:w-68 mx-2.5 cursor-pointer rounded-3xl bg-white/90 p-2.5 shadow-lg"><div class="w-full aspect-[4/5] rounded-2xl overflow-hidden"><img src="'+p.url+'" alt="'+escapeHtml(p.caption)+'" loading="lazy" style="'+getPhotoTransform(p)+'" class="w-full h-full object-cover origin-center" /></div><figcaption class="pt-2.5 pb-1 text-center font-serif text-xl font-bold truncate">'+escapeHtml(p.caption)+'</figcaption></figure>').join('');
-      root.innerHTML = '<div class="marquee-viewport py-2"><div id="couple-marquee-track" class="marquee-track" style="--marquee-duration:'+dur+'s;">'+cards()+cards()+'</div></div>';
+      const dur = Math.max(18, COUPLE_PHOTOS.length * 7);
+      const cards = () => COUPLE_PHOTOS.map((ph, idx) => '<figure onclick="openPhotoZoom(' + idx + ')" class="shrink-0 w-56 sm:w-68 mx-2.5 cursor-pointer rounded-3xl bg-white/85 shadow-lg p-2.5"><div class="rounded-2xl overflow-hidden aspect-[4/5]"><img src="' + ph.url + '" alt="' + escapeHtml(ph.caption) + '" loading="lazy" style="' + getPhotoImgStyle(ph) + '" class="w-full h-full object-cover" /></div><figcaption class="pt-2.5 pb-1 text-center font-serif text-lg font-bold truncate">' + escapeHtml(ph.caption) + '</figcaption></figure>').join('');
+      root.innerHTML = '<div class="marquee-viewport py-2"><div id="couple-marquee-track" class="marquee-track" style="--marquee-duration:' + dur + 's;">' + cards() + cards() + '</div></div>';
     }
-    function openPhotoZoom(i) {
-      const p = COUPLE_PHOTOS[i]; if (!p) return;
-      const track = document.getElementById('couple-marquee-track'); if (track) track.classList.add('is-paused');
-      document.getElementById('photo-zoom-img').src = p.url;
-      document.getElementById('photo-zoom-caption').textContent = p.caption;
-      const modal = document.getElementById('photo-zoom-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
-      const bar = document.getElementById('photo-zoom-progress'); bar.classList.remove('zoom-progress-fill'); void bar.offsetWidth; bar.classList.add('zoom-progress-fill');
-      clearTimeout(photoZoomTimer); photoZoomTimer = setTimeout(closePhotoZoom, 4500);
+    function openPhotoZoom(idx) {
+      const ph = COUPLE_PHOTOS[idx];
+      const modal = document.getElementById('photo-zoom-modal');
+      const img = document.getElementById('photo-zoom-img');
+      const cap = document.getElementById('photo-zoom-caption');
+      const prog = document.getElementById('photo-zoom-progress');
+      const track = document.getElementById('couple-marquee-track');
+      if (!ph || !modal || !img) return;
+      if (track) track.classList.add('is-paused');
+      img.src = ph.url;
+      if (cap) cap.textContent = ph.caption || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (prog) { prog.classList.remove('zoom-progress-fill'); void prog.offsetWidth; prog.classList.add('zoom-progress-fill'); }
+      clearTimeout(photoZoomTimer);
+      photoZoomTimer = setTimeout(closePhotoZoom, 4500);
     }
     function closePhotoZoom() {
+      const modal = document.getElementById('photo-zoom-modal');
+      const track = document.getElementById('couple-marquee-track');
       clearTimeout(photoZoomTimer);
-      const modal = document.getElementById('photo-zoom-modal'); modal.classList.add('hidden'); modal.classList.remove('flex');
-      const track = document.getElementById('couple-marquee-track'); if (track) track.classList.remove('is-paused');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      if (track) track.classList.remove('is-paused');
     }
 
-    // RSVP & Guestbook
-    const ageCounts = { adults: 1, kids6to12: 0, kids0to5: 0 };
+    // RSVP & Guestbook (Soma Automática + Acompanhantes com Classificação 0-5 / 6-12 / +12)
+    let companions = [];
     let cachedMessages = [{ name: 'Padrinhos', relation: 'Padrinhos', message: 'Que Deus abençoe essa união com infinitas alegrias!', date: 'Recado de exemplo' }];
     let cachedRsvps = [], visibleCount = 4, isAdminAuth = false;
     function toggleGuestCounters(show) { const w = document.getElementById('age-counters-wrapper'); if (w) w.classList.toggle('hidden', !show); }
-    function updateAgeCount(g, d) { ageCounts[g] = Math.max(g === 'adults' ? 1 : 0, Math.min(20, ageCounts[g] + d)); document.getElementById('count-'+g).textContent = ageCounts[g]; }
+    function getRsvpSummary() {
+      let adults = 1, kids6to12 = 0, kids0to5 = 0;
+      companions.forEach((c) => {
+        if (c.type === 'child') {
+          const age = parseInt(c.age, 10);
+          if (isNaN(age) || age <= 5) kids0to5++;
+          else if (age <= 12) kids6to12++;
+          else adults++;
+        } else {
+          adults++;
+        }
+      });
+      return { adults, kids6to12, kids0to5, total: adults + kids6to12 + kids0to5 };
+    }
+    function recalculateRsvpTotals() {
+      const s = getRsvpSummary();
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('count-adults', s.adults);
+      set('count-kids6to12', s.kids6to12);
+      set('count-kids0to5', s.kids0to5);
+      set('count-total', s.total);
+    }
+    function addCompanion() {
+      companions.push({ name: '', type: 'adult', age: '' });
+      renderCompanionsList();
+      recalculateRsvpTotals();
+    }
+    function removeCompanion(idx) {
+      companions.splice(idx, 1);
+      renderCompanionsList();
+      recalculateRsvpTotals();
+    }
+    function updateCompanion(idx, field, val) {
+      if (!companions[idx]) return;
+      companions[idx][field] = val;
+      if (field === 'type') {
+        if (val === 'child' && companions[idx].age === '') companions[idx].age = '5';
+        renderCompanionsList();
+      } else if (field === 'age') {
+        const badge = document.getElementById('comp-badge-' + idx);
+        if (badge) {
+          const a = parseInt(val, 10);
+          badge.textContent = isNaN(a) ? 'Informe a idade' : (a <= 5 ? 'Classificação: 0 a 5 anos' : (a <= 12 ? 'Classificação: 6 a 12 anos' : 'Classificação: Adulto (+12)'));
+        }
+      }
+      recalculateRsvpTotals();
+    }
+    function renderCompanionsList() {
+      const box = document.getElementById('companions-list');
+      if (!box) return;
+      if (!companions.length) {
+        box.innerHTML = '<p class="text-xs italic opacity-70 text-center py-1">Nenhum acompanhante adicionado (apenas você).</p>';
+        return;
+      }
+      box.innerHTML = companions.map((c, idx) => {
+        const isChild = c.type === 'child';
+        const ageNum = parseInt(c.age, 10);
+        const ageClassLabel = isNaN(ageNum) ? 'Informe a idade' : (ageNum <= 5 ? 'Classificação: 0 a 5 anos' : (ageNum <= 12 ? 'Classificação: 6 a 12 anos' : 'Classificação: Adulto (+12)'));
+        return '<div class="rounded-xl bg-white/90 border border-black/10 p-3 space-y-2 shadow-sm">' +
+          '<div class="flex items-center gap-2">' +
+            '<input type="text" required value="'+escapeHtml(c.name)+'" oninput="updateCompanion('+idx+', \'name\', this.value)" placeholder="Nome do acompanhante #'+(idx+1)+'" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-black/15 text-slate-900 text-xs font-medium focus:outline-none" />' +
+            '<button type="button" onclick="removeCompanion('+idx+')" title="Remover acompanhante" class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 hover:bg-rose-600 hover:text-white flex items-center justify-center shrink-0 text-xs"><i class="fa-solid fa-trash-can"></i></button>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<select onchange="updateCompanion('+idx+', \'type\', this.value)" class="flex-1 min-w-[130px] px-3 py-2 rounded-xl bg-white border border-black/15 text-slate-900 text-xs font-semibold">' +
+              '<option value="adult" '+(c.type === 'adult' ? 'selected' : '')+'>Adulto (+12 anos)</option>' +
+              '<option value="child" '+(isChild ? 'selected' : '')+'>Criança (informar idade)</option>' +
+            '</select>' +
+            (isChild ? '<div class="flex items-center gap-1.5"><input type="number" min="0" max="12" required value="'+escapeHtml(c.age)+'" oninput="updateCompanion('+idx+', \'age\', this.value)" placeholder="Idade" class="w-20 px-2.5 py-2 rounded-xl bg-white border border-black/15 text-slate-900 text-xs font-bold text-center" /><span id="comp-badge-'+idx+'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-black/5 text-slate-700">'+ageClassLabel+'</span></div>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
     function handleRsvpSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('rsvp-name').value.trim();
       const att = document.querySelector('input[name="attendance"]:checked').value;
       const note = document.getElementById('rsvp-note').value.trim();
       const isYes = att.toLowerCase().includes('sim');
-      const rec = { date: new Date().toLocaleDateString('pt-BR'), name, attendance: att, adults: isYes ? ageCounts.adults : 0, kids6to12: isYes ? ageCounts.kids6to12 : 0, kids0to5: isYes ? ageCounts.kids0to5 : 0, total: isYes ? ageCounts.adults + ageCounts.kids6to12 + ageCounts.kids0to5 : 0, note };
+      const sum = isYes ? getRsvpSummary() : { adults: 0, kids6to12: 0, kids0to5: 0, total: 0 };
+      const companionsFormatted = isYes && companions.length
+        ? companions.map((c) => {
+            const cname = (c.name || 'Acompanhante').trim();
+            if (c.type === 'child') {
+              const a = parseInt(c.age, 10);
+              const faixa = isNaN(a) ? 'Criança' : (a <= 5 ? '0 a 5 anos' : (a <= 12 ? '6 a 12 anos' : '+12 anos'));
+              return cname + ' (' + (isNaN(a) ? 'Criança' : a + ' anos • ' + faixa) + ')';
+            }
+            return cname + ' (Adulto)';
+          }).join(', ')
+        : '';
+      const rec = {
+        date: new Date().toLocaleDateString('pt-BR'),
+        name,
+        attendance: att,
+        adults: sum.adults,
+        kids6to12: sum.kids6to12,
+        kids0to5: sum.kids0to5,
+        total: sum.total,
+        companions: companionsFormatted,
+        note
+      };
       cachedRsvps.unshift(rec);
       if (GOOGLE_SHEETS_WEBAPP_URL) fetch(GOOGLE_SHEETS_WEBAPP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'rsvp', ...rec }) }).catch(() => {});
-      let msg = 'Olá, ' + COUPLE_NAME + '!\n*Confirmação de Presença*\nNome: ' + name + '\nResposta: ' + att;
-      if (isYes) msg += '\nTotal: ' + rec.total + ' (Adultos: ' + rec.adults + ', 6-12: ' + rec.kids6to12 + ', 0-5: ' + rec.kids0to5 + ')';
+      let msg = 'Olá, ' + COUPLE_NAME + '!\n*Confirmação de Presença*\nTitular: ' + name + '\nResposta: ' + att;
+      if (isYes) {
+        if (companionsFormatted) msg += '\nAcompanhantes: ' + companionsFormatted;
+        msg += '\nTotal: ' + rec.total + ' pessoa(s) (Adultos: ' + rec.adults + ', Crianças 6–12: ' + rec.kids6to12 + ', Crianças 0–5: ' + rec.kids0to5 + ')';
+      }
       if (note) msg += '\nObs: ' + note;
       showToast('Confirmação registrada! Abrindo WhatsApp...');
       window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
@@ -714,9 +856,23 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
     }
 
     // Admin #admin
+    function openAdminPanel() {
+      const ov = document.getElementById('admin-overlay');
+      if (!ov) return;
+      ov.classList.remove('hidden');
+      if (isAdminAuth) {
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard-box').classList.remove('hidden');
+        renderAdminDashboard();
+      } else {
+        document.getElementById('admin-dashboard-box').classList.add('hidden');
+        document.getElementById('admin-login-box').classList.remove('hidden');
+      }
+    }
     function checkAdminHash() {
       const ov = document.getElementById('admin-overlay');
-      if (window.location.hash.toLowerCase() === '#admin') { ov.classList.remove('hidden'); if (isAdminAuth) { document.getElementById('admin-login-box').classList.add('hidden'); document.getElementById('admin-dashboard-box').classList.remove('hidden'); renderAdminDashboard(); } }
+      if (!ov) return;
+      if (window.location.hash.toLowerCase() === '#admin') openAdminPanel();
       else ov.classList.add('hidden');
     }
     function handleAdminLogin(e) {
@@ -725,7 +881,16 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
         isAdminAuth = true; document.getElementById('admin-login-box').classList.add('hidden'); document.getElementById('admin-dashboard-box').classList.remove('hidden'); renderAdminDashboard(); loadCloudData();
       } else document.getElementById('admin-login-error').classList.remove('hidden');
     }
-    function closeAdminPanel() { isAdminAuth = false; history.replaceState(null, '', window.location.pathname); checkAdminHash(); }
+    function closeAdminPanel() {
+      isAdminAuth = false;
+      const ov = document.getElementById('admin-overlay');
+      if (ov) ov.classList.add('hidden');
+      try {
+        if (window.location.hash.toLowerCase() === '#admin') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
     function renderAdminDashboard() {
       let conf = 0, ad = 0, kids = 0;
       cachedRsvps.forEach((r) => { if (String(r.attendance).toLowerCase().includes('sim')) { ad += Number(r.adults)||0; kids += (Number(r.kids6to12)||0)+(Number(r.kids0to5)||0); conf += Number(r.total)||0; } });
@@ -733,7 +898,7 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
       document.getElementById('kpi-total-adults').textContent = ad;
       document.getElementById('kpi-total-kids').textContent = kids;
       document.getElementById('kpi-total-messages').textContent = cachedMessages.length;
-      document.getElementById('admin-rsvp-tbody').innerHTML = cachedRsvps.map((r) => '<tr><td class="py-2 font-bold">'+escapeHtml(r.name)+'</td><td class="py-2">'+escapeHtml(r.attendance)+'</td><td class="py-2">Total: '+r.total+'</td></tr>').join('') || '<tr><td class="py-4 text-center opacity-60">Nenhuma confirmação ainda.</td></tr>';
+      document.getElementById('admin-rsvp-tbody').innerHTML = cachedRsvps.map((r) => '<tr><td class="py-2 pr-2 font-bold">'+escapeHtml(r.name)+(r.companions ? '<span class="block text-[11px] font-normal opacity-75">Acomp.: '+escapeHtml(r.companions)+'</span>' : '')+'</td><td class="py-2 pr-2">'+escapeHtml(r.attendance)+'</td><td class="py-2 text-xs">Total: <b>'+r.total+'</b> (Ad: '+r.adults+' | 6-12: '+r.kids6to12+' | 0-5: '+r.kids0to5+')</td></tr>').join('') || '<tr><td class="py-4 text-center opacity-60">Nenhuma confirmação ainda.</td></tr>';
     }
     window.addEventListener('hashchange', checkAdminHash);
 
@@ -784,6 +949,21 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
 
     window.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('reveal-visible'));
+      // Intercepta TODOS os links internos (#secao) para rolar suavemente sem recarregar o iframe da prévia
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        e.preventDefault();
+        if (!href || href === '#' || href === '#inicio' || href === '#topo' || href === '#top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
       renderCoupleGallery();
       loadCloudData();
       renderGiftsGrid();
