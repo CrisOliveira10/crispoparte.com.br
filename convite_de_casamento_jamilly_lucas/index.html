@@ -8,6 +8,7 @@
     name="description"
     content="O grande dia chegou! Jamilly & Lucas convidam você para celebrar esse momento inesquecível. Confira os mapas, confirme sua presença e acesse nossa lista de presentes."
   />
+  <meta name="robots" content="noindex, nofollow" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://crispoparte.com.br/convite_de_casamento_jamilly_lucas" />
@@ -46,18 +47,31 @@
   <!-- Google Fonts: Cormorant Garamond (Serif) & Inter (Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Font Awesome 6 Free -->
+  <!-- Font Awesome 6 Free (Non-blocking Async Load for faster FCP) -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    media="print"
+    onload="this.media='all'"
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </noscript>
 
   <!-- Tailwind CSS CDN & Custom Theme Configuration -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -207,11 +221,8 @@
       border-color: #B68D36;
     }
 
-    /* Parallax Video Styling with Luminous Aqua Tint Harmony */
+    /* Clean Full-Bleed Video Styling (No Parallax Conflict) */
     #bg-video {
-      will-change: transform;
-      transform: translate3d(0, 4%, 0) scale(1.14);
-      transform-origin: center center;
       filter: brightness(1.04) saturate(1.06);
       transition: opacity 0.8s ease;
     }
@@ -246,12 +257,61 @@
     .reveal-delay-2 { transition-delay: 0.24s; }
     .reveal-delay-3 { transition-delay: 0.36s; }
 
+    /* Smart Photo Gallery Marquee (2+ Photos) */
+    .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    @keyframes coupleMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: coupleMarquee var(--marquee-duration, 28s) linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-track.is-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes zoomCountdownBar {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+
+    .zoom-progress-fill {
+      animation: zoomCountdownBar 4.5s linear forwards;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+    }
+
+    /* Accessibility: Respect User Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .playing .sound-bar {
+        animation: none !important;
+        height: 10px !important;
+      }
     }
   </style>
 </head>
@@ -264,14 +324,13 @@
     <!-- Luminous Underwater Sunbeams (Visible while video buffers) -->
     <div id="aqua-rays-layer" class="absolute inset-0 aqua-sunbeams opacity-95 transition-opacity duration-700"></div>
 
-    <!-- Scrollytelling + Parallax Video Element (Cloudinary) -->
+    <!-- Scrollytelling Video Element (Single Optimized Cloudinary Fetch via JS) -->
     <video
       id="bg-video"
-      src="https://res.cloudinary.com/dtshawz5x/video/upload/v1796428609/fundo_do_mar_qohuar.mp4"
       crossorigin="anonymous"
       muted
       playsinline
-      preload="auto"
+      preload="none"
       class="w-full h-full object-cover opacity-0"
     ></video>
 
@@ -286,7 +345,7 @@
     id="bg-music"
     src="https://res.cloudinary.com/dtshawz5x/video/upload/v1793797856/audio-romantica_dfk40k.mp3"
     loop
-    preload="auto"
+    preload="none"
   ></audio>
 
   <button
@@ -349,6 +408,7 @@
         <a href="#inicio" class="hover:text-softGold transition-colors">Início</a>
         <a href="#cerimonia" class="hover:text-softGold transition-colors">Cerimônia &amp; Festa</a>
         <a href="#historia" class="hover:text-softGold transition-colors">Nossa História</a>
+        <a href="#galeria" class="hover:text-softGold transition-colors">Fotos</a>
         <a href="#rsvp" class="hover:text-softGold transition-colors">Presença</a>
         <a href="#mural" class="hover:text-softGold transition-colors">Recados</a>
         <a href="#presentes" class="text-softGold hover:text-deepOcean transition-colors font-bold">Presentes</a>
@@ -386,6 +446,7 @@
       <a href="#inicio" onclick="toggleMobileMenu()" class="py-1.5 hover:text-champagneGold">Início</a>
       <a href="#cerimonia" onclick="toggleMobileMenu()" class="py-1.5 hover:text-champagneGold">Cerimônia &amp; Festa</a>
       <a href="#historia" onclick="toggleMobileMenu()" class="py-1.5 hover:text-champagneGold">Nossa História</a>
+      <a href="#galeria" onclick="toggleMobileMenu()" class="py-1.5 hover:text-champagneGold">Nossos Momentos</a>
       <a href="#rsvp" onclick="toggleMobileMenu()" class="py-1.5 hover:text-champagneGold">Confirmação de Presença</a>
       <a href="#mural" onclick="toggleMobileMenu()" class="py-1.5 hover:text-champagneGold">Mural de Recados</a>
       <a href="#presentes" onclick="toggleMobileMenu()" class="py-2 rounded-xl gold-btn font-semibold">Lista de Presentes</a>
@@ -703,6 +764,26 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- 3.5 GALERIA INTELIGENTE (1 FOTO CENTRALIZADA OU 2+ EM MARQUEE LOOP) -->
+    <!-- =================================================================== -->
+    <section id="galeria" class="max-w-6xl mx-auto">
+      <div class="glass-card reveal-item rounded-3xl py-8 px-4 sm:py-11 sm:px-8 overflow-hidden">
+        <div class="text-center mb-7 px-2">
+          <span class="text-xs uppercase tracking-[0.3em] text-softGold font-bold">Álbum do Casal</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold gold-gradient-text mt-1">
+            Nossos Momentos
+          </h2>
+          <p id="gallery-helper-text" class="text-xs sm:text-sm text-deepOcean/85 max-w-xl mx-auto mt-2 font-medium">
+            Toque em qualquer foto para pausar e ampliar o momento — depois ela retorna suavemente ao movimento.
+          </p>
+        </div>
+
+        <!-- Container dynamically rendered (Single centered photo OR Infinite Marquee) -->
+        <div id="couple-gallery-root"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- 4. CONFIRMAÇÃO DE PRESENÇA (RSVP VIA WHATSAPP 5571993233142)        -->
     <!-- =================================================================== -->
     <section id="rsvp" class="max-w-3xl mx-auto">
@@ -769,9 +850,9 @@
                 <p class="text-xs text-deepOcean/70">Acima de 12 anos</p>
               </div>
               <div class="flex items-center gap-3">
-                <button type="button" onclick="updateAgeCount('adults', -1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">-</button>
+                <button type="button" aria-label="Diminuir quantidade de adultos" onclick="updateAgeCount('adults', -1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">-</button>
                 <span id="count-adults" class="w-6 text-center font-bold text-base text-deepOcean">1</span>
-                <button type="button" onclick="updateAgeCount('adults', 1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">+</button>
+                <button type="button" aria-label="Aumentar quantidade de adultos" onclick="updateAgeCount('adults', 1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">+</button>
               </div>
             </div>
 
@@ -782,9 +863,9 @@
                 <p class="text-xs text-deepOcean/70">Meia-entrada buffet</p>
               </div>
               <div class="flex items-center gap-3">
-                <button type="button" onclick="updateAgeCount('kids6to12', -1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">-</button>
+                <button type="button" aria-label="Diminuir quantidade de crianças de 6 a 12 anos" onclick="updateAgeCount('kids6to12', -1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">-</button>
                 <span id="count-kids6to12" class="w-6 text-center font-bold text-base text-deepOcean">0</span>
-                <button type="button" onclick="updateAgeCount('kids6to12', 1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">+</button>
+                <button type="button" aria-label="Aumentar quantidade de crianças de 6 a 12 anos" onclick="updateAgeCount('kids6to12', 1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">+</button>
               </div>
             </div>
 
@@ -795,9 +876,9 @@
                 <p class="text-xs text-deepOcean/70">Cortesia</p>
               </div>
               <div class="flex items-center gap-3">
-                <button type="button" onclick="updateAgeCount('kids0to5', -1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">-</button>
+                <button type="button" aria-label="Diminuir quantidade de crianças de 0 a 5 anos" onclick="updateAgeCount('kids0to5', -1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">-</button>
                 <span id="count-kids0to5" class="w-6 text-center font-bold text-base text-deepOcean">0</span>
-                <button type="button" onclick="updateAgeCount('kids0to5', 1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">+</button>
+                <button type="button" aria-label="Aumentar quantidade de crianças de 0 a 5 anos" onclick="updateAgeCount('kids0to5', 1)" class="w-9 h-9 rounded-xl bg-deepOcean text-pearlWhite hover:bg-champagneGold font-bold transition-colors">+</button>
               </div>
             </div>
           </div>
@@ -894,9 +975,38 @@
           </form>
         </div>
 
-        <!-- Right: Messages Feed -->
-        <div class="lg:col-span-7 space-y-4 max-h-[540px] overflow-y-auto pr-1 reveal-item reveal-right reveal-delay-2" id="guestbook-list">
-          <!-- Populated dynamically via JS -->
+        <!-- Right: Messages Feed with Counter & Progressive Load More -->
+        <div class="lg:col-span-7 space-y-4 reveal-item reveal-right reveal-delay-2">
+          <!-- Counter Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/75 border border-champagneGold/45 shadow-sm">
+              <i class="fa-solid fa-heart text-champagneGold text-xs"></i>
+              <span id="guestbook-count-badge" class="text-xs font-bold uppercase tracking-wider text-deepOcean">
+                0 mensagens de carinho
+              </span>
+            </div>
+            <span id="guestbook-showing-info" class="text-xs font-semibold text-deepOcean/80 text-ocean-shadow">
+              Mostrando 0 de 0
+            </span>
+          </div>
+
+          <!-- Visible Messages List -->
+          <div class="space-y-4" id="guestbook-list">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Load More Button -->
+          <div id="guestbook-load-more-wrap" class="hidden pt-2 text-center">
+            <button
+              type="button"
+              id="guestbook-load-more-btn"
+              onclick="loadMoreGuestbookMessages()"
+              class="px-6 py-3 rounded-2xl aqua-btn text-xs sm:text-sm font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-md"
+            >
+              <i class="fa-solid fa-chevron-down text-aquaSplash"></i>
+              <span id="guestbook-load-more-label">Carregar mais recados</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -964,6 +1074,16 @@
       <p class="text-[11px] text-pearlWhite/50 mt-5">
         © 2026–2027 Convite Interativo Jamilly &amp; Lucas. Todos os direitos reservados (Lei 9.610/98).
       </p>
+      <!-- Acesso discreto ao Painel do Anfitrião (#admin) -->
+      <button
+        type="button"
+        onclick="openAdminFromFooter()"
+        class="mt-3 text-[11px] text-aquaLight/50 hover:text-[#E8C97A] transition-colors inline-flex items-center gap-1.5"
+        title="Acesso restrito aos noivos (#admin)"
+      >
+        <i class="fa-solid fa-lock text-[10px]"></i>
+        Área dos Noivos
+      </button>
     </div>
   </footer>
 
@@ -1069,6 +1189,234 @@
   </aside>
 
   <!-- ===================================================================== -->
+  <!-- PHOTO ZOOM SPOTLIGHT MODAL (AUTO-CLOSES & RESUMES MARQUEE LOOP)       -->
+  <!-- ===================================================================== -->
+  <div
+    id="photo-zoom-modal"
+    onclick="closePhotoZoom()"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-abyssalNavy/80 backdrop-blur-md p-4 sm:p-6 transition-opacity duration-300"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="relative max-w-2xl w-full rounded-3xl bg-white/95 border-2 border-champagneGold/70 shadow-2xl overflow-hidden transform transition-all duration-300 scale-95 opacity-0"
+      id="photo-zoom-card"
+    >
+      <!-- Close Button -->
+      <button
+        type="button"
+        onclick="closePhotoZoom()"
+        aria-label="Fechar foto ampliada"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-deepOcean/85 hover:bg-champagneGold text-pearlWhite flex items-center justify-center shadow-lg transition-colors"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Enlarged Image -->
+      <div class="bg-deepOcean/10 max-h-[72vh] overflow-hidden flex items-center justify-center">
+        <img
+          id="photo-zoom-img"
+          src=""
+          alt="Foto ampliada do casal"
+          onerror="this.src='https://placehold.co/800x600/0A4652/FAF8F5?text=Jamilly+%26+Lucas'"
+          class="w-full max-h-[72vh] object-contain"
+        />
+      </div>
+
+      <!-- Caption & Auto-Resume Progress Bar -->
+      <div class="px-5 py-4 bg-white text-center">
+        <p id="photo-zoom-caption" class="font-serif text-2xl font-bold text-deepOcean">Nosso momento feliz</p>
+        <p class="text-[11px] text-softGold font-semibold uppercase tracking-widest mt-0.5">
+          Retornando ao carrossel em instantes...
+        </p>
+        <div class="w-full h-1 bg-deepOcean/15 rounded-full overflow-hidden mt-3">
+          <div id="photo-zoom-progress" class="h-full bg-gradient-to-r from-aquaSplash via-champagneGold to-softGold"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAINEL DO ANFITRIÃO (#admin) — SENHA INICIAL: @festa                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-overlay"
+    class="fixed inset-0 z-50 hidden bg-abyssalNavy/92 backdrop-blur-lg overflow-y-auto p-4 sm:p-6"
+  >
+    <!-- Tela 1: Login por Senha -->
+    <div id="admin-login-box" class="min-h-[85vh] flex items-center justify-center">
+      <div class="w-full max-w-md rounded-3xl bg-white/95 border-2 border-champagneGold/60 shadow-2xl p-7 sm:p-9 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-deepOcean border border-champagneGold/60 flex items-center justify-center text-[#E8C97A] mb-4 shadow-md">
+          <i class="fa-solid fa-shield-heart text-2xl"></i>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.28em] text-softGold font-bold">Acesso Restrito</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepOcean mt-1">Painel do Anfitrião</h2>
+        <p class="text-xs sm:text-sm text-deepOcean/75 mt-2 mb-6">
+          Digite a senha para acompanhar confirmações de presença, contagem de convidados e recados em tempo real.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
+          <div>
+            <label for="admin-password-input" class="block text-xs uppercase tracking-wider text-deepOcean font-bold mb-1.5">
+              Senha de Acesso
+            </label>
+            <input
+              type="password"
+              id="admin-password-input"
+              required
+              placeholder="Digite a senha do painel"
+              class="w-full px-4 py-3.5 rounded-2xl bg-pearlWhite border border-deepOcean/25 text-deepOcean focus:outline-none focus:border-champagneGold text-sm font-medium"
+            />
+            <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold mt-2">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i>Senha incorreta. Tente novamente.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-2xl gold-btn font-bold text-sm flex items-center justify-center gap-2 shadow-lg"
+          >
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            Entrar no Painel
+          </button>
+
+          <button
+            type="button"
+            onclick="closeAdminPanel()"
+            class="w-full py-2.5 px-4 rounded-2xl border border-deepOcean/20 text-deepOcean/80 hover:text-deepOcean hover:bg-deepOcean/5 text-xs font-semibold uppercase tracking-wider transition-colors"
+          >
+            Voltar ao Convite
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tela 2: Dashboard do Anfitrião -->
+    <div id="admin-dashboard-box" class="hidden max-w-6xl mx-auto py-4 space-y-6">
+      <!-- Top Bar -->
+      <div class="rounded-3xl bg-white/95 border border-champagneGold/50 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-deepOcean text-[#E8C97A] text-[10px] font-bold uppercase tracking-widest">
+              Painel #admin
+            </span>
+            <span id="admin-sync-badge" class="px-2.5 py-0.5 rounded-full bg-aquaLight text-deepOcean text-[10px] font-bold uppercase tracking-wider">
+              Modo Local
+            </span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepOcean mt-1">
+            Painel do Anfitrião — Jamilly &amp; Lucas
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="refreshAdminData()"
+            class="px-4 py-2.5 rounded-xl bg-deepOcean hover:brightness-110 text-pearlWhite text-xs font-semibold flex items-center gap-2 transition-all"
+          >
+            <i class="fa-solid fa-rotate"></i>
+            Atualizar
+          </button>
+          <button
+            type="button"
+            onclick="exportRsvpsToCsv()"
+            class="px-4 py-2.5 rounded-xl gold-btn text-xs font-bold flex items-center gap-2"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            Exportar CSV
+          </button>
+          <button
+            type="button"
+            onclick="closeAdminPanel()"
+            class="px-4 py-2.5 rounded-xl bg-red-600/10 hover:bg-red-600 text-red-700 hover:text-white border border-red-600/25 text-xs font-bold flex items-center gap-2 transition-colors"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sair
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <div class="rounded-2xl bg-white/95 border border-champagneGold/50 p-4 sm:p-5 shadow-lg">
+          <p class="text-[11px] uppercase tracking-wider text-softGold font-bold">Total Confirmados</p>
+          <p id="kpi-total-confirmed" class="font-serif text-4xl sm:text-5xl font-bold text-deepOcean mt-1">0</p>
+          <p id="kpi-rsvp-yes-count" class="text-[11px] text-deepOcean/70 mt-1">0 respostas "Sim"</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/95 border border-champagneGold/50 p-4 sm:p-5 shadow-lg">
+          <p class="text-[11px] uppercase tracking-wider text-softGold font-bold">Adultos (+12)</p>
+          <p id="kpi-total-adults" class="font-serif text-4xl sm:text-5xl font-bold text-deepOcean mt-1">0</p>
+          <p class="text-[11px] text-deepOcean/70 mt-1">Convidados adultos</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/95 border border-champagneGold/50 p-4 sm:p-5 shadow-lg">
+          <p class="text-[11px] uppercase tracking-wider text-softGold font-bold">Crianças</p>
+          <p id="kpi-total-kids" class="font-serif text-4xl sm:text-5xl font-bold text-deepOcean mt-1">0</p>
+          <p id="kpi-kids-breakdown" class="text-[11px] text-deepOcean/70 mt-1">0 (6–12) • 0 (0–5)</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/95 border border-deepOcean/20 p-4 sm:p-5 shadow-lg">
+          <p class="text-[11px] uppercase tracking-wider text-deepOcean/70 font-bold">Não Vão</p>
+          <p id="kpi-total-declined" class="font-serif text-4xl sm:text-5xl font-bold text-deepOcean/80 mt-1">0</p>
+          <p class="text-[11px] text-deepOcean/65 mt-1">Ausências avisadas</p>
+        </div>
+
+        <div class="col-span-2 lg:col-span-1 rounded-2xl bg-white/95 border border-champagneGold/50 p-4 sm:p-5 shadow-lg">
+          <p class="text-[11px] uppercase tracking-wider text-softGold font-bold">Mensagens</p>
+          <p id="kpi-total-messages" class="font-serif text-4xl sm:text-5xl font-bold text-deepOcean mt-1">0</p>
+          <p class="text-[11px] text-deepOcean/70 mt-1">Recados no mural</p>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="tab-btn-rsvps"
+          onclick="switchAdminTab('rsvps')"
+          class="px-5 py-2.5 rounded-xl bg-champagneGold text-pearlWhite text-xs sm:text-sm font-bold shadow-md transition-all"
+        >
+          <i class="fa-solid fa-user-check mr-1.5"></i>Lista de Confirmados
+        </button>
+        <button
+          type="button"
+          id="tab-btn-messages"
+          onclick="switchAdminTab('messages')"
+          class="px-5 py-2.5 rounded-xl bg-white/15 text-pearlWhite hover:bg-white/25 text-xs sm:text-sm font-semibold transition-all"
+        >
+          <i class="fa-solid fa-envelope-open-text mr-1.5"></i>Mensagens do Mural
+        </button>
+      </div>
+
+      <!-- Tab Content 1: RSVPs List -->
+      <div id="admin-tab-rsvps" class="rounded-3xl bg-white/95 border border-champagneGold/45 p-5 sm:p-6 shadow-xl overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="border-b border-deepOcean/15 text-[11px] uppercase tracking-wider text-softGold">
+              <th class="py-3 px-3">Convidado</th>
+              <th class="py-3 px-3">Resposta</th>
+              <th class="py-3 px-3 text-center">Adultos</th>
+              <th class="py-3 px-3 text-center">6–12 anos</th>
+              <th class="py-3 px-3 text-center">0–5 anos</th>
+              <th class="py-3 px-3 text-center">Total</th>
+              <th class="py-3 px-3">Observação / Data</th>
+            </tr>
+          </thead>
+          <tbody id="admin-rsvp-tbody" class="divide-y divide-deepOcean/10 text-sm text-deepOcean">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab Content 2: Messages List -->
+      <div id="admin-tab-messages" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION                                                    -->
   <!-- ===================================================================== -->
   <div
@@ -1084,190 +1432,272 @@
   <!-- ===================================================================== -->
   <script>
     /* ---------------------------------------------------------------------
-       1. SCROLL-DRIVEN VIDEO + PARALLAX CONTROLLER (CLOUDINARY VIDEO)
+       1. GPU-ACCELERATED VIDEO SCROLLYTELLING (SINGLE FETCH + ON-DEMAND RAF)
        --------------------------------------------------------------------- */
+    const VIDEO_URL = 'https://res.cloudinary.com/dtshawz5x/video/upload/f_mp4,q_auto:eco,w_1280/v1796428609/fundo_do_mar_qohuar.mp4';
     const bgVideo = document.getElementById('bg-video');
-    let targetVideoTime = 0;
-    let currentVideoTime = 0;
-    let targetScrollFraction = 0;
-    let currentScrollFraction = 0;
+    const aquaRaysLayer = document.getElementById('aqua-rays-layer');
     let isVideoReady = false;
+    let isSeeking = false;
+    let seekSafetyTimer = null;
+    let lastBackwardSeek = 0;
+    let hasUserScrolled = false;
+    let videoRafId = null;
+
+    function startVideoSyncLoop() {
+      if (videoRafId !== null) return;
+      videoRafId = requestAnimationFrame(updateScrollytellingVideo);
+    }
+
+    function stopVideoSyncLoop() {
+      if (videoRafId !== null) {
+        cancelAnimationFrame(videoRafId);
+        videoRafId = null;
+      }
+    }
 
     function revealBackgroundVideo() {
       if (!bgVideo || isVideoReady) return;
       isVideoReady = true;
-      bgVideo.style.opacity = '1';
-      try {
-        bgVideo.currentTime = 0.01;
-      } catch (e) {
-        // Ignore seek error before first frame decode
+      bgVideo.classList.remove('opacity-0');
+      bgVideo.classList.add('opacity-100');
+      if (aquaRaysLayer) {
+        aquaRaysLayer.classList.add('opacity-0');
       }
-      const raysLayer = document.getElementById('aqua-rays-layer');
-      if (raysLayer) raysLayer.style.opacity = '0';
+      bgVideo.playbackRate = 0.75;
+      bgVideo.play().catch(() => {});
+      startVideoSyncLoop();
+    }
+
+    // Wake up GPU sync loop only when the user actually scrolls
+    window.addEventListener(
+      'scroll',
+      () => {
+        if ((window.scrollY || document.documentElement.scrollTop) > 10) {
+          hasUserScrolled = true;
+        }
+        if (isVideoReady) {
+          startVideoSyncLoop();
+        }
+      },
+      { passive: true }
+    );
+
+    // Single optimized fetch into local memory (eliminates double download)
+    async function loadOptimizedVideoOnce() {
+      if (!bgVideo) return;
+      try {
+        const response = await fetch(VIDEO_URL, { mode: 'cors' });
+        if (!response.ok) throw new Error('Video fetch failed');
+        const blob = await response.blob();
+        bgVideo.src = URL.createObjectURL(blob);
+        bgVideo.load();
+      } catch (e) {
+        // Fallback to direct Cloudinary optimized stream
+        bgVideo.src = VIDEO_URL;
+        bgVideo.load();
+      }
     }
 
     if (bgVideo) {
       bgVideo.addEventListener('loadedmetadata', revealBackgroundVideo);
       bgVideo.addEventListener('loadeddata', revealBackgroundVideo);
       bgVideo.addEventListener('canplay', revealBackgroundVideo);
-      if (bgVideo.readyState >= 1) {
-        revealBackgroundVideo();
+
+      bgVideo.addEventListener('seeked', () => {
+        isSeeking = false;
+        clearTimeout(seekSafetyTimer);
+      });
+
+      // Defer video fetch slightly so first paint (Hero + Fonts) renders immediately
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => loadOptimizedVideoOnce(), { timeout: 1200 });
       } else {
-        bgVideo.load();
+        setTimeout(loadOptimizedVideoOnce, 150);
       }
     }
 
-    // Smooth interpolation loop for video playback AND depth parallax
-    function updateScrollytellingVideo() {
+    function safeSeek(time) {
+      if (!bgVideo || isSeeking) return;
+      isSeeking = true;
+      clearTimeout(seekSafetyTimer);
+      seekSafetyTimer = setTimeout(() => {
+        isSeeking = false;
+      }, 220);
+      try {
+        bgVideo.currentTime = time;
+      } catch (e) {
+        isSeeking = false;
+      }
+    }
+
+    // Hybrid GPU-native playback forward + throttled smooth rewind (pauses RAF when idle)
+    function updateScrollytellingVideo(now) {
+      videoRafId = null;
+
+      if (!bgVideo || !isVideoReady || !bgVideo.duration || isNaN(bgVideo.duration)) {
+        return;
+      }
+
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      targetScrollFraction = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      const scrollFraction = Math.min(1, Math.max(0, scrollTop / maxScroll));
 
-      // Smoothly interpolate scroll fraction for buttery parallax motion
-      currentScrollFraction += (targetScrollFraction - currentScrollFraction) * 0.08;
+      // Gentle intro waves at top of page before first scroll
+      if (!hasUserScrolled && scrollTop < 10) {
+        if (bgVideo.currentTime >= 0.85) {
+          if (!bgVideo.paused) bgVideo.pause();
+          return; // Stop RAF until user scrolls
+        }
+        startVideoSyncLoop();
+        return;
+      }
 
-      if (bgVideo) {
-        // Parallax vertical shift (+4% at top to -4% at bottom) + subtle zoom (1.14 -> 1.20)
-        const parallaxYPercent = 4 - currentScrollFraction * 8;
-        const parallaxScale = 1.14 + currentScrollFraction * 0.06;
-        bgVideo.style.transform = `translate3d(0, ${parallaxYPercent.toFixed(3)}%, 0) scale(${parallaxScale.toFixed(4)})`;
+      const targetTime = scrollFraction * (bgVideo.duration - 0.12);
+      const diff = targetTime - bgVideo.currentTime;
 
-        if (isVideoReady && bgVideo.duration && !isNaN(bgVideo.duration)) {
-          targetVideoTime = targetScrollFraction * (bgVideo.duration - 0.05);
-          currentVideoTime += (targetVideoTime - currentVideoTime) * 0.08;
-
-          if (!bgVideo.seeking && Math.abs(bgVideo.currentTime - currentVideoTime) > 0.01) {
-            bgVideo.currentTime = currentVideoTime;
+      if (diff > 0.05) {
+        if (diff > 2.2) {
+          if (!bgVideo.paused) bgVideo.pause();
+          safeSeek(targetTime);
+        } else {
+          const dynamicRate = Math.min(3.5, Math.max(0.55, diff * 3.0));
+          bgVideo.playbackRate = dynamicRate;
+          if (bgVideo.paused) {
+            bgVideo.play().catch(() => {});
           }
         }
+        startVideoSyncLoop();
+      } else if (diff < -0.06) {
+        if (!bgVideo.paused) bgVideo.pause();
+        if (!isSeeking && now - lastBackwardSeek >= 42) {
+          lastBackwardSeek = now;
+          const nextTime = Math.abs(diff) > 2.2
+            ? targetTime
+            : Math.max(0.01, bgVideo.currentTime + Math.max(diff * 0.4, -0.4));
+          safeSeek(nextTime);
+        }
+        startVideoSyncLoop();
+      } else {
+        if (!bgVideo.paused) {
+          bgVideo.pause();
+        }
+        // Reached target frame — let RAF rest to save mobile CPU & battery
       }
-      requestAnimationFrame(updateScrollytellingVideo);
     }
-    requestAnimationFrame(updateScrollytellingVideo);
 
     /* ---------------------------------------------------------------------
-       1A. SCROLL REVEAL OBSERVER FOR ALL SECTIONS
+       2. SCROLL REVEAL ANIMATION (INTERSECTION OBSERVER)
        --------------------------------------------------------------------- */
     function initScrollReveal() {
-      const revealElements = document.querySelectorAll('.reveal-item');
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if (!revealEls.length) return;
+
       if (!('IntersectionObserver' in window)) {
-        revealElements.forEach((el) => el.classList.add('reveal-visible'));
+        revealEls.forEach((el) => el.classList.add('reveal-visible'));
         return;
       }
 
       const observer = new IntersectionObserver(
-        (entries, obs) => {
+        (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('reveal-visible');
-              obs.unobserve(entry.target);
+              observer.unobserve(entry.target);
             }
           });
         },
-        {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px',
-        }
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
       );
 
-      revealElements.forEach((el) => observer.observe(el));
+      revealEls.forEach((el) => observer.observe(el));
     }
 
     /* ---------------------------------------------------------------------
-       1B. FROSTED GLASSMORPHISM MUSIC CONTROLLER
+       3. BACKGROUND MUSIC (AUTO-PLAY ON 1ST INTERACTION + PLAY/PAUSE BUTTON)
        --------------------------------------------------------------------- */
     const bgMusic = document.getElementById('bg-music');
     const musicToggleBtn = document.getElementById('music-toggle-btn');
     const iconMusicPlay = document.getElementById('icon-music-play');
     const iconMusicPause = document.getElementById('icon-music-pause');
     const musicStatusLabel = document.getElementById('music-status-label');
-    const musicEqualizer = document.getElementById('music-equalizer');
-    let isMusicPlaying = false;
-    let userPausedExplicitly = false;
+    let userPausedMusic = false;
 
-    function syncMusicUI(playing) {
-      isMusicPlaying = playing;
-      if (!iconMusicPlay || !iconMusicPause || !musicStatusLabel || !musicEqualizer) return;
-      if (playing) {
-        iconMusicPlay.classList.add('hidden');
-        iconMusicPause.classList.remove('hidden');
-        musicStatusLabel.textContent = 'Pausar Música';
-        musicEqualizer.classList.add('playing');
+    function syncMusicButtonUI(isPlaying) {
+      if (!musicToggleBtn) return;
+      if (isPlaying) {
+        musicToggleBtn.classList.add('playing');
+        if (iconMusicPlay) iconMusicPlay.classList.add('hidden');
+        if (iconMusicPause) iconMusicPause.classList.remove('hidden');
+        if (musicStatusLabel) musicStatusLabel.textContent = 'Pausar Música';
       } else {
-        iconMusicPause.classList.add('hidden');
-        iconMusicPlay.classList.remove('hidden');
-        musicStatusLabel.textContent = 'Tocar Música';
-        musicEqualizer.classList.remove('playing');
+        musicToggleBtn.classList.remove('playing');
+        if (iconMusicPlay) iconMusicPlay.classList.remove('hidden');
+        if (iconMusicPause) iconMusicPause.classList.add('hidden');
+        if (musicStatusLabel) musicStatusLabel.textContent = 'Tocar Música';
       }
-    }
-
-    if (bgMusic) {
-      bgMusic.addEventListener('play', () => syncMusicUI(true));
-      bgMusic.addEventListener('pause', () => syncMusicUI(false));
     }
 
     function toggleBackgroundMusic() {
       if (!bgMusic) return;
-      if (!bgMusic.paused) {
-        bgMusic.pause();
-        userPausedExplicitly = true;
-        syncMusicUI(false);
+      if (bgMusic.paused) {
+        userPausedMusic = false;
+        bgMusic.volume = 0.45;
+        bgMusic.play()
+          .then(() => syncMusicButtonUI(true))
+          .catch(() => showToast('Toque novamente para iniciar a música.'));
       } else {
-        bgMusic.volume = 0.65;
-        bgMusic
-          .play()
-          .then(() => {
-            userPausedExplicitly = false;
-            syncMusicUI(true);
-            removeAutoplayListeners();
-          })
-          .catch(() => {
-            showToast('Toque novamente para liberar o áudio no seu navegador.');
-          });
+        userPausedMusic = true;
+        bgMusic.pause();
+        syncMusicButtonUI(false);
       }
     }
 
-    // Activate music automatically on the user's very first interaction anywhere on the page
-    function attemptGentleAutoplay(event) {
-      if (isMusicPlaying || userPausedExplicitly || !bgMusic) return;
-      // Avoid double-triggering if the first click is directly on the Play/Pause button
-      if (event && musicToggleBtn && musicToggleBtn.contains(event.target)) return;
+    function startMusicOnFirstInteraction(event) {
+      if (!bgMusic || userPausedMusic || !bgMusic.paused) return;
+      if (musicToggleBtn && musicToggleBtn.contains(event.target)) return;
 
-      bgMusic.volume = 0.65;
-      bgMusic
-        .play()
+      bgMusic.volume = 0.45;
+      bgMusic.play()
         .then(() => {
-          syncMusicUI(true);
-          removeAutoplayListeners();
+          syncMusicButtonUI(true);
+          window.removeEventListener('click', startMusicOnFirstInteraction);
+          window.removeEventListener('touchstart', startMusicOnFirstInteraction);
+          window.removeEventListener('keydown', startMusicOnFirstInteraction);
         })
-        .catch(() => {
-          // Will retry on next interaction if browser blocked this event type
-        });
+        .catch(() => {});
     }
 
-    function removeAutoplayListeners() {
-      ['pointerdown', 'click', 'touchstart', 'keydown'].forEach((evt) => {
-        document.removeEventListener(evt, attemptGentleAutoplay);
-      });
-    }
-
-    ['pointerdown', 'click', 'touchstart', 'keydown'].forEach((evt) => {
-      document.addEventListener(evt, attemptGentleAutoplay, { passive: true });
-    });
+    window.addEventListener('click', startMusicOnFirstInteraction, { passive: true });
+    window.addEventListener('touchstart', startMusicOnFirstInteraction, { passive: true });
+    window.addEventListener('keydown', startMusicOnFirstInteraction, { passive: true });
 
     /* ---------------------------------------------------------------------
-       2. LIVE COUNTDOWN TIMER (20 de Novembro de 2027 às 16:30)
+       4. NAVIGATION, MAPS, COUNTDOWN TIMER & WHATSAPP RSVP
        --------------------------------------------------------------------- */
-    const weddingDate = new Date('2027-11-20T16:30:00-03:00').getTime();
+    const WHATSAPP_NUMBER = '5571993233142';
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function toggleEmbeddedMap(mapId) {
+      const mapEl = document.getElementById(mapId);
+      if (mapEl) mapEl.classList.toggle('hidden');
+    }
+
+    // Live Countdown to November 20, 2027 16:30 BRT
+    const WEDDING_DATE = new Date('2027-11-20T16:30:00-03:00').getTime();
 
     function updateCountdown() {
       const now = Date.now();
-      const diff = Math.max(0, weddingDate - now);
+      const distance = Math.max(0, WEDDING_DATE - now);
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
 
       const elDays = document.getElementById('cd-days');
       const elHours = document.getElementById('cd-hours');
@@ -1279,81 +1709,289 @@
       if (elMinutes) elMinutes.textContent = String(minutes).padStart(2, '0');
       if (elSeconds) elSeconds.textContent = String(seconds).padStart(2, '0');
     }
+
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* ---------------------------------------------------------------------
-       3. NAVIGATION & EMBEDDED MAPS TOGGLES
-       --------------------------------------------------------------------- */
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-
-    function toggleEmbeddedMap(mapId) {
-      const el = document.getElementById(mapId);
-      if (el) el.classList.toggle('hidden');
-    }
-
-    /* ---------------------------------------------------------------------
-       4. RSVP FORM -> WHATSAPP (5571993233142)
-       --------------------------------------------------------------------- */
-    const WHATSAPP_NUMBER = '5571993233142';
+    // RSVP Guest Age Group Counters
     const ageCounts = {
       adults: 1,
       kids6to12: 0,
       kids0to5: 0,
     };
 
-    function updateAgeCount(key, delta) {
-      ageCounts[key] = Math.max(0, ageCounts[key] + delta);
-      const counterEl = document.getElementById(`count-${key}`);
-      if (counterEl) counterEl.textContent = ageCounts[key];
-    }
-
-    function toggleGuestCounters(isAttending) {
+    function toggleGuestCounters(show) {
       const wrapper = document.getElementById('age-counters-wrapper');
       if (!wrapper) return;
-      if (isAttending) {
+      if (show) {
         wrapper.classList.remove('hidden');
       } else {
         wrapper.classList.add('hidden');
       }
     }
 
+    function updateAgeCount(group, delta) {
+      if (!(group in ageCounts)) return;
+      const minVal = group === 'adults' ? 1 : 0;
+      ageCounts[group] = Math.max(minVal, Math.min(20, ageCounts[group] + delta));
+      const countEl = document.getElementById(`count-${group}`);
+      if (countEl) countEl.textContent = ageCounts[group];
+    }
+
     function handleRsvpSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('rsvp-name').value.trim();
-      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const attendanceEl = document.querySelector('input[name="attendance"]:checked');
+      const attendance = attendanceEl ? attendanceEl.value : 'Sim, eu vou!';
       const note = document.getElementById('rsvp-note').value.trim();
 
-      let message = `Olá, Jamilly & Lucas! 💍✨\n\n`;
-      message += `*Confirmação de Presença — Casamento*\n`;
-      message += `• *Convidado(a):* ${name}\n`;
-      message += `• *Resposta:* ${attendance}\n`;
+      if (!name) return;
 
-      if (attendance.startsWith('Sim')) {
-        const totalPeople = ageCounts.adults + ageCounts.kids6to12 + ageCounts.kids0to5;
-        message += `\n*Quantidade por Faixa de Idade:*\n`;
-        message += `• Adultos: ${ageCounts.adults}\n`;
-        message += `• Crianças (6 a 12 anos): ${ageCounts.kids6to12}\n`;
-        message += `• Crianças (0 a 5 anos): ${ageCounts.kids0to5}\n`;
-        message += `• *Total de pessoas:* ${totalPeople}\n`;
+      const isAttending = attendance.toLowerCase().includes('sim');
+      const adults = isAttending ? ageCounts.adults : 0;
+      const kids6to12 = isAttending ? ageCounts.kids6to12 : 0;
+      const kids0to5 = isAttending ? ageCounts.kids0to5 : 0;
+      const total = adults + kids6to12 + kids0to5;
+
+      const newRsvp = {
+        date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        name,
+        attendance,
+        adults,
+        kids6to12,
+        kids0to5,
+        total,
+        note,
+      };
+
+      // Salva localmente e envia para a Planilha do Google em segundo plano
+      cachedRsvps.unshift(newRsvp);
+      try {
+        localStorage.setItem('jl_wedding_rsvps', JSON.stringify(cachedRsvps));
+      } catch (e) {}
+
+      if (GOOGLE_SHEETS_WEBAPP_URL) {
+        fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'rsvp', ...newRsvp }),
+        }).catch(() => {});
+      }
+
+      let message =
+        `Olá, Jamilly & Lucas! 💍✨\n\n` +
+        `*Confirmação de Presença — Casamento*\n` +
+        `*Convidado:* ${name}\n` +
+        `*Resposta:* ${attendance}\n`;
+
+      if (isAttending) {
+        message +=
+          `\n*Quantidade de Pessoas (${total} no total):*\n` +
+          `• Adultos (+12 anos): ${adults}\n` +
+          `• Crianças (6 a 12 anos): ${kids6to12}\n` +
+          `• Crianças (0 a 5 anos): ${kids0to5}\n`;
       }
 
       if (note) {
-        message += `\n• *Observação:* ${note}\n`;
+        message += `\n*Observação:* ${note}\n`;
       }
 
-      const encoded = encodeURIComponent(message);
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      showToast('Abrindo WhatsApp para enviar sua confirmação!');
+      showToast('Confirmação registrada! Abrindo o WhatsApp...');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     }
 
     /* ---------------------------------------------------------------------
-       5. MURAL DE RECADOS (GUESTBOOK WITH LOCALSTORAGE)
+       4.5 GALERIA INTELIGENTE (1 FOTO CENTRALIZADA / 2+ EM MARQUEE LOOP)
        --------------------------------------------------------------------- */
+    const COUPLE_PHOTOS = [
+      {
+        url: 'https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/7_fmj538.jpg',
+        caption: 'Nosso momento feliz',
+      },
+      {
+        url: 'https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/8_bu7nkl.jpg',
+        caption: 'Amor em cada olhar',
+      },
+      {
+        url: 'https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/9_mkidiv.jpg',
+        caption: 'Juntos para sempre',
+      },
+      {
+        url: 'https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/10_hptlok.jpg',
+        caption: 'Contando os dias para o Sim',
+      },
+    ];
+
+    const PHOTO_ZOOM_DURATION_MS = 4500;
+    let photoZoomTimer = null;
+
+    function renderCoupleGallery() {
+      const root = document.getElementById('couple-gallery-root');
+      const helperText = document.getElementById('gallery-helper-text');
+      if (!root) return;
+
+      if (!COUPLE_PHOTOS.length) {
+        root.innerHTML = '';
+        return;
+      }
+
+      // Modo Inteligente 1: Somente 1 foto -> Centralizada com título abaixo
+      if (COUPLE_PHOTOS.length === 1) {
+        const photo = COUPLE_PHOTOS[0];
+        if (helperText) {
+          helperText.textContent = 'Um registro especial desse capítulo inesquecível.';
+        }
+
+        root.innerHTML = `
+          <div class="flex flex-col items-center justify-center">
+            <figure
+              role="button"
+              tabindex="0"
+              aria-label="Ampliar foto: ${escapeHtml(photo.caption)}"
+              onclick="openPhotoZoom(0)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoZoom(0);}"
+              class="cursor-pointer group max-w-md w-full rounded-3xl overflow-hidden bg-white/85 border border-champagneGold/45 shadow-xl p-3 transition-transform duration-300 hover:scale-[1.02]"
+            >
+              <div class="rounded-2xl overflow-hidden aspect-[4/5] bg-deepOcean/10">
+                <img
+                  src="${photo.url}"
+                  alt="${escapeHtml(photo.caption)}"
+                  width="600"
+                  height="750"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/600x750/0A4652/FAF8F5?text=Jamilly+%26+Lucas'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <figcaption class="pt-4 pb-2 text-center">
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-deepOcean">${escapeHtml(photo.caption)}</p>
+              </figcaption>
+            </figure>
+          </div>
+        `;
+        return;
+      }
+
+      // Modo Inteligente 2: 2 ou mais fotos -> Marquee infinito contínuo
+      if (helperText) {
+        helperText.textContent = 'Toque em qualquer foto para pausar e ampliar — após alguns segundos ela retorna ao loop automaticamente.';
+      }
+
+      const durationSeconds = Math.max(20, COUPLE_PHOTOS.length * 7);
+      const buildSlideCards = () =>
+        COUPLE_PHOTOS.map(
+          (photo, idx) => `
+            <figure
+              role="button"
+              tabindex="0"
+              aria-label="Ampliar foto: ${escapeHtml(photo.caption)}"
+              onclick="openPhotoZoom(${idx})"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoZoom(${idx});}"
+              class="shrink-0 w-60 sm:w-72 mx-2.5 sm:mx-3.5 cursor-pointer group rounded-3xl bg-white/85 border border-champagneGold/45 shadow-lg p-2.5 transition-transform duration-300 hover:-translate-y-1.5 hover:border-champagneGold"
+            >
+              <div class="rounded-2xl overflow-hidden aspect-[4/5] bg-deepOcean/10 relative">
+                <img
+                  src="${photo.url}"
+                  alt="${escapeHtml(photo.caption)}"
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/600x750/0A4652/FAF8F5?text=Jamilly+%26+Lucas'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-deepOcean/75 text-[#E8C97A] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-xs shadow-md">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </span>
+              </div>
+              <figcaption class="pt-3 pb-1 px-2 text-center">
+                <p class="font-serif text-xl font-bold text-deepOcean truncate">${escapeHtml(photo.caption)}</p>
+              </figcaption>
+            </figure>
+          `
+        ).join('');
+
+      // Duplica o conjunto para loop 100% contínuo sem cortes
+      root.innerHTML = `
+        <div class="marquee-viewport py-2">
+          <div id="couple-marquee-track" class="marquee-track" style="--marquee-duration: ${durationSeconds}s;">
+            ${buildSlideCards()}
+            ${buildSlideCards()}
+          </div>
+        </div>
+      `;
+    }
+
+    function openPhotoZoom(index) {
+      const photo = COUPLE_PHOTOS[index];
+      const modal = document.getElementById('photo-zoom-modal');
+      const card = document.getElementById('photo-zoom-card');
+      const img = document.getElementById('photo-zoom-img');
+      const caption = document.getElementById('photo-zoom-caption');
+      const progress = document.getElementById('photo-zoom-progress');
+      const track = document.getElementById('couple-marquee-track');
+
+      if (!photo || !modal || !card || !img) return;
+
+      // Pausa o marquee enquanto a foto está ampliada
+      if (track) track.classList.add('is-paused');
+
+      img.src = photo.url;
+      img.alt = photo.caption;
+      if (caption) caption.textContent = photo.caption;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Reinicia animação da barra de contagem regressiva
+      if (progress) {
+        progress.classList.remove('zoom-progress-fill');
+        void progress.offsetWidth;
+        progress.classList.add('zoom-progress-fill');
+      }
+
+      requestAnimationFrame(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      });
+
+      clearTimeout(photoZoomTimer);
+      photoZoomTimer = setTimeout(() => {
+        closePhotoZoom();
+      }, PHOTO_ZOOM_DURATION_MS);
+    }
+
+    function closePhotoZoom() {
+      const modal = document.getElementById('photo-zoom-modal');
+      const card = document.getElementById('photo-zoom-card');
+      const track = document.getElementById('couple-marquee-track');
+
+      clearTimeout(photoZoomTimer);
+
+      if (card) {
+        card.classList.remove('scale-100', 'opacity-100');
+        card.classList.add('scale-95', 'opacity-0');
+      }
+
+      setTimeout(() => {
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        // Retoma o loop do marquee automaticamente
+        if (track) track.classList.remove('is-paused');
+      }, 220);
+    }
+
+    /* ---------------------------------------------------------------------
+       5. MURAL DE RECADOS & RSVP (GOOGLE SHEETS UNIFICADO + PAINEL #admin)
+       --------------------------------------------------------------------- */
+    // URL oficial do Web App do Google Apps Script (/exec)
+    const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxWh67GiZ0QxsUEdhgNflNOGW1QZoxPRrUSzZJjITPvA_MSJTZmVia1hR7idxIfQLGBww/exec';
+    const ADMIN_PASSWORD = '@festa';
+
     const DEFAULT_MESSAGES = [
       {
         name: 'Camila & Rafael Andrade',
@@ -1375,21 +2013,92 @@
       },
     ];
 
-    function getGuestbookMessages() {
+    let cachedGuestbookMessages = [...DEFAULT_MESSAGES];
+    let cachedRsvps = [];
+    let isAdminAuthenticated = false;
+    const GUESTBOOK_PAGE_SIZE = 4;
+    let visibleGuestbookCount = GUESTBOOK_PAGE_SIZE;
+
+    function getLocalGuestbookMessages() {
       try {
         const saved = localStorage.getItem('jl_wedding_guestbook');
-        return saved ? JSON.parse(saved) : DEFAULT_MESSAGES;
+        return saved ? JSON.parse(saved) : [...DEFAULT_MESSAGES];
       } catch (e) {
-        return DEFAULT_MESSAGES;
+        return [...DEFAULT_MESSAGES];
       }
     }
 
-    function renderGuestbook() {
-      const listEl = document.getElementById('guestbook-list');
-      if (!listEl) return;
-      const messages = getGuestbookMessages();
+    function getLocalRsvps() {
+      try {
+        const saved = localStorage.getItem('jl_wedding_rsvps');
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
 
-      listEl.innerHTML = messages
+    async function loadGuestbookFromCloud() {
+      cachedGuestbookMessages = getLocalGuestbookMessages();
+      cachedRsvps = getLocalRsvps();
+      renderGuestbook(cachedGuestbookMessages);
+
+      if (!GOOGLE_SHEETS_WEBAPP_URL) return;
+
+      try {
+        const response = await fetch(GOOGLE_SHEETS_WEBAPP_URL, { method: 'GET' });
+        if (!response.ok) return;
+        const payload = await response.json();
+
+        // Suporta novo formato unificado { messages, rsvps } e formato antigo (array)
+        const cloudMessages = Array.isArray(payload) ? payload : payload.messages;
+        const cloudRsvps = !Array.isArray(payload) && Array.isArray(payload.rsvps) ? payload.rsvps : null;
+
+        if (Array.isArray(cloudMessages) && cloudMessages.length > 0) {
+          cachedGuestbookMessages = cloudMessages;
+          try {
+            localStorage.setItem('jl_wedding_guestbook', JSON.stringify(cloudMessages));
+          } catch (e) {}
+          renderGuestbook(cachedGuestbookMessages);
+        }
+
+        if (cloudRsvps) {
+          cachedRsvps = cloudRsvps;
+          try {
+            localStorage.setItem('jl_wedding_rsvps', JSON.stringify(cloudRsvps));
+          } catch (e) {}
+        }
+
+        if (isAdminAuthenticated) {
+          renderAdminDashboard();
+        }
+      } catch (e) {
+        // Mantém exibição local se estiver offline
+      }
+    }
+
+    function renderGuestbook(messages = cachedGuestbookMessages) {
+      const listEl = document.getElementById('guestbook-list');
+      const countBadge = document.getElementById('guestbook-count-badge');
+      const showingInfo = document.getElementById('guestbook-showing-info');
+      const loadMoreWrap = document.getElementById('guestbook-load-more-wrap');
+      const loadMoreLabel = document.getElementById('guestbook-load-more-label');
+      if (!listEl) return;
+
+      const total = messages.length;
+      const visibleMessages = messages.slice(0, visibleGuestbookCount);
+      const remaining = Math.max(0, total - visibleMessages.length);
+
+      if (countBadge) {
+        countBadge.textContent =
+          total === 1 ? '1 mensagem de carinho' : `${total} mensagens de carinho`;
+      }
+
+      if (showingInfo) {
+        showingInfo.textContent =
+          total > 0 ? `Mostrando ${visibleMessages.length} de ${total}` : '';
+      }
+
+      listEl.innerHTML = visibleMessages
         .map(
           (item) => `
           <div class="glass-card rounded-2xl p-5 border border-white/80 transition-all hover:border-champagneGold">
@@ -1407,152 +2116,444 @@
         `
         )
         .join('');
+
+      if (loadMoreWrap && loadMoreLabel) {
+        if (remaining > 0) {
+          loadMoreWrap.classList.remove('hidden');
+          const nextBatch = Math.min(GUESTBOOK_PAGE_SIZE, remaining);
+          loadMoreLabel.textContent = `Carregar mais ${nextBatch} recado${nextBatch > 1 ? 's' : ''} (${remaining} restante${remaining > 1 ? 's' : ''})`;
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
     }
 
-    function handleGuestbookSubmit(event) {
+    function loadMoreGuestbookMessages() {
+      visibleGuestbookCount += GUESTBOOK_PAGE_SIZE;
+      renderGuestbook(cachedGuestbookMessages);
+    }
+
+    async function handleGuestbookSubmit(event) {
       event.preventDefault();
+      const submitBtn = event.target.querySelector('button[type="submit"]');
       const name = document.getElementById('gb-name').value.trim();
       const relation = document.getElementById('gb-relation').value;
       const message = document.getElementById('gb-message').value.trim();
 
       if (!name || !message) return;
 
-      const messages = getGuestbookMessages();
-      messages.unshift({
+      const newEntry = {
         name,
         relation,
         message,
         date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }),
-      });
+      };
 
+      cachedGuestbookMessages.unshift(newEntry);
       try {
-        localStorage.setItem('jl_wedding_guestbook', JSON.stringify(messages));
-      } catch (e) {
-        // Ignore storage quota errors
-      }
+        localStorage.setItem('jl_wedding_guestbook', JSON.stringify(cachedGuestbookMessages));
+      } catch (e) {}
 
       event.target.reset();
-      renderGuestbook();
-      showToast('Seu recado foi publicado no mural do casal!');
+      renderGuestbook(cachedGuestbookMessages);
+
+      if (GOOGLE_SHEETS_WEBAPP_URL) {
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ type: 'guestbook', ...newEntry }),
+          });
+          showToast('Recado publicado ao vivo na planilha dos noivos!');
+        } catch (e) {
+          showToast('Recado salvo localmente!');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      } else {
+        showToast('Seu recado foi publicado no mural do casal!');
+      }
     }
 
     /* ---------------------------------------------------------------------
-       6. LISTA DE PRESENTES, CARRINHO E GERAÇÃO DE PIX
+       5.5 PAINEL DO ANFITRIÃO (#admin)
        --------------------------------------------------------------------- */
-    const GIFT_PRODUCTS = [
+    function openAdminFromFooter() {
+      window.location.hash = '#admin';
+      checkAdminHash();
+    }
+
+    function checkAdminHash() {
+      const overlay = document.getElementById('admin-overlay');
+      const loginBox = document.getElementById('admin-login-box');
+      const dashBox = document.getElementById('admin-dashboard-box');
+      if (!overlay || !loginBox || !dashBox) return;
+
+      if (window.location.hash.toLowerCase() === '#admin') {
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (isAdminAuthenticated) {
+          loginBox.classList.add('hidden');
+          dashBox.classList.remove('hidden');
+          renderAdminDashboard();
+        } else {
+          dashBox.classList.add('hidden');
+          loginBox.classList.remove('hidden');
+          const pwdInput = document.getElementById('admin-password-input');
+          if (pwdInput) {
+            pwdInput.value = '';
+            setTimeout(() => pwdInput.focus(), 100);
+          }
+        }
+      } else {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-password-input');
+      const errEl = document.getElementById('admin-login-error');
+      if (!input) return;
+
+      if (input.value.trim() === ADMIN_PASSWORD) {
+        isAdminAuthenticated = true;
+        if (errEl) errEl.classList.add('hidden');
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard-box').classList.remove('hidden');
+        renderAdminDashboard();
+        loadGuestbookFromCloud();
+      } else {
+        if (errEl) errEl.classList.remove('hidden');
+        input.select();
+      }
+    }
+
+    function closeAdminPanel() {
+      isAdminAuthenticated = false;
+      if (window.location.hash.toLowerCase() === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      checkAdminHash();
+    }
+
+    async function refreshAdminData() {
+      showToast('Atualizando dados do painel...');
+      await loadGuestbookFromCloud();
+      renderAdminDashboard();
+    }
+
+    function switchAdminTab(tab) {
+      const rsvpPanel = document.getElementById('admin-tab-rsvps');
+      const msgPanel = document.getElementById('admin-tab-messages');
+      const btnRsvp = document.getElementById('tab-btn-rsvps');
+      const btnMsg = document.getElementById('tab-btn-messages');
+
+      if (tab === 'rsvps') {
+        rsvpPanel.classList.remove('hidden');
+        msgPanel.classList.add('hidden');
+        btnRsvp.className = 'px-5 py-2.5 rounded-xl bg-champagneGold text-pearlWhite text-xs sm:text-sm font-bold shadow-md transition-all';
+        btnMsg.className = 'px-5 py-2.5 rounded-xl bg-white/15 text-pearlWhite hover:bg-white/25 text-xs sm:text-sm font-semibold transition-all';
+      } else {
+        rsvpPanel.classList.add('hidden');
+        msgPanel.classList.remove('hidden');
+        btnMsg.className = 'px-5 py-2.5 rounded-xl bg-champagneGold text-pearlWhite text-xs sm:text-sm font-bold shadow-md transition-all';
+        btnRsvp.className = 'px-5 py-2.5 rounded-xl bg-white/15 text-pearlWhite hover:bg-white/25 text-xs sm:text-sm font-semibold transition-all';
+      }
+    }
+
+    function renderAdminDashboard() {
+      const syncBadge = document.getElementById('admin-sync-badge');
+      if (syncBadge) {
+        if (GOOGLE_SHEETS_WEBAPP_URL) {
+          syncBadge.textContent = 'Google Sheets Conectado';
+          syncBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider';
+        } else {
+          syncBadge.textContent = 'Aguardando Link da Planilha (Modo Local)';
+          syncBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider';
+        }
+      }
+
+      let totalConfirmed = 0;
+      let totalAdults = 0;
+      let totalKids6to12 = 0;
+      let totalKids0to5 = 0;
+      let yesResponses = 0;
+      let declinedResponses = 0;
+
+      cachedRsvps.forEach((r) => {
+        const isYes = String(r.attendance || '').toLowerCase().includes('sim');
+        if (isYes) {
+          yesResponses += 1;
+          const a = Number(r.adults) || 0;
+          const k1 = Number(r.kids6to12) || 0;
+          const k2 = Number(r.kids0to5) || 0;
+          totalAdults += a;
+          totalKids6to12 += k1;
+          totalKids0to5 += k2;
+          totalConfirmed += a + k1 + k2;
+        } else {
+          declinedResponses += 1;
+        }
+      });
+
+      const totalKids = totalKids6to12 + totalKids0to5;
+
+      document.getElementById('kpi-total-confirmed').textContent = totalConfirmed;
+      document.getElementById('kpi-rsvp-yes-count').textContent = `${yesResponses} resposta(s) "Sim"`;
+      document.getElementById('kpi-total-adults').textContent = totalAdults;
+      document.getElementById('kpi-total-kids').textContent = totalKids;
+      document.getElementById('kpi-kids-breakdown').textContent = `${totalKids6to12} (6–12) • ${totalKids0to5} (0–5)`;
+      document.getElementById('kpi-total-declined').textContent = declinedResponses;
+      document.getElementById('kpi-total-messages').textContent = cachedGuestbookMessages.length;
+
+      // Renderizar tabela de confirmações
+      const tbody = document.getElementById('admin-rsvp-tbody');
+      if (tbody) {
+        if (!cachedRsvps.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-10 text-center text-deepOcean/60 text-sm">
+                Nenhuma confirmação registrada ainda. Faça um teste no formulário de presença do convite!
+              </td>
+            </tr>
+          `;
+        } else {
+          tbody.innerHTML = cachedRsvps
+            .map((r) => {
+              const isYes = String(r.attendance || '').toLowerCase().includes('sim');
+              const badgeClass = isYes
+                ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                : 'bg-rose-100 text-rose-800 border-rose-200';
+              return `
+                <tr class="hover:bg-aquaLight/20 transition-colors">
+                  <td class="py-3.5 px-3 font-bold text-deepOcean">${escapeHtml(r.name)}</td>
+                  <td class="py-3.5 px-3">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+                      ${isYes ? 'Confirmado' : 'Não vai'}
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-3 text-center font-semibold">${Number(r.adults) || 0}</td>
+                  <td class="py-3.5 px-3 text-center font-semibold">${Number(r.kids6to12) || 0}</td>
+                  <td class="py-3.5 px-3 text-center font-semibold">${Number(r.kids0to5) || 0}</td>
+                  <td class="py-3.5 px-3 text-center font-bold text-softGold">${Number(r.total) || 0}</td>
+                  <td class="py-3.5 px-3 text-xs text-deepOcean/75">
+                    ${r.note ? `<p class="font-medium text-deepOcean">"${escapeHtml(r.note)}"</p>` : ''}
+                    <span class="text-[11px] opacity-75">${escapeHtml(r.date || '')}</span>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      // Renderizar lista de mensagens no painel
+      const msgContainer = document.getElementById('admin-tab-messages');
+      if (msgContainer) {
+        msgContainer.innerHTML = cachedGuestbookMessages
+          .map(
+            (m) => `
+            <div class="rounded-2xl bg-white/95 border border-champagneGold/45 p-5 shadow-md">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-serif text-xl font-bold text-deepOcean">${escapeHtml(m.name)}</h4>
+                <span class="px-2.5 py-0.5 rounded-full bg-deepOcean/10 text-deepOcean text-[11px] font-semibold">
+                  ${escapeHtml(m.relation)}
+                </span>
+              </div>
+              <p class="text-sm text-deepOcean/90 italic">"${escapeHtml(m.message)}"</p>
+              <p class="text-[11px] text-softGold font-semibold mt-3 text-right">${escapeHtml(m.date)}</p>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function exportRsvpsToCsv() {
+      if (!cachedRsvps.length) {
+        showToast('Ainda não há confirmações para exportar.');
+        return;
+      }
+      const headers = ['Data', 'Nome', 'Resposta', 'Adultos', 'Criancas_6_12', 'Criancas_0_5', 'Total', 'Observacao'];
+      const rows = cachedRsvps.map((r) => [
+        r.date || '',
+        r.name || '',
+        r.attendance || '',
+        r.adults || 0,
+        r.kids6to12 || 0,
+        r.kids0to5 || 0,
+        r.total || 0,
+        r.note || '',
+      ]);
+      const csvContent =
+        '\uFEFF' +
+        [headers, ...rows]
+          .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(';'))
+          .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'confirmacoes-jamilly-lucas.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Planilha CSV exportada com sucesso!');
+    }
+
+    window.addEventListener('hashchange', checkAdminHash);
+
+    /* ---------------------------------------------------------------------
+       6. LISTA DE PRESENTES (CATÁLOGO, FILTROS, CARRINHO & PIX)
+       --------------------------------------------------------------------- */
+    const GIFT_CATALOG = [
       {
-        id: 1,
-        title: 'Jantar romântico à beira-mar',
-        price: 200.0,
+        id: 'jantar-varanda',
+        title: 'Jantar no restaurante Varanda',
         category: 'luademel',
-        image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=600&q=80',
+        price: 200,
+        image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80',
+        description: 'Um jantar romântico à luz de velas à beira-mar na lua de mel.',
       },
       {
-        id: 2,
+        id: 'vinho-espumante',
         title: 'Garrafa de vinho espumante',
-        price: 100.0,
         category: 'luademel',
+        price: 100,
         image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80',
+        description: 'Brinde especial ao pôr do sol para celebrar o nosso "Sim".',
       },
       {
-        id: 3,
-        title: 'Diária — resort frente-mar',
-        price: 350.0,
+        id: 'diaria-hotel',
+        title: 'Diária - hotel',
         category: 'luademel',
+        price: 350,
         image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80',
+        description: 'Uma noite inesquecível com vista para o oceano na lua de mel.',
       },
       {
-        id: 4,
-        title: 'Almoço especial na lua de mel',
-        price: 110.0,
+        id: 'almoco-pignatella',
+        title: 'Almoço no Restaurante Pignatella',
         category: 'luademel',
+        price: 110,
         image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80',
+        description: 'Almoço especial para recarregar as energias durante a viagem.',
       },
       {
-        id: 5,
+        id: 'passeio-barco',
         title: 'Passeio de barco ao pôr do sol',
-        price: 280.0,
         category: 'luademel',
+        price: 280,
         image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
+        description: 'Navegação romântica pelas águas cristalinas da lua de mel.',
       },
       {
-        id: 6,
-        title: 'Cafeteira expresso para o lar',
-        price: 320.0,
+        id: 'jogo-jantar',
+        title: 'Aparelho de jantar porcelana',
         category: 'casa',
+        price: 320,
+        image: 'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80',
+        description: 'Para receber família e amigos com carinho no nosso novo lar.',
+      },
+      {
+        id: 'cafeteira-espresso',
+        title: 'Cafeteira espresso do casal',
+        category: 'casa',
+        price: 250,
         image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=600&q=80',
+        description: 'Para os nossos cafés da manhã demorados aos domingos.',
       },
       {
-        id: 7,
-        title: 'Jogo de taças de cristal',
-        price: 180.0,
+        id: 'enxoval-cama',
+        title: 'Jogo de cama percal 400 fios',
         category: 'casa',
-        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
-      },
-      {
-        id: 8,
-        title: 'Cota Lua de Mel dos Sonhos',
-        price: 500.0,
-        category: 'luademel',
-        image: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=600&q=80',
+        price: 190,
+        image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80',
+        description: 'Conforto e aconchego para a nossa nova casa.',
       },
     ];
 
+    let currentGiftFilter = 'all';
     let cart = [];
-    let activeFilter = 'all';
 
     function formatBRL(value) {
-      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      return Number(value || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+      });
     }
 
     function filterGifts(category) {
-      activeFilter = category;
+      currentGiftFilter = category;
+
       document.querySelectorAll('.gift-filter-btn').forEach((btn) => {
-        if (btn.dataset.filter === category) {
+        const isActive = btn.dataset.filter === category;
+        if (isActive) {
           btn.className = 'gift-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-deepOcean text-pearlWhite transition-all';
         } else {
           btn.className = 'gift-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/75 text-deepOcean border border-deepOcean/20 hover:border-champagneGold transition-all';
         }
       });
+
       renderGiftsGrid();
     }
 
     function renderGiftsGrid() {
       const grid = document.getElementById('gifts-grid');
       if (!grid) return;
-      const filtered = activeFilter === 'all'
-        ? GIFT_PRODUCTS
-        : GIFT_PRODUCTS.filter((p) => p.category === activeFilter);
+
+      const filtered =
+        currentGiftFilter === 'all'
+          ? GIFT_CATALOG
+          : GIFT_CATALOG.filter((item) => item.category === currentGiftFilter);
 
       grid.innerHTML = filtered
         .map(
-          (product) => `
-          <div class="glass-card-light rounded-2xl overflow-hidden flex flex-col justify-between group transition-transform duration-300 hover:-translate-y-1">
+          (gift) => `
+          <div class="glass-card-light rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             <div>
-              <div class="h-44 overflow-hidden bg-deepOcean relative">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-deepOcean/10">
                 <img
-                  src="${product.image}"
-                  alt="${escapeHtml(product.title)}"
-                  onerror="this.src='https://placehold.co/600x400/0E3B43/FAF8F5?text=Presente+J%26L'"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  src="${gift.image}"
+                  alt="${escapeHtml(gift.title)}"
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/600x450/0A4652/FAF8F5?text=Presente+JL'"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div class="p-4">
-                <h3 class="font-sans font-semibold text-abyssalNavy text-sm sm:text-base leading-snug min-h-[2.75rem]">
-                  ${escapeHtml(product.title)}
+              <div class="p-4 sm:p-5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-aquaLight/70 text-deepOcean text-[10px] uppercase tracking-wider font-bold mb-2">
+                  ${gift.category === 'luademel' ? 'Lua de Mel' : 'Nosso Novo Lar'}
+                </span>
+                <h3 class="font-serif text-xl font-bold text-deepOcean leading-snug mb-1">
+                  ${escapeHtml(gift.title)}
                 </h3>
-                <p class="text-deepOcean font-bold text-base mt-1.5">
-                  ${formatBRL(product.price)}
+                <p class="text-xs text-deepOcean/75 leading-relaxed mb-3">
+                  ${escapeHtml(gift.description)}
+                </p>
+                <p class="font-serif text-2xl font-bold text-softGold">
+                  ${formatBRL(gift.price)}
                 </p>
               </div>
             </div>
 
-            <div class="px-4 pb-4">
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5">
               <button
-                onclick="addToCart(${product.id})"
-                class="w-full py-2.5 px-4 rounded-full bg-deepOcean hover:bg-champagneGold text-pearlWhite hover:text-abyssalNavy font-semibold text-xs sm:text-sm transition-colors shadow-md flex items-center justify-center gap-2"
+                type="button"
+                onclick="addToCart('${gift.id}')"
+                class="w-full py-3 px-4 rounded-2xl gold-btn font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md"
               >
-                <i class="fa-solid fa-plus text-xs"></i>
+                <i class="fa-solid fa-cart-plus"></i>
                 Adicionar à lista
               </button>
             </div>
@@ -1562,68 +2563,75 @@
         .join('');
     }
 
-    function addToCart(productId) {
-      const product = GIFT_PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
+    function addToCart(giftId) {
+      const gift = GIFT_CATALOG.find((g) => g.id === giftId);
+      if (!gift) return;
 
-      const existing = cart.find((item) => item.id === productId);
+      const existing = cart.find((item) => item.id === giftId);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...product, qty: 1 });
+        cart.push({ ...gift, qty: 1 });
       }
 
       updateCartUI();
-      showToast(`"${product.title}" adicionado ao carrinho!`);
+      showToast(`"${gift.title}" adicionado ao carrinho!`);
     }
 
-    function updateCartQty(productId, delta) {
-      const idx = cart.findIndex((item) => item.id === productId);
-      if (idx === -1) return;
+    function updateCartQty(giftId, delta) {
+      const item = cart.find((i) => i.id === giftId);
+      if (!item) return;
 
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== giftId);
       }
+
+      updateCartUI();
+    }
+
+    function removeFromCart(giftId) {
+      cart = cart.filter((i) => i.id !== giftId);
       updateCartUI();
     }
 
     function getCartTotals() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      return { totalItems, totalPrice };
+      return cart.reduce(
+        (acc, item) => {
+          acc.totalItems += item.qty;
+          acc.totalPrice += item.price * item.qty;
+          return acc;
+        },
+        { totalItems: 0, totalPrice: 0 }
+      );
     }
 
     function updateCartUI() {
       const { totalItems, totalPrice } = getCartTotals();
 
-      const navCartCount = document.getElementById('nav-cart-count');
-      if (navCartCount) navCartCount.textContent = totalItems;
-
-      const sectionCartCount = document.getElementById('section-cart-count');
-      if (sectionCartCount) sectionCartCount.textContent = totalItems;
-
-      const sectionCartTotal = document.getElementById('section-cart-total');
-      if (sectionCartTotal) sectionCartTotal.textContent = formatBRL(totalPrice);
-
-      const drawerTotalPrice = document.getElementById('drawer-total-price');
-      if (drawerTotalPrice) drawerTotalPrice.textContent = formatBRL(totalPrice);
-
-      const pixTotalDisplay = document.getElementById('pix-total-display');
-      if (pixTotalDisplay) pixTotalDisplay.textContent = formatBRL(totalPrice);
-
+      const navCount = document.getElementById('nav-cart-count');
+      const sectionCount = document.getElementById('section-cart-count');
+      const sectionTotal = document.getElementById('section-cart-total');
+      const drawerTotal = document.getElementById('drawer-total-price');
+      const pixTotal = document.getElementById('pix-total-display');
       const checkoutBtn = document.getElementById('checkout-pix-btn');
-      if (checkoutBtn) checkoutBtn.disabled = totalItems === 0;
-
       const container = document.getElementById('cart-items-container');
+
+      if (navCount) navCount.textContent = totalItems;
+      if (sectionCount) sectionCount.textContent = totalItems;
+      if (sectionTotal) sectionTotal.textContent = formatBRL(totalPrice);
+      if (drawerTotal) drawerTotal.textContent = formatBRL(totalPrice);
+      if (pixTotal) pixTotal.textContent = formatBRL(totalPrice);
+      if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+
       if (!container) return;
 
       if (cart.length === 0) {
         container.innerHTML = `
-          <div class="rounded-2xl bg-deepOcean/50 border border-champagneGold/25 p-6 text-center space-y-2">
-            <i class="fa-solid fa-bag-shopping text-2xl text-aquaSplash/70"></i>
-            <p class="text-sm font-medium text-pearlWhite">Seu carrinho está vazio</p>
-            <p class="text-xs text-pearlWhite/70">Escolha um presente na lista ao lado para presentear Jamilly &amp; Lucas.</p>
+          <div class="text-center py-12 px-4 rounded-2xl bg-deepOcean/40 border border-champagneGold/25">
+            <i class="fa-solid fa-gift text-3xl text-[#E8C97A]/70 mb-3 block"></i>
+            <p class="font-serif text-xl text-pearlWhite font-semibold">Seu carrinho está vazio</p>
+            <p class="text-xs text-aquaLight/75 mt-1">Escolha um ou mais presentes na lista para presentear Jamilly &amp; Lucas.</p>
           </div>
         `;
         return;
@@ -1636,18 +2644,39 @@
             <img
               src="${item.image}"
               alt="${escapeHtml(item.title)}"
-              onerror="this.src='https://placehold.co/120x120/0E3B43/FAF8F5?text=J%26L'"
-              class="w-16 h-16 rounded-xl object-cover shrink-0"
+              width="64"
+              height="64"
+              decoding="async"
+              onerror="this.src='https://placehold.co/120x120/0A4652/FAF8F5?text=JL'"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 border border-champagneGold/30"
             />
             <div class="flex-1 min-w-0">
-              <h4 class="text-xs sm:text-sm font-semibold text-pearlWhite truncate">${escapeHtml(item.title)}</h4>
-              <p class="text-xs text-softGold font-bold mt-0.5">${formatBRL(item.price * item.qty)}</p>
+              <h4 class="text-sm font-semibold text-pearlWhite truncate">${escapeHtml(item.title)}</h4>
+              <p class="text-xs text-[#E8C97A] font-bold mt-0.5">${formatBRL(item.price * item.qty)}</p>
               <div class="flex items-center gap-2 mt-2">
-                <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-abyssalNavy border border-champagneGold/40 text-pearlWhite text-xs font-bold">-</button>
-                <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
-                <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-abyssalNavy border border-champagneGold/40 text-pearlWhite text-xs font-bold">+</button>
+                <button
+                  type="button"
+                  aria-label="Diminuir quantidade de ${escapeHtml(item.title)}"
+                  onclick="updateCartQty('${item.id}', -1)"
+                  class="w-7 h-7 rounded-lg bg-abyssalNavy border border-champagneGold/40 text-pearlWhite hover:bg-champagneGold hover:text-abyssalNavy text-xs font-bold transition-colors"
+                >-</button>
+                <span class="text-xs font-bold text-pearlWhite min-w-[20px] text-center">${item.qty}</span>
+                <button
+                  type="button"
+                  aria-label="Aumentar quantidade de ${escapeHtml(item.title)}"
+                  onclick="updateCartQty('${item.id}', 1)"
+                  class="w-7 h-7 rounded-lg bg-abyssalNavy border border-champagneGold/40 text-pearlWhite hover:bg-champagneGold hover:text-abyssalNavy text-xs font-bold transition-colors"
+                >+</button>
               </div>
             </div>
+            <button
+              type="button"
+              onclick="removeFromCart('${item.id}')"
+              aria-label="Remover item"
+              class="w-8 h-8 rounded-lg text-aquaLight/70 hover:text-rose-400 hover:bg-rose-500/10 flex items-center justify-center transition-colors shrink-0"
+            >
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
           </div>
         `
         )
@@ -1658,13 +2687,18 @@
       const overlay = document.getElementById('cart-overlay');
       const drawer = document.getElementById('cart-drawer');
       if (!overlay || !drawer) return;
+
       if (open) {
         showCartItemsStep();
         overlay.classList.remove('hidden');
-        drawer.classList.remove('translate-x-full');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
       } else {
-        overlay.classList.add('hidden');
         drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 280);
       }
     }
 
@@ -1683,10 +2717,22 @@
     function copyPixKey() {
       const pixInput = document.getElementById('pix-key-input');
       if (!pixInput) return;
-      pixInput.select();
-      pixInput.setSelectionRange(0, 99999);
-      document.execCommand('copy');
-      showToast('Chave Pix copiada! Agora basta colar no app do seu banco.');
+
+      const fallbackCopy = () => {
+        pixInput.select();
+        pixInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        showToast('Chave Pix copiada! Agora basta colar no app do seu banco.');
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard
+          .writeText(pixInput.value)
+          .then(() => showToast('Chave Pix copiada! Agora basta colar no app do seu banco.'))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
 
     function sendGiftToWhatsApp() {
@@ -1731,9 +2777,11 @@
     // Initial Renders on Load
     window.addEventListener('DOMContentLoaded', () => {
       initScrollReveal();
-      renderGuestbook();
+      renderCoupleGallery();
+      loadGuestbookFromCloud();
       renderGiftsGrid();
       updateCartUI();
+      checkAdminHash();
     });
   </script>
 </body>
