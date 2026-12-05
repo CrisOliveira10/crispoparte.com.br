@@ -77,7 +77,7 @@
   <header class="fixed top-0 left-0 right-0 z-30 px-4 pt-3">
     <nav class="max-w-6xl mx-auto rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 shadow-lg" style="background:rgba(255,255,255,0.72); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.8);">
       <a href="#capa" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-serif text-lg font-bold" style="background:#0A4652;">LJ</div>
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-serif text-lg font-bold" style="background:#0A4652;">JL</div>
         <span class="font-serif text-lg font-bold hidden sm:inline" style="color:#0A4652;">Jamilly &amp; Lucas</span>
       </a>
       <div class="hidden lg:flex items-center gap-5 text-xs uppercase tracking-widest font-semibold" style="color:#0A4652;">
@@ -109,7 +109,7 @@
           
           <!-- Monogram (Clean Typography) -->
           <div class="mx-auto mb-3 flex items-center justify-center">
-            <span class="font-serif font-bold leading-none" style="color:#B68D36; font-size:71px; letter-spacing:-4px; margin-right:4px;">LJ</span>
+            <span class="font-serif font-bold leading-none" style="color:#B68D36; font-size:71px; letter-spacing:-4px; margin-right:4px;">JL</span>
           </div>
 
           <p class="uppercase tracking-[0.28em] text-xs font-bold mb-2" style="color:#9E7622;">Save the Date • Nosso Casamento</p>
@@ -274,7 +274,7 @@
     </section>
 
     <section id="fotos" class="max-w-6xl mx-auto">
-      <div class="reveal-item rounded-3xl py-8 px-4 sm:py-11 sm:px-8 overflow-hidden" style="background: rgba(255, 255, 255, 0.32); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.65); box-shadow: 0 18px 42px rgba(10,70,82,0.14);">
+      <div class="reveal-item rounded-3xl py-8 px-4 sm:py-11 sm:px-8 overflow-hidden" style="background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;">
         <div class="text-center mb-7 px-2">
           <span class="text-xs uppercase tracking-[0.28em] font-bold" style="color:#9E7622;">Álbum do Casal</span>
           <h2 class="font-serif text-4xl sm:text-5xl font-bold mt-1" style="color:#0A4652;">Nossos Momentos</h2>
@@ -504,34 +504,148 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
     </div>
   </div>
 
-  <!-- Admin Panel (#admin) -->
-  <div id="admin-overlay" class="fixed inset-0 z-50 hidden bg-slate-950/95 overflow-y-auto p-5">
-    <div id="admin-login-box" class="min-h-[80vh] flex items-center justify-center">
-      <form onsubmit="handleAdminLogin(event)" class="w-full max-w-sm rounded-3xl bg-white p-7 text-center space-y-4">
-        <h2 class="font-serif text-3xl font-bold" style="color:#0A4652;">Painel do Anfitrião</h2>
-        <input type="password" id="admin-password-input" required placeholder="Senha de acesso" class="w-full px-4 py-3 rounded-xl border text-sm text-slate-900" />
-        <p id="admin-login-error" class="hidden text-xs text-rose-600 font-bold">Senha incorreta.</p>
-        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm text-white" style="background:#B68D36;">Entrar</button>
-        <button type="button" onclick="closeAdminPanel()" class="w-full py-2 text-xs text-slate-500">Voltar ao Convite</button>
-      </form>
+  <!-- Admin Panel (#admin) — Padronizado com Identidade do Evento -->
+  <div id="admin-overlay" class="fixed inset-0 z-50 hidden backdrop-blur-lg overflow-y-auto p-4 sm:p-6" style="background: linear-gradient(160deg, #0A4652F5 0%, #071A20FA 100%);">
+    <!-- Tela 1: Login por Senha -->
+    <div id="admin-login-box" class="min-h-[85vh] flex items-center justify-center">
+      <div class="w-full max-w-md rounded-3xl bg-white/95 shadow-2xl p-7 sm:p-9 text-center" style="border: 2px solid #B68D3699;">
+        <div class="mx-auto mb-4 flex items-center justify-center">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md font-serif text-3xl font-bold" style="background:#0A4652; color:#B68D36; border: 1.5px solid #B68D36;">JL</div>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.28em] font-bold" style="color:#B68D36;">Acesso Restrito • Jamilly &amp; Lucas</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1" style="color:#0A4652;">Painel do Anfitrião</h2>
+        <p class="text-xs sm:text-sm opacity-75 mt-2 mb-6" style="color:#0A4652;">
+          Digite a senha para acompanhar confirmações de presença, acompanhantes, contagem por idade e recados em tempo real.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
+          <div>
+            <label for="admin-password-input" class="block text-xs uppercase tracking-wider font-bold mb-1.5" style="color:#0A4652;">
+              Senha de Acesso
+            </label>
+            <input
+              type="password"
+              id="admin-password-input"
+              required
+              placeholder="Digite a senha do painel"
+              class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-black/15 text-slate-900 focus:outline-none text-sm font-medium"
+            />
+            <p id="admin-login-error" class="hidden text-xs text-rose-600 font-semibold mt-2">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i>Senha incorreta. Tente novamente.
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-white flex items-center justify-center gap-2 shadow-lg" style="background:#B68D36;">
+            <i class="fa-solid fa-unlock-keyhole"></i> Entrar no Painel
+          </button>
+
+          <button type="button" onclick="closeAdminPanel()" class="w-full py-2.5 px-4 rounded-2xl border border-black/15 text-xs font-semibold uppercase tracking-wider opacity-80 hover:opacity-100" style="color:#0A4652;">
+            Voltar ao Convite
+          </button>
+        </form>
+      </div>
     </div>
-    <div id="admin-dashboard-box" class="hidden max-w-5xl mx-auto space-y-5">
-      <div class="rounded-2xl bg-white p-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-serif text-3xl font-bold" style="color:#0A4652;">Painel — Jamilly &amp; Lucas</h2>
-        <div class="flex gap-2">
-          <button type="button" onclick="loadCloudData()" class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background:#0A4652;">Atualizar</button>
-          <button type="button" onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-100 text-rose-700">Sair</button>
+
+    <!-- Tela 2: Dashboard Completo do Anfitrião -->
+    <div id="admin-dashboard-box" class="hidden max-w-6xl mx-auto py-3 space-y-6">
+      <!-- Top Bar com Identidade do Evento -->
+      <div class="rounded-3xl bg-white/95 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl" style="border: 1.5px solid #B68D3680;">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 font-serif text-2xl font-bold shadow-md" style="background:#0A4652; color:#B68D36; border: 1.5px solid #B68D36;">JL</div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest" style="background:#0A4652; color:#B68D36;">
+                Painel #admin
+              </span>
+              <span id="admin-sync-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
+                Modo Local
+              </span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-1 leading-tight" style="color:#0A4652;">
+              Jamilly &amp; Lucas
+            </h2>
+            <p class="text-xs font-medium opacity-75" style="color:#0A4652;">
+              20 de Novembro de 2027 • Salvador - BA
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="refreshAdminData()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white flex items-center gap-2 shadow-sm hover:brightness-110 transition-all" style="background:#0A4652;">
+            <i class="fa-solid fa-rotate"></i> Atualizar
+          </button>
+          <button type="button" onclick="exportRsvpsToCsv()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-2 shadow-sm hover:brightness-110 transition-all" style="background:#B68D36;">
+            <i class="fa-solid fa-file-excel"></i> Baixar Planilha (CSV)
+          </button>
+          <button type="button" onclick="closeAdminPanel()" class="px-4 py-2.5 rounded-xl bg-rose-600/10 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-600/25 text-xs font-bold flex items-center gap-2 transition-colors">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+          </button>
         </div>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="rounded-2xl bg-white p-4"><p class="text-[11px] uppercase font-bold opacity-60">Confirmados</p><p id="kpi-total-confirmed" class="font-serif text-4xl font-bold">0</p></div>
-        <div class="rounded-2xl bg-white p-4"><p class="text-[11px] uppercase font-bold opacity-60">Adultos</p><p id="kpi-total-adults" class="font-serif text-4xl font-bold">0</p></div>
-        <div class="rounded-2xl bg-white p-4"><p class="text-[11px] uppercase font-bold opacity-60">Crianças</p><p id="kpi-total-kids" class="font-serif text-4xl font-bold">0</p></div>
-        <div class="rounded-2xl bg-white p-4"><p class="text-[11px] uppercase font-bold opacity-60">Mensagens</p><p id="kpi-total-messages" class="font-serif text-4xl font-bold">0</p></div>
+
+      <!-- 5 KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <div class="rounded-2xl bg-white/95 p-4 sm:p-5 shadow-lg" style="border: 1px solid #B68D3670;">
+          <p class="text-[11px] uppercase tracking-wider font-bold" style="color:#B68D36;">Total Confirmados</p>
+          <p id="kpi-total-confirmed" class="font-serif text-4xl sm:text-5xl font-bold mt-1" style="color:#0A4652;">0</p>
+          <p id="kpi-rsvp-yes-count" class="text-[11px] opacity-70 mt-1" style="color:#0A4652;">0 resposta(s) "Sim"</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/95 p-4 sm:p-5 shadow-lg" style="border: 1px solid #B68D3670;">
+          <p class="text-[11px] uppercase tracking-wider font-bold" style="color:#B68D36;">Adultos (+12)</p>
+          <p id="kpi-total-adults" class="font-serif text-4xl sm:text-5xl font-bold mt-1" style="color:#0A4652;">0</p>
+          <p class="text-[11px] opacity-70 mt-1" style="color:#0A4652;">Convidados adultos</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/95 p-4 sm:p-5 shadow-lg" style="border: 1px solid #B68D3670;">
+          <p class="text-[11px] uppercase tracking-wider font-bold" style="color:#B68D36;">Crianças</p>
+          <p id="kpi-total-kids" class="font-serif text-4xl sm:text-5xl font-bold mt-1" style="color:#0A4652;">0</p>
+          <p id="kpi-kids-breakdown" class="text-[11px] opacity-70 mt-1" style="color:#0A4652;">0 (6–12) • 0 (0–5)</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/95 p-4 sm:p-5 shadow-lg border border-black/15">
+          <p class="text-[11px] uppercase tracking-wider font-bold opacity-70" style="color:#0A4652;">Não Vão</p>
+          <p id="kpi-total-declined" class="font-serif text-4xl sm:text-5xl font-bold mt-1 opacity-80" style="color:#0A4652;">0</p>
+          <p class="text-[11px] opacity-65 mt-1" style="color:#0A4652;">Ausências avisadas</p>
+        </div>
+
+        <div class="col-span-2 lg:col-span-1 rounded-2xl bg-white/95 p-4 sm:p-5 shadow-lg" style="border: 1px solid #B68D3670;">
+          <p class="text-[11px] uppercase tracking-wider font-bold" style="color:#B68D36;">Mensagens</p>
+          <p id="kpi-total-messages" class="font-serif text-4xl sm:text-5xl font-bold mt-1" style="color:#0A4652;">0</p>
+          <p class="text-[11px] opacity-70 mt-1" style="color:#0A4652;">Recados no mural</p>
+        </div>
       </div>
-      <div class="rounded-2xl bg-white p-5 overflow-x-auto">
-        <table class="w-full text-left text-sm"><tbody id="admin-rsvp-tbody" class="divide-y"></tbody></table>
+
+      <!-- Abas de Navegação -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="tab-btn-rsvps" onclick="switchAdminTab('rsvps')" class="px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-md transition-all" style="background:#B68D36;">
+          <i class="fa-solid fa-user-check mr-1.5"></i>Lista de Confirmados
+        </button>
+        <button type="button" id="tab-btn-messages" onclick="switchAdminTab('messages')" class="px-5 py-2.5 rounded-xl bg-white/15 text-white hover:bg-white/25 text-xs sm:text-sm font-semibold transition-all">
+          <i class="fa-solid fa-envelope-open-text mr-1.5"></i>Mensagens do Mural
+        </button>
       </div>
+
+      <!-- Aba 1: Tabela Completa de Confirmados -->
+      <div id="admin-tab-rsvps" class="rounded-3xl bg-white/95 p-5 sm:p-6 shadow-xl overflow-x-auto" style="border: 1px solid #B68D3660;">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="border-b border-black/15 text-[11px] uppercase tracking-wider" style="color:#B68D36;">
+              <th class="py-3 px-3">Convidado / Acompanhantes</th>
+              <th class="py-3 px-3">Resposta</th>
+              <th class="py-3 px-3 text-center">Adultos</th>
+              <th class="py-3 px-3 text-center">6–12 anos</th>
+              <th class="py-3 px-3 text-center">0–5 anos</th>
+              <th class="py-3 px-3 text-center">Total</th>
+              <th class="py-3 px-3">Observação / Data</th>
+            </tr>
+          </thead>
+          <tbody id="admin-rsvp-tbody" class="divide-y divide-black/10 text-sm" style="color:#0A4652;"></tbody>
+        </table>
+      </div>
+
+      <!-- Aba 2: Mensagens do Mural -->
+      <div id="admin-tab-messages" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </div>
   </div>
 
@@ -541,7 +655,7 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
   </div>
 
   <!-- Embedded Studio Project Data (Allows re-opening this index.html in Crispoparte Studio Editor) -->
-  <script id="crispoparte-project-data" type="application/json">{"version":1,"event":{"coupleName":"Jamilly & Lucas","monogram":"LJ","eventTypeLabel":"Save the Date • Nosso Casamento","dateIso":"2027-11-20","timeIso":"16:30","dateDisplay":"20 de Novembro de 2027","timeDisplay":"16h30","city":"Salvador - BA","whatsapp":"5571993233142","siteUrl":"https://crispoparte.com.br/convite_de_casamento_jamilly_lucas","adminPassword":"@festa","videoUrl":"https://res.cloudinary.com/dtshawz5x/video/upload/f_mp4,q_auto:eco,w_1280/v1796428609/fundo_do_mar_qohuar.mp4","musicUrl":"https://res.cloudinary.com/dtshawz5x/video/upload/v1793797856/audio-romantica_dfk40k.mp3","bgColorTop":"#C7ECF2","bgColorBottom":"#4EA9BC","accentGold":"#B68D36","deepColor":"#0A4652","footerCredits":"© 2026–2027 Convite Interativo Crispoparte. Todos os direitos reservados.","monogramMode":"text","monogramSize":98},"favicon":{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/v1787936331/logo_weeuae.png","ogImage":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796429498/minha-arte_j5t7k6.jpg","ogTitle":"Jamilly & Lucas — Convite de Casamento","ogDescription":"O grande dia chegou! Venha celebrar conosco esse momento tão especial. Confirme sua presença, veja os mapas e acesse nossa lista de presentes."},"sectionOrder":["capa","cerimonia","historia","fotos","presenca_recados","presentes","custom_1796504230795"],"sections":{"capa":{"id":"capa","label":"2. Início / Capa","icon":"fa-house","visible":true,"title":"O grande dia chegou","subtitle":"Save the Date • Nosso Casamento","welcomeText":"O grande dia está chegando e não poderíamos estar mais animados para compartilhar com a nossa família e amigos um dos dias mais especiais das nossas vidas! Queremos muito sua presença neste dia tão importante com muita festa, amor e carinho em uma comemoração que irá nos marcar para sempre!","buttonText":"Confirmar Presença","buttonLink":"#presenca_recados","bgImage":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796488850/9_mkidiv.jpg","showCountdown":true,"style":{"titleColor":"#9E7622","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":32},"bgImageZoom":1.1,"bgImageOpacity":29,"bgImagePosX":-1.5,"bgImagePosY":34.1},"cerimonia":{"id":"cerimonia","label":"3. Cerimônia e Festa","icon":"fa-location-dot","visible":true,"sectionSubtitle":"Onde & Quando","title":"Cerimônia, Festa & Mapa","introText":"Preparamos cada detalhe com carinho. Confira os endereços e horários — clique no mapa para sair com a rota pronta no seu celular.","twoMoments":true,"moment1":{"badge":"1º Momento","title":"Cerimônia Religiosa","time":"20 de Novembro de 2027 • às 16h30","placeName":"Capela Nossa Senhora da Conceição da Praia","address":"Rua da Conceição da Praia, s/n — Comércio, Salvador - BA, CEP 40015-250","btnText":"Abrir Rota da Cerimônia no Celular","mapQuery":"Igreja de Nossa Senhora da Conceicao da Praia Salvador BA"},"moment2":{"badge":"2º Momento","title":"Recepção & Festa","time":"Logo após a cerimônia • às 19h00","placeName":"Espaço Villa Mar & Jardim Oceânico","address":"Av. Oceânica, 2450 — Ondina (Vista Frente-Mar), Salvador - BA, CEP 40170-010","btnText":"Abrir Rota da Festa no Celular","mapQuery":"Avenida Oceanica 2450 Ondina Salvador BA"},"style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":33}},"historia":{"id":"historia","label":"4. Nossa História","icon":"fa-heart","visible":true,"sectionSubtitle":"Como Tudo Começou","title":"Nossa História","chapters":[{"date":"2019 • O Primeiro Olhar","title":"Um Encontro à Beira-Mar","text":"Tudo começou em uma tarde dourada de verão, quando o som das ondas parecia anunciar que nossas vidas estavam prestes a mudar. Bastou uma conversa despretensiosa para descobrirmos que tínhamos os mesmos sonhos e uma sintonia rara.","image":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796488850/8_bu7nkl.jpg"},{"date":"2021 – 2024 • Cumplicidade","title":"Mares Calmos e Aventuras","text":"Ao longo dos anos, aprendemos que amar é ser porto seguro. Colecionamos viagens, cafés da manhã demorados aos domingos e a certeza diária de que caminhar de mãos dadas torna qualquer travessia leve e cheia de luz.","image":""},{"date":"2026 • O Pedido","title":"Sob as Estrelas e o Oceano","text":"Em uma noite iluminada pela lua sobre as águas cristalinas, veio a pergunta mais importante de nossas vidas. Com lágrimas de alegria, o \"Sim!\" deu início ao capítulo mais lindo da nossa história.","image":""}],"style":{"titleColor":"#9E7622","textColor":"#0A4652","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":38}},"fotos":{"id":"fotos","label":"5. Fotos","icon":"fa-images","visible":true,"sectionSubtitle":"Álbum do Casal","title":"Nossos Momentos","helperText":"Toque em qualquer foto para pausar e ampliar — após alguns segundos ela retorna ao loop automaticamente.","items":[{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/7_fmj538.jpg","caption":"Nosso momento feliz"},{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/8_bu7nkl.jpg","caption":"Amor em cada olhar"},{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/9_mkidiv.jpg","caption":"Juntos para sempre"},{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/10_hptlok.jpg","caption":"Contando os dias para o Sim"}],"style":{"titleColor":"#0A4652","subtitleColor":"#9E7622","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":32}},"presenca_recados":{"id":"presenca_recados","label":"6. Presença e Recados","icon":"fa-envelope-open-text","visible":true,"scriptUrl":"https://script.google.com/macros/s/AKfycbxWh67GiZ0QxsUEdhgNflNOGW1QZoxPRrUSzZJjITPvA_MSJTZmVia1hR7idxIfQLGBww/exec","rsvpSubtitle":"Sua Presença é Nosso Maior Presente","rsvpTitle":"Confirmação de Presença","rsvpText":"Informe se você poderá comparecer e quantas pessoas irá levar em cada faixa de idade. Sua resposta chega na hora no nosso WhatsApp!","rsvpBtnText":"Enviar Confirmação pelo WhatsApp","guestbookSubtitle":"Carinho em Palavras","guestbookTitle":"Mural de Recados","guestbookText":"Deixe uma mensagem especial para os noivos! Quem não puder estar presente fisicamente também pode registrar seu carinho aqui.","guestbookBtnText":"Publicar no Mural","style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":37}},"presentes":{"id":"presentes","label":"7. Presentes / Lista","icon":"fa-gift","visible":true,"sectionSubtitle":"Cotas de Lua de Mel & Casa Nova","title":"Lista de Presentes","introText":"Escolha um ou mais presentes abaixo para adicionar ao carrinho. Ao finalizar, o sistema calcula a soma total automaticamente e gera nossa chave Pix para você!","addBtnText":"Adicionar à lista","pixKey":"5571993233142","pixLabel":"Chave Pix (Celular / WhatsApp dos Noivos)","items":[{"id":"jantar-varanda","title":"Jantar no restaurante Varanda","category":"luademel","price":200,"image":"https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80","description":"Um jantar romântico à luz de velas à beira-mar na lua de mel."},{"id":"vinho-espumante","title":"Garrafa de vinho espumante","category":"luademel","price":100,"image":"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80","description":"Brinde especial ao pôr do sol para celebrar o nosso \"Sim\"."},{"id":"diaria-hotel","title":"Diária - hotel","category":"luademel","price":350,"image":"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80","description":"Uma noite inesquecível com vista para o oceano na lua de mel."},{"id":"almoco-pignatella","title":"Almoço no Restaurante Pignatella","category":"luademel","price":110,"image":"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80","description":"Almoço especial para recarregar as energias durante a viagem."},{"id":"passeio-barco","title":"Passeio de barco ao pôr do sol","category":"luademel","price":280,"image":"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80","description":"Navegação romântica pelas águas cristalinas da lua de mel."},{"id":"jogo-jantar","title":"Aparelho de jantar porcelana","category":"casa","price":320,"image":"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80","description":"Para receber família e amigos com carinho no nosso novo lar."},{"id":"cafeteira-espresso","title":"Cafeteira espresso do casal","category":"casa","price":250,"image":"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=600&q=80","description":"Para os nossos cafés da manhã demorados aos domingos."},{"id":"enxoval-cama","title":"Jogo de cama percal 400 fios","category":"casa","price":190,"image":"https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80","description":"Conforto e aconchego para a nossa nova casa."}],"style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":33}},"custom_1796504230795":{"id":"custom_1796504230795","label":"Dress code","icon":"fa-sparkles","visible":true,"sectionSubtitle":"Informação Especial","title":"Dress Code","text":"Queremos que você se sinta lindo(a) e confortável para aproveitar cada segundo da nossa festa! Sugerimos o traje Esporte Fino, com tecidos leves, fluidos e cores alegres ou tons suaves que harmonizem com o clima à beira-mar.\nPedimos com carinho que as cores branca e off-white sejam reservadas exclusivamente para a noiva, e a cor Aqua Splash para madrinhas e padrinhos.","image":"","images":[{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796504501/Design_sem_nome_cac1j1.png","caption":"Madrinhas e Padrinhos - Aqua Splash"}],"imageRatio":"16:9","btnText":"Voltar ao Topo","btnLink":"#inicio","style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":44}}}}</script>
+  <script id="crispoparte-project-data" type="application/json">{"version":1,"event":{"coupleName":"Jamilly & Lucas","monogram":"JL","eventTypeLabel":"Save the Date • Nosso Casamento","dateIso":"2027-11-20","timeIso":"16:30","dateDisplay":"20 de Novembro de 2027","timeDisplay":"16h30","city":"Salvador - BA","whatsapp":"5571993233142","siteUrl":"https://crispoparte.com.br/convite_de_casamento_jamilly_lucas","adminPassword":"@festa","videoUrl":"https://res.cloudinary.com/dtshawz5x/video/upload/f_mp4,q_auto:eco,w_1280/v1796428609/fundo_do_mar_qohuar.mp4","musicUrl":"https://res.cloudinary.com/dtshawz5x/video/upload/v1793797856/audio-romantica_dfk40k.mp3","bgColorTop":"#C7ECF2","bgColorBottom":"#4EA9BC","accentGold":"#B68D36","deepColor":"#0A4652","footerCredits":"© 2026–2027 Convite Interativo Crispoparte. Todos os direitos reservados.","monogramMode":"text","monogramSize":98},"favicon":{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/v1787936331/logo_weeuae.png","ogImage":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796429498/minha-arte_j5t7k6.jpg","ogTitle":"Jamilly & Lucas — Convite de Casamento","ogDescription":"O grande dia chegou! Venha celebrar conosco esse momento tão especial. Confirme sua presença, veja os mapas e acesse nossa lista de presentes."},"sectionOrder":["capa","cerimonia","historia","fotos","presenca_recados","presentes","custom_1796504230795"],"sections":{"capa":{"id":"capa","label":"2. Início / Capa","icon":"fa-house","visible":true,"title":"O grande dia chegou","subtitle":"Save the Date • Nosso Casamento","welcomeText":"O grande dia está chegando e não poderíamos estar mais animados para compartilhar com a nossa família e amigos um dos dias mais especiais das nossas vidas! Queremos muito sua presença neste dia tão importante com muita festa, amor e carinho em uma comemoração que irá nos marcar para sempre!","buttonText":"Confirmar Presença","buttonLink":"#presenca_recados","bgImage":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796488850/9_mkidiv.jpg","showCountdown":true,"style":{"titleColor":"#9E7622","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":32},"bgImageZoom":1.1,"bgImageOpacity":29,"bgImagePosX":-1.5,"bgImagePosY":34.1},"cerimonia":{"id":"cerimonia","label":"3. Cerimônia e Festa","icon":"fa-location-dot","visible":true,"sectionSubtitle":"Onde & Quando","title":"Cerimônia, Festa & Mapa","introText":"Preparamos cada detalhe com carinho. Confira os endereços e horários — clique no mapa para sair com a rota pronta no seu celular.","twoMoments":true,"moment1":{"badge":"1º Momento","title":"Cerimônia Religiosa","time":"20 de Novembro de 2027 • às 16h30","placeName":"Capela Nossa Senhora da Conceição da Praia","address":"Rua da Conceição da Praia, s/n — Comércio, Salvador - BA, CEP 40015-250","btnText":"Abrir Rota da Cerimônia no Celular","mapQuery":"Igreja de Nossa Senhora da Conceicao da Praia Salvador BA"},"moment2":{"badge":"2º Momento","title":"Recepção & Festa","time":"Logo após a cerimônia • às 19h00","placeName":"Espaço Villa Mar & Jardim Oceânico","address":"Av. Oceânica, 2450 — Ondina (Vista Frente-Mar), Salvador - BA, CEP 40170-010","btnText":"Abrir Rota da Festa no Celular","mapQuery":"Avenida Oceanica 2450 Ondina Salvador BA"},"style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":33}},"historia":{"id":"historia","label":"4. Nossa História","icon":"fa-heart","visible":true,"sectionSubtitle":"Como Tudo Começou","title":"Nossa História","chapters":[{"date":"2019 • O Primeiro Olhar","title":"Um Encontro à Beira-Mar","text":"Tudo começou em uma tarde dourada de verão, quando o som das ondas parecia anunciar que nossas vidas estavam prestes a mudar. Bastou uma conversa despretensiosa para descobrirmos que tínhamos os mesmos sonhos e uma sintonia rara.","image":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796488850/8_bu7nkl.jpg"},{"date":"2021 – 2024 • Cumplicidade","title":"Mares Calmos e Aventuras","text":"Ao longo dos anos, aprendemos que amar é ser porto seguro. Colecionamos viagens, cafés da manhã demorados aos domingos e a certeza diária de que caminhar de mãos dadas torna qualquer travessia leve e cheia de luz.","image":""},{"date":"2026 • O Pedido","title":"Sob as Estrelas e o Oceano","text":"Em uma noite iluminada pela lua sobre as águas cristalinas, veio a pergunta mais importante de nossas vidas. Com lágrimas de alegria, o \"Sim!\" deu início ao capítulo mais lindo da nossa história.","image":""}],"style":{"titleColor":"#9E7622","textColor":"#0A4652","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":38}},"fotos":{"id":"fotos","label":"5. Fotos","icon":"fa-images","visible":true,"sectionSubtitle":"Álbum do Casal","title":"Nossos Momentos","helperText":"Toque em qualquer foto para pausar e ampliar — após alguns segundos ela retorna ao loop automaticamente.","items":[{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/7_fmj538.jpg","caption":"Nosso momento feliz"},{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/8_bu7nkl.jpg","caption":"Amor em cada olhar"},{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/9_mkidiv.jpg","caption":"Juntos para sempre"},{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto,w_800/v1796488850/10_hptlok.jpg","caption":"Contando os dias para o Sim"}],"style":{"titleColor":"#0A4652","subtitleColor":"#9E7622","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":0}},"presenca_recados":{"id":"presenca_recados","label":"6. Presença e Recados","icon":"fa-envelope-open-text","visible":true,"scriptUrl":"https://script.google.com/macros/s/AKfycbxWh67GiZ0QxsUEdhgNflNOGW1QZoxPRrUSzZJjITPvA_MSJTZmVia1hR7idxIfQLGBww/exec","rsvpSubtitle":"Sua Presença é Nosso Maior Presente","rsvpTitle":"Confirmação de Presença","rsvpText":"Informe se você poderá comparecer e quantas pessoas irá levar em cada faixa de idade. Sua resposta chega na hora no nosso WhatsApp!","rsvpBtnText":"Enviar Confirmação pelo WhatsApp","guestbookSubtitle":"Carinho em Palavras","guestbookTitle":"Mural de Recados","guestbookText":"Deixe uma mensagem especial para os noivos! Quem não puder estar presente fisicamente também pode registrar seu carinho aqui.","guestbookBtnText":"Publicar no Mural","style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":37}},"presentes":{"id":"presentes","label":"7. Presentes / Lista","icon":"fa-gift","visible":true,"sectionSubtitle":"Cotas de Lua de Mel & Casa Nova","title":"Lista de Presentes","introText":"Escolha um ou mais presentes abaixo para adicionar ao carrinho. Ao finalizar, o sistema calcula a soma total automaticamente e gera nossa chave Pix para você!","addBtnText":"Adicionar à lista","pixKey":"5571993233142","pixLabel":"Chave Pix (Celular / WhatsApp dos Noivos)","items":[{"id":"jantar-varanda","title":"Jantar no restaurante Varanda","category":"luademel","price":200,"image":"https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80","description":"Um jantar romântico à luz de velas à beira-mar na lua de mel."},{"id":"vinho-espumante","title":"Garrafa de vinho espumante","category":"luademel","price":100,"image":"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80","description":"Brinde especial ao pôr do sol para celebrar o nosso \"Sim\"."},{"id":"diaria-hotel","title":"Diária - hotel","category":"luademel","price":350,"image":"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80","description":"Uma noite inesquecível com vista para o oceano na lua de mel."},{"id":"almoco-pignatella","title":"Almoço no Restaurante Pignatella","category":"luademel","price":110,"image":"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80","description":"Almoço especial para recarregar as energias durante a viagem."},{"id":"passeio-barco","title":"Passeio de barco ao pôr do sol","category":"luademel","price":280,"image":"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80","description":"Navegação romântica pelas águas cristalinas da lua de mel."},{"id":"jogo-jantar","title":"Aparelho de jantar porcelana","category":"casa","price":320,"image":"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80","description":"Para receber família e amigos com carinho no nosso novo lar."},{"id":"cafeteira-espresso","title":"Cafeteira espresso do casal","category":"casa","price":250,"image":"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=600&q=80","description":"Para os nossos cafés da manhã demorados aos domingos."},{"id":"enxoval-cama","title":"Jogo de cama percal 400 fios","category":"casa","price":190,"image":"https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80","description":"Conforto e aconchego para a nossa nova casa."}],"style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":33}},"custom_1796504230795":{"id":"custom_1796504230795","label":"Dress code","icon":"fa-sparkles","visible":true,"sectionSubtitle":"Informação Especial","title":"Dress Code","text":"Queremos que você se sinta lindo(a) e confortável para aproveitar cada segundo da nossa festa! Sugerimos o traje Esporte Fino, com tecidos leves, fluidos e cores alegres ou tons suaves que harmonizem com o clima à beira-mar.\nPedimos com carinho que as cores branca e off-white sejam reservadas exclusivamente para a noiva, e a cor Aqua Splash para madrinhas e padrinhos.","image":"","images":[{"url":"https://res.cloudinary.com/dtshawz5x/image/upload/v1796504501/Design_sem_nome_cac1j1.png","caption":"Madrinhas e Padrinhos - Aqua Splash"}],"imageRatio":"16:9","btnText":"Voltar ao Topo","btnLink":"#inicio","style":{"titleColor":"#0A4652","textColor":"#0A4652","btnBg":"#B68D36","btnText":"#FAF8F5","cardBgEnabled":true,"cardBgColor":"#FFFFFF","cardBgOpacity":44}}}}</script>
 
   <script>
     const VIDEO_URL = "https://res.cloudinary.com/dtshawz5x/video/upload/f_mp4,q_auto:eco,w_1280/v1796428609/fundo_do_mar_qohuar.mp4";
@@ -556,6 +670,7 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
     const GIFT_BTN_TEXT = "#FAF8F5";
     const GIFT_ADD_LABEL = "Adicionar à lista";
     const DEEP_COLOR = "#0A4652";
+    const ACCENT_GOLD = "#B68D36";
 
     // Background video scrollytelling (Fixed for Studio iframe preview & hosted index.html)
     const bgVideo = document.getElementById('bg-video');
@@ -867,6 +982,8 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
       } else {
         document.getElementById('admin-dashboard-box').classList.add('hidden');
         document.getElementById('admin-login-box').classList.remove('hidden');
+        const pwd = document.getElementById('admin-password-input');
+        if (pwd) { pwd.value = ''; setTimeout(() => pwd.focus(), 80); }
       }
     }
     function checkAdminHash() {
@@ -877,9 +994,18 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
     }
     function handleAdminLogin(e) {
       e.preventDefault();
-      if (document.getElementById('admin-password-input').value.trim() === ADMIN_PASSWORD) {
-        isAdminAuth = true; document.getElementById('admin-login-box').classList.add('hidden'); document.getElementById('admin-dashboard-box').classList.remove('hidden'); renderAdminDashboard(); loadCloudData();
-      } else document.getElementById('admin-login-error').classList.remove('hidden');
+      const inp = document.getElementById('admin-password-input');
+      const err = document.getElementById('admin-login-error');
+      if (inp && inp.value.trim() === ADMIN_PASSWORD) {
+        isAdminAuth = true;
+        if (err) err.classList.add('hidden');
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard-box').classList.remove('hidden');
+        renderAdminDashboard();
+        loadCloudData();
+      } else if (err) {
+        err.classList.remove('hidden');
+      }
     }
     function closeAdminPanel() {
       isAdminAuth = false;
@@ -891,14 +1017,113 @@ Pedimos com carinho que as cores branca e off-white sejam reservadas exclusivame
         }
       } catch (e) {}
     }
+    async function refreshAdminData() {
+      showToast('Atualizando dados do painel...');
+      await loadCloudData();
+      renderAdminDashboard();
+    }
+    function switchAdminTab(tab) {
+      const rsvpPanel = document.getElementById('admin-tab-rsvps');
+      const msgPanel = document.getElementById('admin-tab-messages');
+      const btnRsvp = document.getElementById('tab-btn-rsvps');
+      const btnMsg = document.getElementById('tab-btn-messages');
+      if (!rsvpPanel || !msgPanel) return;
+      if (tab === 'rsvps') {
+        rsvpPanel.classList.remove('hidden');
+        msgPanel.classList.add('hidden');
+        if (btnRsvp) { btnRsvp.style.background = ACCENT_GOLD; btnRsvp.className = 'px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-md transition-all'; }
+        if (btnMsg) { btnMsg.style.background = ''; btnMsg.className = 'px-5 py-2.5 rounded-xl bg-white/15 text-white hover:bg-white/25 text-xs sm:text-sm font-semibold transition-all'; }
+      } else {
+        rsvpPanel.classList.add('hidden');
+        msgPanel.classList.remove('hidden');
+        if (btnMsg) { btnMsg.style.background = ACCENT_GOLD; btnMsg.className = 'px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-md transition-all'; }
+        if (btnRsvp) { btnRsvp.style.background = ''; btnRsvp.className = 'px-5 py-2.5 rounded-xl bg-white/15 text-white hover:bg-white/25 text-xs sm:text-sm font-semibold transition-all'; }
+      }
+    }
     function renderAdminDashboard() {
-      let conf = 0, ad = 0, kids = 0;
-      cachedRsvps.forEach((r) => { if (String(r.attendance).toLowerCase().includes('sim')) { ad += Number(r.adults)||0; kids += (Number(r.kids6to12)||0)+(Number(r.kids0to5)||0); conf += Number(r.total)||0; } });
-      document.getElementById('kpi-total-confirmed').textContent = conf;
-      document.getElementById('kpi-total-adults').textContent = ad;
-      document.getElementById('kpi-total-kids').textContent = kids;
-      document.getElementById('kpi-total-messages').textContent = cachedMessages.length;
-      document.getElementById('admin-rsvp-tbody').innerHTML = cachedRsvps.map((r) => '<tr><td class="py-2 pr-2 font-bold">'+escapeHtml(r.name)+(r.companions ? '<span class="block text-[11px] font-normal opacity-75">Acomp.: '+escapeHtml(r.companions)+'</span>' : '')+'</td><td class="py-2 pr-2">'+escapeHtml(r.attendance)+'</td><td class="py-2 text-xs">Total: <b>'+r.total+'</b> (Ad: '+r.adults+' | 6-12: '+r.kids6to12+' | 0-5: '+r.kids0to5+')</td></tr>').join('') || '<tr><td class="py-4 text-center opacity-60">Nenhuma confirmação ainda.</td></tr>';
+      const syncBadge = document.getElementById('admin-sync-badge');
+      if (syncBadge) {
+        if (GOOGLE_SHEETS_WEBAPP_URL) {
+          syncBadge.textContent = 'Google Sheets Conectado';
+          syncBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider';
+        } else {
+          syncBadge.textContent = 'Aguardando Link da Planilha (Modo Local)';
+          syncBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider';
+        }
+      }
+      let conf = 0, ad = 0, k612 = 0, k05 = 0, yesCount = 0, declinedCount = 0;
+      cachedRsvps.forEach((r) => {
+        if (String(r.attendance || '').toLowerCase().includes('sim')) {
+          yesCount++;
+          const a = Number(r.adults) || 0;
+          const k1 = Number(r.kids6to12) || 0;
+          const k2 = Number(r.kids0to5) || 0;
+          ad += a; k612 += k1; k05 += k2;
+          conf += Number(r.total) || (a + k1 + k2);
+        } else {
+          declinedCount++;
+        }
+      });
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('kpi-total-confirmed', conf);
+      setTxt('kpi-rsvp-yes-count', yesCount + ' resposta(s) "Sim"');
+      setTxt('kpi-total-adults', ad);
+      setTxt('kpi-total-kids', k612 + k05);
+      setTxt('kpi-kids-breakdown', k612 + ' (6–12) • ' + k05 + ' (0–5)');
+      setTxt('kpi-total-declined', declinedCount);
+      setTxt('kpi-total-messages', cachedMessages.length);
+
+      const tbody = document.getElementById('admin-rsvp-tbody');
+      if (tbody) {
+        tbody.innerHTML = cachedRsvps.length
+          ? cachedRsvps.map((r) => {
+              const isYes = String(r.attendance || '').toLowerCase().includes('sim');
+              const badge = isYes ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-rose-100 text-rose-800 border-rose-200';
+              return '<tr class="hover:bg-black/[0.02] transition-colors">' +
+                '<td class="py-3.5 px-3"><span class="font-bold block">' + escapeHtml(r.name) + '</span>' + (r.companions ? '<span class="block text-[11px] opacity-75 mt-0.5">Acomp.: ' + escapeHtml(r.companions) + '</span>' : '') + '</td>' +
+                '<td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold border ' + badge + '">' + (isYes ? 'Confirmado' : 'Não vai') + '</span></td>' +
+                '<td class="py-3.5 px-3 text-center font-semibold">' + (Number(r.adults) || 0) + '</td>' +
+                '<td class="py-3.5 px-3 text-center font-semibold">' + (Number(r.kids6to12) || 0) + '</td>' +
+                '<td class="py-3.5 px-3 text-center font-semibold">' + (Number(r.kids0to5) || 0) + '</td>' +
+                '<td class="py-3.5 px-3 text-center font-bold" style="color:' + ACCENT_GOLD + ';">' + (Number(r.total) || 0) + '</td>' +
+                '<td class="py-3.5 px-3 text-xs opacity-80">' + (r.note ? '<p class="font-medium">"' + escapeHtml(r.note) + '"</p>' : '') + '<span class="text-[11px] opacity-70">' + escapeHtml(r.date || '') + '</span></td>' +
+              '</tr>';
+            }).join('')
+          : '<tr><td colspan="7" class="py-10 text-center opacity-60 text-sm">Nenhuma confirmação registrada ainda.</td></tr>';
+      }
+
+      const msgBox = document.getElementById('admin-tab-messages');
+      if (msgBox) {
+        msgBox.innerHTML = cachedMessages.length
+          ? cachedMessages.map((m) =>
+              '<div class="rounded-2xl bg-white/95 p-5 shadow-md" style="border:1px solid ' + ACCENT_GOLD + '60;">' +
+                '<div class="flex items-center justify-between gap-2 mb-2">' +
+                  '<h4 class="font-serif text-xl font-bold" style="color:' + DEEP_COLOR + ';">' + escapeHtml(m.name) + '</h4>' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/5" style="color:' + DEEP_COLOR + ';">' + escapeHtml(m.relation) + '</span>' +
+                '</div>' +
+                '<p class="text-sm italic opacity-90" style="color:' + DEEP_COLOR + ';">"' + escapeHtml(m.message) + '"</p>' +
+                '<p class="text-[11px] font-semibold mt-3 text-right" style="color:' + ACCENT_GOLD + ';">' + escapeHtml(m.date) + '</p>' +
+              '</div>'
+            ).join('')
+          : '<div class="col-span-full rounded-2xl bg-white/95 p-8 text-center opacity-70 text-sm">Nenhuma mensagem recebida ainda.</div>';
+      }
+    }
+    function exportRsvpsToCsv() {
+      if (!cachedRsvps.length) { showToast('Ainda não há confirmações para exportar.'); return; }
+      const headers = ['Data', 'Nome', 'Resposta', 'Adultos', 'Criancas_6_12', 'Criancas_0_5', 'Total', 'Acompanhantes', 'Observacao'];
+      const rows = cachedRsvps.map((r) => [r.date || '', r.name || '', r.attendance || '', r.adults || 0, r.kids6to12 || 0, r.kids0to5 || 0, r.total || 0, r.companions || '', r.note || '']);
+      const csv = '\uFEFF' + [headers, ...rows].map((row) => row.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const slug = COUPLE_NAME.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'evento';
+      a.download = 'confirmacoes-' + slug + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Planilha CSV baixada com sucesso!');
     }
     window.addEventListener('hashchange', checkAdminHash);
 
