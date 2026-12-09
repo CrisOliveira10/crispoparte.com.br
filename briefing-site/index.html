@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briefing Convite Site — Crispoparte</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dtshawz5x/image/upload/v1787936331/logo_weeuae.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aquaSplash: '#7CCBD9',
+            aquaLight: '#D8F3F7',
+            deepOcean: '#0A4652',
+            champagneGold: '#B68D36',
+            softGold: '#9E7622',
+            pearlWhite: '#FAF8F5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(180deg, #D8F3F7 0%, #8FD9E6 45%, #5EB6C7 100%);
+      color: #0A4652;
+      min-height: 100vh;
+    }
+    .glass-box {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 42px rgba(10, 70, 82, 0.12);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #B68D36 0%, #D4AF5A 50%, #9E7622 100%);
+      color: #FAF8F5;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(182, 141, 54, 0.35);
+    }
+  </style>
+</head>
+<body class="py-8 px-4 sm:px-6">
+
+  <div class="max-w-3xl mx-auto space-y-6">
+    <!-- Cabeçalho -->
+    <header class="glass-box rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-deepOcean border border-champagneGold/60 flex items-center justify-center text-[#E8C97A] mb-3 shadow-md">
+        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+      </div>
+      <p class="text-[11px] uppercase tracking-[0.28em] text-softGold font-bold">Crispoparte • Convites Digitais</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-deepOcean mt-1">Briefing do Convite Site</h1>
+      <p class="text-xs sm:text-sm text-deepOcean/80 max-w-xl mx-auto mt-2 leading-relaxed">
+        Preencha as informações do casamento e anexe as fotos diretamente por aqui. Ao enviar, criamos automaticamente a pasta exclusiva de vocês com todo o material organizado!
+      </p>
+    </header>
+
+    <!-- Formulário Completo -->
+    <form id="briefing-form" onsubmit="handleBriefingSubmit(event)" class="space-y-6">
+
+      <!-- 1. Dados Principais -->
+      <section class="glass-box rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepOcean flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-deepOcean text-[#E8C97A] text-xs font-sans flex items-center justify-center">1</span>
+          Dados Principais do Casal
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Nome dos Noivos *</label>
+            <input type="text" name="coupleName" required placeholder="Ex: Jamilly & Lucas" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm focus:outline-none focus:border-champagneGold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Iniciais do Monograma</label>
+            <input type="text" name="monogram" placeholder="Ex: JL" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm focus:outline-none focus:border-champagneGold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Data do Casamento *</label>
+            <input type="date" name="weddingDate" required class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm focus:outline-none focus:border-champagneGold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Horário de Início *</label>
+            <input type="time" name="weddingTime" required class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm focus:outline-none focus:border-champagneGold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Cidade / Estado *</label>
+            <input type="text" name="city" required placeholder="Ex: Salvador - BA" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm focus:outline-none focus:border-champagneGold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">WhatsApp p/ Confirmações (RSVP) *</label>
+            <input type="tel" name="whatsappRsvp" required placeholder="Ex: (71) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm focus:outline-none focus:border-champagneGold" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Estilo Visual & Paleta -->
+      <section class="glass-box rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepOcean flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-deepOcean text-[#E8C97A] text-xs font-sans flex items-center justify-center">2</span>
+          Identidade Visual &amp; Estilo
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="cursor-pointer">
+            <input type="radio" name="layoutStyle" value="Estilo Clássico (Cartão Translúcido)" checked class="peer sr-only" />
+            <div class="p-4 rounded-2xl bg-white/80 border border-deepOcean/20 peer-checked:border-2 peer-checked:border-champagneGold peer-checked:bg-champagneGold/10">
+              <p class="font-bold text-sm text-deepOcean">Estilo Clássico (Cartão Glass)</p>
+              <p class="text-xs text-deepOcean/75 mt-0.5">Cartão elegante centralizado sobre vídeo ou foto.</p>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="layoutStyle" value="Estilo Editorial (Revista / iCasei)" class="peer sr-only" />
+            <div class="p-4 rounded-2xl bg-white/80 border border-deepOcean/20 peer-checked:border-2 peer-checked:border-champagneGold peer-checked:bg-champagneGold/10">
+              <p class="font-bold text-sm text-deepOcean">Estilo Editorial (Revista / iCasei)</p>
+              <p class="text-xs text-deepOcean/75 mt-0.5">Foto protagonista em tela cheia com menu superior.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Paleta de Cores do Casamento</label>
+            <input type="text" name="palette" placeholder="Ex: Azul Aqua e Dourado, Rosé, Oliva..." class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Estilo das Fontes</label>
+            <select name="fontStyle" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm">
+              <option value="Clássica / Romântica (Serifa)">Clássica / Romântica (Serifa)</option>
+              <option value="Cursiva / Caligráfica">Cursiva / Caligráfica</option>
+              <option value="Moderna / Minimalista">Moderna / Minimalista</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Música Romântica de Fundo (Nome + Cantor ou Link)</label>
+          <input type="text" name="music" placeholder="Ex: A Thousand Years - Christina Perri" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm" />
+        </div>
+      </section>
+
+      <!-- 3. Textos da Capa -->
+      <section class="glass-box rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepOcean flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-deepOcean text-[#E8C97A] text-xs font-sans flex items-center justify-center">3</span>
+          Textos de Boas-Vindas
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Frase curta acima do nome</label>
+            <input type="text" name="subtitle" placeholder="Ex: Save the Date • Nosso Casamento" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Título de Boas-Vindas</label>
+            <input type="text" name="welcomeTitle" placeholder="Ex: O grande dia chegou" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Mensagem aos Convidados (ou deixe em branco para usar nosso texto padrão)</label>
+          <textarea name="welcomeText" rows="3" placeholder="Escreva uma mensagem carinhosa para seus convidados..." class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm"></textarea>
+        </div>
+      </section>
+
+      <!-- 4. Cerimônia & Festa -->
+      <section class="glass-box rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepOcean flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-deepOcean text-[#E8C97A] text-xs font-sans flex items-center justify-center">4</span>
+          Cerimônia, Recepção &amp; Mapa
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/70 border border-deepOcean/15 space-y-2.5">
+            <p class="text-xs font-bold uppercase text-softGold">1º Momento — Cerimônia</p>
+            <input type="text" name="ceremonyPlace" placeholder="Nome da Igreja / Local" class="w-full px-3 py-2.5 rounded-xl bg-white border border-deepOcean/20 text-xs" />
+            <input type="text" name="ceremonyTime" placeholder="Horário (ex: 16h30)" class="w-full px-3 py-2.5 rounded-xl bg-white border border-deepOcean/20 text-xs" />
+            <textarea name="ceremonyAddress" rows="2" placeholder="Endereço completo com CEP" class="w-full px-3 py-2.5 rounded-xl bg-white border border-deepOcean/20 text-xs"></textarea>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 border border-deepOcean/15 space-y-2.5">
+            <p class="text-xs font-bold uppercase text-softGold">2º Momento — Festa (se outro local)</p>
+            <input type="text" name="partyPlace" placeholder="Nome do Espaço / Buffet" class="w-full px-3 py-2.5 rounded-xl bg-white border border-deepOcean/20 text-xs" />
+            <input type="text" name="partyTime" placeholder="Horário (ex: 19h00)" class="w-full px-3 py-2.5 rounded-xl bg-white border border-deepOcean/20 text-xs" />
+            <textarea name="partyAddress" rows="2" placeholder="Endereço completo com CEP" class="w-full px-3 py-2.5 rounded-xl bg-white border border-deepOcean/20 text-xs"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Nossa História & Presentes Pix -->
+      <section class="glass-box rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepOcean flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-deepOcean text-[#E8C97A] text-xs font-sans flex items-center justify-center">5</span>
+          Nossa História &amp; Lista de Presentes (Pix)
+        </h2>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Resumo da História do Casal (Opcional)</label>
+          <textarea name="ourStory" rows="3" placeholder="Conte como se conheceram, o pedido de casamento..." class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Chave Pix para Presentes</label>
+            <input type="text" name="pixKey" placeholder="CPF, Celular, E-mail ou Chave Aleatória" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Nome do Titular da Conta Pix</label>
+            <input type="text" name="pixHolder" placeholder="Nome completo para conferência" class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Seções Extras ou Observações</label>
+          <input type="text" name="extraSections" placeholder="Ex: Dress Code, Dicas de Hotéis, Manual dos Padrinhos..." class="w-full px-4 py-3 rounded-xl bg-white border border-deepOcean/20 text-sm" />
+        </div>
+      </section>
+
+      <!-- 6. UPLOAD DIRETO DE FOTOS (VAI DIRETO PARA A PASTA DO CASAL) -->
+      <section class="glass-box rounded-3xl p-6 sm:p-8 space-y-4 border-2 border-champagneGold/60">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepOcean flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-champagneGold text-white text-xs font-sans flex items-center justify-center">6</span>
+            Envio de Fotos &amp; Arquivos
+          </h2>
+          <span class="px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-900 text-[11px] font-bold">
+            <i class="fa-solid fa-folder-plus mr-1"></i> Cria pasta automática com nome do casal
+          </span>
+        </div>
+
+        <p class="text-xs text-deepOcean/80">
+          Selecione as fotos do ensaio, monograma/logo (se tiver) e a foto favorita para a capa do WhatsApp. As imagens são otimizadas automaticamente para envio rápido!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="block p-4 rounded-2xl border-2 border-dashed border-deepOcean/30 hover:border-champagneGold bg-white/75 cursor-pointer transition-all text-center">
+            <i class="fa-solid fa-crown text-xl text-champagneGold mb-1"></i>
+            <span class="block text-xs font-bold text-deepOcean">Monograma / Logo ou Foto Capa</span>
+            <span id="label-cover-files" class="block text-[11px] text-deepOcean/65 mt-0.5">Toque para selecionar (até 2 arquivos)</span>
+            <input type="file" id="input-cover-files" accept="image/*" multiple onchange="updateFileCount('input-cover-files', 'label-cover-files')" class="hidden" />
+          </label>
+
+          <label class="block p-4 rounded-2xl border-2 border-dashed border-deepOcean/30 hover:border-champagneGold bg-white/75 cursor-pointer transition-all text-center">
+            <i class="fa-solid fa-images text-xl text-champagneGold mb-1"></i>
+            <span class="block text-xs font-bold text-deepOcean">Álbum de Fotos Pré-Wedding</span>
+            <span id="label-album-files" class="block text-[11px] text-deepOcean/65 mt-0.5">Toque para selecionar (até 10 fotos)</span>
+            <input type="file" id="input-album-files" accept="image/*" multiple onchange="updateFileCount('input-album-files', 'label-album-files')" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Barra de Progresso do Upload -->
+        <div id="upload-progress-box" class="hidden rounded-2xl bg-deepOcean text-pearlWhite p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span id="upload-status-text">Criando pasta exclusiva do casal...</span>
+            <span id="upload-percent-text">0%</span>
+          </div>
+          <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+            <div id="upload-progress-bar" class="h-full bg-champagneGold transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Botão Enviar -->
+      <div class="text-center space-y-3 pb-8">
+        <button type="submit" id="submit-briefing-btn" class="w-full py-4 px-6 rounded-2xl gold-btn font-bold text-base shadow-xl flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+          Enviar Briefing &amp; Salvar Fotos na Pasta
+        </button>
+        <button type="button" onclick="openDesignerConfig()" class="text-[11px] text-deepOcean/50 hover:text-deepOcean inline-flex items-center gap-1">
+          <i class="fa-solid fa-gear"></i> Configurar Pasta Google Drive (Designer)
+        </button>
+      </div>
+    </form>
+
+    <!-- Tela de Sucesso -->
+    <div id="briefing-success-box" class="hidden glass-box rounded-3xl p-8 sm:p-10 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-3xl">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepOcean">Briefing Recebido com Sucesso!</h2>
+      <p id="success-folder-msg" class="text-sm text-deepOcean/85 max-w-lg mx-auto">
+        Todas as informações e fotos foram organizadas na pasta exclusiva de vocês. Clique abaixo para avisar no WhatsApp e iniciar a criação!
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <a id="success-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl gold-btn font-bold text-sm inline-flex items-center gap-2 shadow-lg">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Avisar no WhatsApp Agora
+        </a>
+        <button type="button" onclick="location.reload()" class="px-5 py-3.5 rounded-2xl bg-white border border-deepOcean/20 text-xs font-bold text-deepOcean">
+          Enviar Outro Briefing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Secreto da Designer (Camuflado com Hash #config ou botão discreto) -->
+  <div id="designer-config-modal" onclick="closeDesignerConfig()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900 text-slate-100 border border-slate-700 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-brands fa-google-drive text-emerald-400"></i> Integração Automática com Google Drive
+        </h3>
+        <button type="button" onclick="closeDesignerConfig()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Cole abaixo a URL do seu Web App do Google Apps Script (<code>/exec</code>). Você também pode gerar um <strong>link camuflado com #hash</strong> para enviar ao cliente sem deixar nenhuma URL exposta no código-fonte!
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">URL da API Google Drive (Apps Script /exec)</label>
+          <input type="text" id="cfg-drive-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">ID da Pasta Mãe no Drive (Opcional)</label>
+            <input type="text" id="cfg-parent-folder" placeholder="Ex: 1A2b3C4d5E..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Seu WhatsApp (para aviso final)</label>
+            <input type="text" id="cfg-designer-zap" placeholder="5571993233142" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button type="button" onclick="saveDesignerConfig()" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">
+          Salvar Neste Navegador
+        </button>
+        <button type="button" onclick="copyCamouflagedShareLink()" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold">
+          <i class="fa-solid fa-link mr-1"></i> Copiar Link Camuflado (#hash) p/ Cliente
+        </button>
+        <button type="button" onclick="copyDriveAppsScript()" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-semibold">
+          <i class="fa-regular fa-copy mr-1"></i> Copiar Script Google Drive
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DRIVE_APPS_SCRIPT = `function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const parentId = data.parentFolderId || '';
+  const root = parentId ? DriveApp.getFolderById(parentId) : DriveApp.getRootFolder();
+
+  // Cria ou localiza a pasta exclusiva com o nome do casal
+  const folderName = 'Briefing - ' + (data.coupleName || 'Novo Casal');
+  const existing = root.getFoldersByName(folderName);
+  const coupleFolder = existing.hasNext() ? existing.next() : root.createFolder(folderName);
+
+  // Grava o resumo completo do briefing em arquivo TXT dentro da pasta
+  if (data.summaryText) {
+    coupleFolder.createFile('BRIEFING_' + (data.coupleName || 'Casal') + '.txt', data.summaryText, MimeType.PLAIN_TEXT);
+  }
+
+  // Salva cada imagem enviada dentro da pasta do casal
+  if (Array.isArray(data.files)) {
+    data.files.forEach(function(f, idx) {
+      if (!f.base64) return;
+      const raw = f.base64.split(',')[1] || f.base64;
+      const bytes = Utilities.base64Decode(raw);
+      const blob = Utilities.newBlob(bytes, f.mimeType || 'image/jpeg', f.name || ('foto_' + (idx + 1) + '.jpg'));
+      coupleFolder.createFile(blob);
+    });
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', folderUrl: coupleFolder.getUrl() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    const CONFIG_STORAGE_KEY = 'crispoparte_briefing_drive_cfg_v1';
+
+    function getActiveConfig() {
+      let cfg = { driveUrl: '', parentFolderId: '', designerZap: '5571993233142' };
+      try {
+        const saved = localStorage.getItem(CONFIG_STORAGE_KEY);
+        if (saved) cfg = { ...cfg, ...JSON.parse(saved) };
+      } catch (e) {}
+
+      // Lê configuração camuflada na hash (#cfg=base64) — nunca exposta no HTML!
+      try {
+        const hash = window.location.hash || '';
+        const match = hash.match(/cfg=([A-Za-z0-9+/=_-]+)/);
+        if (match) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(match[1]))));
+          cfg = { ...cfg, ...decoded };
+          // Limpa a hash da barra de endereço após ler para manter camuflagem total
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+
+      return cfg;
+    }
+
+    let activeCfg = getActiveConfig();
+
+    function openDesignerConfig() {
+      document.getElementById('cfg-drive-url').value = activeCfg.driveUrl || '';
+      document.getElementById('cfg-parent-folder').value = activeCfg.parentFolderId || '';
+      document.getElementById('cfg-designer-zap').value = activeCfg.designerZap || '5571993233142';
+      document.getElementById('designer-config-modal').classList.remove('hidden');
+    }
+    function closeDesignerConfig() {
+      document.getElementById('designer-config-modal').classList.add('hidden');
+    }
+    function saveDesignerConfig() {
+      activeCfg = {
+        driveUrl: document.getElementById('cfg-drive-url').value.trim(),
+        parentFolderId: document.getElementById('cfg-parent-folder').value.trim(),
+        designerZap: document.getElementById('cfg-designer-zap').value.trim() || '5571993233142',
+      };
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(activeCfg));
+      alert('Configuração salva neste navegador!');
+    }
+    function copyCamouflagedShareLink() {
+      saveDesignerConfig();
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify(activeCfg))));
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#cfg=${payload}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        alert('Link camuflado copiado! Envie este link para o cliente preencher e subir as fotos direto na sua pasta do Drive.');
+      });
+    }
+    function copyDriveAppsScript() {
+      navigator.clipboard.writeText(DRIVE_APPS_SCRIPT).then(() => {
+        alert('Script do Google Drive copiado! Cole em script.google.com → Novo Projeto → Implantar como App da Web.');
+      });
+    }
+
+    function updateFileCount(inputId, labelId) {
+      const inp = document.getElementById(inputId);
+      const lbl = document.getElementById(labelId);
+      if (!inp || !lbl) return;
+      const n = inp.files.length;
+      lbl.textContent = n > 0 ? `${n} arquivo(s) selecionado(s) ✓` : 'Nenhum arquivo selecionado';
+    }
+
+    // Comprime imagens antes do envio para garantir upload rápido pelo celular
+    function compressImageFile(file, prefix) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1600;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const isPng = file.type === 'image/png';
+            const mimeType = isPng ? 'image/png' : 'image/jpeg';
+            const base64 = canvas.toDataURL(mimeType, 0.85);
+            resolve({ name: `${prefix}_${file.name}`, mimeType, base64 });
+          };
+          img.onerror = () => resolve({ name: `${prefix}_${file.name}`, mimeType: file.type, base64: ev.target.result });
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleBriefingSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-briefing-btn');
+      const progBox = document.getElementById('upload-progress-box');
+      const progBar = document.getElementById('upload-progress-bar');
+      const statusTxt = document.getElementById('upload-status-text');
+      const pctTxt = document.getElementById('upload-percent-text');
+
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+      const coupleName = (data.coupleName || 'Casal').trim();
+
+      const summaryText = [
+        `BRIEFING CONVITE SITE — CRISPOPARTE`,
+        `====================================`,
+        `Casal: ${coupleName} | Monograma: ${data.monogram || '-'}`,
+        `Data: ${data.weddingDate} às ${data.weddingTime} | Cidade: ${data.city}`,
+        `WhatsApp RSVP: ${data.whatsappRsvp}`,
+        ``,
+        `ESTILO & IDENTIDADE`,
+        `Layout: ${data.layoutStyle}`,
+        `Paleta: ${data.palette || '-'} | Fontes: ${data.fontStyle}`,
+        `Música: ${data.music || '-'}`,
+        ``,
+        `TEXTOS DA CAPA`,
+        `Subtítulo: ${data.subtitle || '-'}`,
+        `Título: ${data.welcomeTitle || '-'}`,
+        `Mensagem: ${data.welcomeText || '(Usar texto padrão)'}`,
+        ``,
+        `CERIMÔNIA & FESTA`,
+        `1º Momento: ${data.ceremonyPlace || '-'} (${data.ceremonyTime || '-'}) - ${data.ceremonyAddress || '-'}`,
+        `2º Momento: ${data.partyPlace || '-'} (${data.partyTime || '-'}) - ${data.partyAddress || '-'}`,
+        ``,
+        `HISTÓRIA, PIX & EXTRAS`,
+        `História: ${data.ourStory || '-'}`,
+        `Chave Pix: ${data.pixKey || '-'} (Titular: ${data.pixHolder || '-'})`,
+        `Seções Extras: ${data.extraSections || '-'}`,
+      ].join('\n');
+
+      btn.disabled = true;
+      progBox.classList.remove('hidden');
+      progBar.style.width = '15%';
+      pctTxt.textContent = '15%';
+      statusTxt.textContent = `Preparando pasta "${coupleName}"...`;
+
+      const coverFiles = Array.from(document.getElementById('input-cover-files').files || []).slice(0, 2);
+      const albumFiles = Array.from(document.getElementById('input-album-files').files || []).slice(0, 10);
+      const allTasks = [
+        ...coverFiles.map((f) => ({ file: f, prefix: 'CAPA_LOGO' })),
+        ...albumFiles.map((f) => ({ file: f, prefix: 'ALBUM' })),
+      ];
+
+      const preparedFiles = [];
+      for (let i = 0; i < allTasks.length; i++) {
+        const pct = 15 + Math.round(((i + 1) / Math.max(1, allTasks.length)) * 55);
+        progBar.style.width = `${pct}%`;
+        pctTxt.textContent = `${pct}%`;
+        statusTxt.textContent = `Otimizando foto ${i + 1} de ${allTasks.length}...`;
+        preparedFiles.push(await compressImageFile(allTasks[i].file, allTasks[i].prefix));
+      }
+
+      if (activeCfg.driveUrl) {
+        progBar.style.width = '85%';
+        pctTxt.textContent = '85%';
+        statusTxt.textContent = `Criando pasta "${coupleName}" no Drive e salvando arquivos...`;
+        try {
+          await fetch(activeCfg.driveUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              coupleName,
+              parentFolderId: activeCfg.parentFolderId || '',
+              summaryText,
+              files: preparedFiles,
+            }),
+          });
+        } catch (err) {}
+      }
+
+      progBar.style.width = '100%';
+      pctTxt.textContent = '100%';
+
+      const zapMsg = `Olá! Acabei de preencher o Briefing do nosso Convite Site (${coupleName}) e enviei ${preparedFiles.length} foto(s) para a nossa pasta! ✨💍`;
+      document.getElementById('success-whatsapp-link').href = `https://wa.me/${activeCfg.designerZap}?text=${encodeURIComponent(zapMsg)}`;
+      document.getElementById('briefing-form').classList.add('hidden');
+      document.getElementById('briefing-success-box').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
