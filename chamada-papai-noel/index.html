@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chamada de Vídeo - Papai Noel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Container 9:16 para garantir alinhamento exato dos botões sobre o vídeo */
+    .stage {
+      position: relative;
+      height: 100dvh;
+      max-width: 100vw;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      overflow: hidden;
+    }
+
+    @media (max-aspect-ratio: 9 / 16) {
+      .stage {
+        width: 100vw;
+        height: auto;
+        aspect-ratio: 9 / 16;
+      }
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    video.main-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Áreas clicáveis invisíveis sobre os botões do video_1.mp4 */
+    .hotspot {
+      position: absolute;
+      bottom: 6%;
+      height: 18%;
+      width: 30%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    #btn-recusar {
+      left: 12%;
+    }
+
+    #btn-atender {
+      right: 12%;
+    }
+
+    /* Janela da câmera do usuário (Picture-in-Picture) */
+    #camera-wrapper {
+      position: absolute;
+      top: 18px;
+      right: 16px;
+      width: 28%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #111;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      z-index: 15;
+      display: none;
+    }
+
+    #camera-feed {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1); /* Espelhado como câmera frontal */
+    }
+
+    /* Botão vermelho para encerrar durante o video_2 */
+    #btn-encerrar {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: none;
+      background: #e53935;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      z-index: 15;
+    }
+
+    #btn-encerrar:active {
+      transform: translateX(-50%) scale(0.94);
+    }
+
+    /* Tela final preta */
+    #screen-end {
+      background: #000;
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #screen-end.active {
+      display: flex;
+    }
+
+    .end-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- TELA 1: Abertura / Chamada recebida (video_1.mp4) -->
+    <div id="screen-ringing" class="screen active">
+      <video
+        id="video-ring"
+        class="main-video"
+        src="video_1.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+      ></video>
+
+      <!-- Hotspots alinhados sobre os botões do vídeo -->
+      <button id="btn-recusar" class="hotspot" aria-label="Recusar chamada"></button>
+      <button id="btn-atender" class="hotspot" aria-label="Atender chamada"></button>
+    </div>
+
+    <!-- TELA 2: Chamada em andamento (video_2.mp4 + câmera frontal) -->
+    <div id="screen-call" class="screen">
+      <video
+        id="video-call"
+        class="main-video"
+        src="video_2.mp4"
+        preload="auto"
+        playsinline
+        webkit-playsinline
+      ></video>
+
+      <div id="camera-wrapper">
+        <video id="camera-feed" autoplay muted playsinline webkit-playsinline></video>
+      </div>
+
+      <button id="btn-encerrar" aria-label="Encerrar chamada">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.31 8.67 7.45 7 12 7s8.69 1.67 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- TELA 3: Tela preta final -->
+    <div id="screen-end" class="screen">
+      <p class="end-title">Chamada finalizada</p>
+    </div>
+  </div>
+
+  <script>
+    const screenRinging = document.getElementById("screen-ringing");
+    const screenCall = document.getElementById("screen-call");
+    const screenEnd = document.getElementById("screen-end");
+
+    const videoRing = document.getElementById("video-ring");
+    const videoCall = document.getElementById("video-call");
+    const cameraWrapper = document.getElementById("camera-wrapper");
+    const cameraFeed = document.getElementById("camera-feed");
+
+    const btnAtender = document.getElementById("btn-atender");
+    const btnRecusar = document.getElementById("btn-recusar");
+    const btnEncerrar = document.getElementById("btn-encerrar");
+
+    let cameraStream = null;
+
+    function showScreen(target) {
+      screenRinging.classList.remove("active");
+      screenCall.classList.remove("active");
+      screenEnd.classList.remove("active");
+      target.classList.add("active");
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      cameraFeed.srcObject = null;
+      cameraWrapper.style.display = "none";
+    }
+
+    function endCall() {
+      videoRing.pause();
+      videoCall.pause();
+      stopCamera();
+      showScreen(screenEnd);
+    }
+
+    async function startCall() {
+      videoRing.pause();
+      showScreen(screenCall);
+
+      // Inicia o vídeo 2 com áudio (liberado pelo clique do usuário)
+      videoCall.currentTime = 0;
+      videoCall.muted = false;
+      videoCall.play().catch((err) => {
+        console.warn("Erro ao reproduzir video_2:", err);
+      });
+
+      // Solicita acesso à câmera frontal do dispositivo
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" },
+            audio: false
+          });
+          cameraFeed.srcObject = cameraStream;
+          cameraWrapper.style.display = "block";
+        } catch (err) {
+          // Se o usuário negar a câmera, o vídeo 2 continua normalmente
+          console.warn("Câmera não autorizada ou indisponível:", err);
+        }
+      }
+    }
+
+    btnAtender.addEventListener("click", startCall);
+    btnRecusar.addEventListener("click", endCall);
+    btnEncerrar.addEventListener("click", endCall);
+    videoCall.addEventListener("ended", endCall);
+  </script>
+</body>
+</html>
