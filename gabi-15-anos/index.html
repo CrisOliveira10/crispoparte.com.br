@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Convite Padrinhos Batizado</title>
+  <meta name="description" content="Abra o convite para ver todos os detalhes.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Convite Padrinhos Batizado">
+  <meta property="og:description" content="Abra o convite para ver todos os detalhes.">
+  <meta property="og:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/w_1200,h_630,c_limit,f_jpg,q_auto/v1797965176/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_wce18v.jpg">
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/dtshawz5x/image/upload/w_1200,h_630,c_limit,f_jpg,q_auto/v1797965176/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_wce18v.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta itemprop="image" content="https://res.cloudinary.com/dtshawz5x/image/upload/w_1200,h_630,c_limit,f_jpg,q_auto/v1797965176/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_wce18v.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convite Padrinhos Batizado">
+  <meta name="twitter:description" content="Abra o convite para ver todos os detalhes.">
+  <meta name="twitter:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/w_1200,h_630,c_limit,f_jpg,q_auto/v1797965176/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_wce18v.jpg">
+  <link rel="icon" href="https://res.cloudinary.com/dtshawz5x/image/upload/v1787936331/logo_weeuae.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@500;600;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600;700&family=Great+Vibes&family=Italiana&family=Libre+Baskerville:wght@400;700&family=Lora:wght@500;600&family=Marcellus&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#e9e2dc;font-family:'Montserrat',Arial,sans-serif}
+    body{display:grid;place-items:center;position:relative;isolation:isolate}
+    .backdrop{position:fixed;inset:-40px;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,#f2ebe5,#d7c9bf)}
+    .backdrop img,.backdrop video{width:100%;height:100%;object-fit:cover;filter:blur(24px);transform:scale(1.08);user-select:none}
+    .stage{position:relative;z-index:1;width:min(100vw,56.25dvh);height:min(177.7778vw,100dvh);overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.22);transition:opacity .32s ease}
+    .stage.fading{opacity:0}
+    .scroll-area{position:relative;width:100%;height:100%;overflow:hidden}
+    .stage.continuous .scroll-area{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+    .art-wrap{position:relative;width:100%;height:100%;container-type:inline-size}
+    .stage.continuous .art-wrap{height:auto;min-height:100%}
+    .bg-media{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+    .stage.continuous .bg-media{height:auto;object-fit:contain}
+    .fixed-frame{position:absolute;inset:0;z-index:20;pointer-events:none;will-change:transform}
+    .fixed-frame.under{z-index:0}
+    .fixed-frame.under + .scroll-area{z-index:1}
+    .frame-anchor{position:sticky;top:0;height:0;z-index:3;pointer-events:none}
+    .fixed-frame.in-flow{position:absolute;inset:auto;left:0;width:100%;z-index:auto}
+    .art-wrap.has-frame{overflow:clip}
+    .hotspot.vis{cursor:pointer;transition:transform .12s ease}
+    .hotspot.vis:active{transform:scale(.97)}
+    .fixed-frame img,.fixed-frame video{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+    .fixed-frame.speed{overflow:hidden}
+    .frame-strip{position:absolute;left:0;top:0;width:100%;will-change:transform}
+    .frame-strip img,.frame-strip video{width:100%;object-fit:cover;display:block}
+    .fixed-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .fixed-bg-tint{position:absolute;inset:0;pointer-events:none}
+    .fixed-bg img,.fixed-bg video{width:100%;height:100%;object-fit:cover;display:block}
+    .drag-layer{position:absolute;inset:0;z-index:5;touch-action:none;cursor:grab;user-select:none;will-change:transform;container-type:inline-size}
+    .drag-layer img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+    .tap-cover{position:absolute;inset:0;z-index:6;cursor:pointer;background:transparent;border:0;padding:0;margin:0}
+    .hint{position:absolute;z-index:15;left:50%;bottom:4%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(17,24,39,.82);color:#fff;font-size:12px;white-space:nowrap;pointer-events:none;animation:hp 1.8s ease-in-out infinite}
+    @keyframes hp{0%,100%{transform:translate(-50%,0);opacity:.95}50%{transform:translate(-50%,-6px);opacity:.7}}
+    .shine-fx{position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff 0%,rgba(255,255,255,.75) 18%,rgba(234,217,255,.45) 42%,transparent 72%);animation:sp .48s ease-out forwards}
+    @keyframes sp{0%{opacity:0;transform:scale(.94)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+    .pwd-box{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:16;width:88%;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .pwd-row{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+    .pwd-cell{width:38px;height:42px;border-radius:8px;border:1.5px solid #3a4a6b;background:rgba(255,255,255,.94);text-align:center;font:700 17px/40px 'Montserrat',sans-serif;text-transform:uppercase;outline:none;padding:0}
+    .pwd-cell.fixed{display:grid;place-items:center;user-select:none;opacity:.92}
+    .pwd-btn{padding:11px 26px;border-radius:10px;border:1.5px solid #3a4a6b;background:rgba(255,255,255,.94);font:700 13px 'Montserrat',sans-serif;cursor:pointer;transition:.15s}
+    .pwd-btn:active{transform:scale(.97)}
+    .pwd-err{font-size:12px;font-weight:600;color:#c92a2a;min-height:16px}
+    @keyframes shake{0%,100%{transform:translate(-50%,-50%)}20%,60%{transform:translate(calc(-50% - 7px),-50%)}40%,80%{transform:translate(calc(-50% + 7px),-50%)}}
+    .pwd-box.shake{animation:shake .36s ease}
+    .hotspot{position:absolute;z-index:18;border:0;padding:0;margin:0;background:transparent;cursor:pointer;appearance:none;-webkit-appearance:none}
+    .live-counter{position:absolute;z-index:14;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;transform:translateZ(0)}
+    .live-counter .cl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+    .live-counter .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+    .live-counter .cc{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+    .live-counter .cc b{font-size:clamp(16px,5.2vw,24px);font-weight:600}
+    .live-counter .cc i{font-style:normal;font-size:8px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:2px;font-family:'Montserrat',sans-serif}
+    .live-guest{position:absolute;z-index:15;display:flex;align-items:center;padding:4px 6px;pointer-events:none;transform-origin:center center}
+    .live-guest span{display:block;width:100%;line-height:1.15;overflow-wrap:break-word;word-break:break-word;white-space:normal}
+    .live-gallery{position:absolute;z-index:10;overflow:hidden;cursor:pointer;background:#f4f2f6;transform:translateZ(0)}
+    .live-gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease;pointer-events:none}
+    .live-gallery img.active{opacity:1}
+    .live-gallery .gd{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:5px;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.35)}
+    .live-gallery .gd span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);transition:.2s}
+    .live-gallery .gd span.on{background:#fff;transform:scale(1.15)}
+    .live-gallery .ga{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.42);color:#fff;font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);transition:background .15s,transform .15s;padding:0}
+    .live-gallery .ga:active{transform:translateY(-50%) scale(.92);background:rgba(0,0,0,.62)}
+    .live-gallery .ga.prev{left:6px}
+    .live-gallery .ga.next{right:6px}
+    .pix-toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:9999;padding:11px 20px;border-radius:999px;background:rgba(24,20,28,.92);color:#fff;font:600 13px 'Montserrat',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+    .music-btn{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:50;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.55);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+    .music-btn[hidden]{display:none}
+    .sheet-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;place-items:center;padding:14px}
+    .sheet-overlay.open{display:grid}
+    .sheet-card{width:min(500px,96vw);max-height:92dvh;overflow-y:auto;background:#faf8f5;color:#1e293b;border-radius:20px;padding:22px 18px;box-shadow:0 24px 64px rgba(0,0,0,.35);position:relative;font-family:'Montserrat',sans-serif}
+    .sheet-close{position:sticky;top:0;float:right;z-index:5;width:32px;height:32px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:18px;cursor:pointer;display:grid;place-items:center}
+    .sheet-eyebrow{text-align:center;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sh-accent,#1e3a8a);margin:4px 0}
+    .sheet-title{text-align:center;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--sh-accent,#1e3a8a);margin:0 0 6px;line-height:1.1}
+    .sheet-sub{text-align:center;font-size:12.5px;color:#475569;margin:0 0 18px;line-height:1.45}
+    .sheet-label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sh-accent,#1e3a8a);margin:0 0 6px}
+    .sheet-input,.sheet-select,.sheet-textarea{width:100%;padding:11px 13px;border:1px solid #d7d2ca;border-radius:12px;background:#fff;color:#1e293b;font:500 13.5px 'Montserrat',sans-serif;outline:none;margin-bottom:12px}
+    .sheet-input:focus,.sheet-select:focus,.sheet-textarea:focus{border-color:var(--sh-accent,#1e3a8a)}
+    .sheet-textarea{min-height:84px;resize:vertical}
+    .rsvp-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+    .rsvp-choice{border:1.5px solid #d7d2ca;background:#fff;border-radius:14px;padding:12px 10px;text-align:center;cursor:pointer;font:700 12.5px 'Montserrat',sans-serif;color:#1e293b;transition:.15s}
+    .rsvp-choice.active{border-color:var(--sh-accent,#1e3a8a);background:rgba(30,58,138,.07);color:var(--sh-accent,#1e3a8a)}
+    .comp-box{border:1px solid #e2ddd5;background:#fff;border-radius:14px;padding:12px;margin-bottom:12px}
+    .comp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+    .comp-head b{font-size:13px;color:var(--sh-accent,#1e3a8a);display:block}
+    .comp-head small{font-size:11px;color:#64748b}
+    .btn-add-comp{border:0;background:var(--sh-accent,#1e3a8a);color:#fff;padding:7px 12px;border-radius:999px;font:700 11.5px 'Montserrat',sans-serif;cursor:pointer}
+    .comp-row{display:grid;grid-template-columns:1fr 122px 28px;gap:6px;margin-bottom:8px;align-items:center}
+    .comp-row input,.comp-row select{margin:0;padding:8px;font-size:12px;border-radius:9px}
+    .comp-del{border:0;background:#fee2e2;color:#b91c1c;width:28px;height:32px;border-radius:8px;cursor:pointer;font-weight:700}
+    .sum-bar{display:flex;align-items:center;justify-content:space-between;margin:10px 0 8px}
+    .sum-bar span{font-size:10px;font-weight:700;letter-spacing:.1em;color:#64748b}
+    .sum-pill{background:var(--sh-accent,#1e3a8a);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+    .sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .sum-cell{border:1px solid #e2ddd5;border-radius:12px;padding:10px 6px;text-align:center;background:#faf8f5}
+    .sum-cell b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--sh-accent,#1e3a8a);line-height:1}
+    .sum-cell i{font-style:normal;font-size:9px;font-weight:700;color:#475569;letter-spacing:.05em}
+    .sheet-submit{width:100%;border:0;border-radius:12px;padding:13px;background:var(--sh-accent,#1e3a8a);color:#fff;font:700 13.5px 'Montserrat',sans-serif;cursor:pointer;transition:.15s}
+    .sheet-submit:disabled{opacity:.6;cursor:wait}
+    .msg-wall-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px;font-size:11px;font-weight:700;color:var(--sh-accent,#1e3a8a)}
+    .msg-badge{background:#fff;border:1px solid #e2ddd5;padding:4px 10px;border-radius:999px}
+    .msg-item{background:#fff;border:1px solid #e7e2da;border-radius:14px;padding:13px;margin-bottom:10px}
+    .msg-item-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+    .msg-item-top b{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--sh-accent,#1e3a8a)}
+    .msg-item-top span{font-size:10.5px;color:#64748b;font-weight:600}
+    .msg-item p{margin:0 0 6px;font-size:13px;font-style:italic;color:#1e293b;line-height:1.45}
+    .msg-item small{display:block;text-align:right;font-size:10px;color:#94a3b8}
+    .admin-panel{position:fixed;inset:0;z-index:200;background:#f4f5f7;color:#0f172a;overflow-y:auto;display:none;padding:18px;font-family:'Montserrat',sans-serif}
+    .admin-panel.open{display:block}
+    .admin-wrap{max-width:920px;margin:0 auto}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .admin-top h2{margin:0;font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--sh-accent,#1e3a8a)}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .admin-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:8px 13px;border-radius:9px;font:700 12px 'Montserrat',sans-serif;cursor:pointer}
+    .admin-btn.primary{background:var(--sh-accent,#1e3a8a);border-color:var(--sh-accent,#1e3a8a);color:#fff}
+    .admin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:16px}
+    .admin-kpi{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center}
+    .admin-kpi b{display:block;font-size:24px;color:var(--sh-accent,#1e3a8a)}
+    .admin-kpi span{font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase}
+    .admin-tabs{display:flex;gap:8px;margin-bottom:12px}
+    .admin-tab{border:0;background:#e2e8f0;color:#334155;padding:9px 16px;border-radius:10px;font:700 12.5px 'Montserrat',sans-serif;cursor:pointer}
+    .admin-tab.active{background:var(--sh-accent,#1e3a8a);color:#fff}
+    .admin-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:10px}
+    .admin-row-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+    .admin-pill{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+    .admin-pill.yes{background:#dcfce7;color:#166534}
+    .admin-pill.no{background:#fee2e2;color:#991b1b}
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><img id="backdropImg" src="" alt=""></div>
+  <button id="musicBtn" class="music-btn" type="button" aria-label="Alternar música" hidden>♫</button>
+  <main id="stage" class="stage"></main>
+  <div id="rsvpOverlay" class="sheet-overlay" aria-hidden="true"></div>
+  <div id="msgOverlay" class="sheet-overlay" aria-hidden="true"></div>
+  <section id="adminPanel" class="admin-panel" aria-hidden="true"></section>
+  <audio id="bgMusic" loop preload="auto" playsinline></audio>
+  <script>
+    const DATA = {"meta":{"title":"Convite Padrinhos Batizado","description":"Abra o convite para ver todos os detalhes.","ogImage":"https://res.cloudinary.com/dtshawz5x/image/upload/v1797965176/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_wce18v.jpg","favicon":"https://res.cloudinary.com/dtshawz5x/image/upload/v1787936331/logo_weeuae.png"},"sheets":{"apiUrl":"","accentColor":"#1e3a8a"},"guestList":{"baseUrl":"","names":["Maria"]},"music":{"src":"https://res.cloudinary.com/dtshawz5x/video/upload/v1797964640/Favor-_from-The-Hunger-Games_-Sunrise-on-the-Reaping_-_Live-In-A-Meadow__jzqjvs.mp3","volume":55,"showButton":true},"coverInteraction":{"mode":"tap","dragMedia":"","dragHint":"Arraste para cima para abrir","tapHint":"","password":{"word":"OUTONO","revealed":[0,3],"buttonText":"Acessar o convite","y":76,"accentColor":"#3a4a6b","bgColor":"#ffffff"}},"pages":[{"id":"capa","name":"Capa","layout":"fixed","media":"https://res.cloudinary.com/dtshawz5x/image/upload/v1797964639/capa_nlpsvj.png","fixedFrame":"","fixedFrameOpacity":100,"hotspots":[],"counters":[],"galleries":[],"guests":[],"fixedFrameLayer":"over","fixedFrameParallax":35,"fixedFrameShadow":20,"fixedFrameBg":"#ffffff","fixedFrame2":"","fixedFrame2Opacity":100,"fixedFrame2Layer":"under","fixedFrame2Parallax":35,"fixedFrame2Shadow":20,"videoLoop":true,"videoMuted":true,"videoAutoNext":false},{"id":"pagina-2","name":"Página 2","layout":"continuous","media":"https://res.cloudinary.com/dtshawz5x/image/upload/v1797966479/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_-_Gabi_2_fu4nvx.png","fixedFrame":"https://res.cloudinary.com/dtshawz5x/image/upload/v1797964639/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_-_Gabi_jnq8jj.png","fixedFrameOpacity":100,"hotspots":[{"id":"h1","name":"Convite","action":"page","targetPageId":"convite","waPhone":"","waMsg":"","pixKey":"","pixToast":"Chave Pix copiada!","url":"","x":76.62310030395136,"y":1.337155554113889,"w":20,"h":2.086957775362985},{"id":"id_4wv4by0","name":"Localização","action":"url","targetPageId":"convite","waPhone":"5571999999999","waMsg":"Olá! Que emoção receber esse convite tão especial! Aceitamos com todo amor e carinho sermos padrinhos desse anjinho. Contem sempre conosco! 🤍✨","pixKey":"","pixToast":"Chave Pix copiada!","url":"https://maps.app.goo.gl/85AnqiNKmLR7QPCG8","visible":true,"label":"Localização","font":"EB Garamond","size":16,"bgColor":"#eab46e","bgOpacity":100,"textColor":"#ffffff","borderColor":"#ffffff","borderWidth":2,"shape":"round","radius":14,"shadow":25,"bold":true,"x":30,"y":67.14180060658157,"w":40,"h":1.328064038867354},{"id":"id_l5xglou","name":"Confirmar Presença","action":"whatsapp","targetPageId":"convite","waPhone":"5511953826452","waMsg":"Olá! Que emoção receber esse convite tão especial! Confirmo minha presença, nome ","pixKey":"","pixToast":"Chave Pix copiada!","url":"https://maps.app.goo.gl/85AnqiNKmLR7QPCG8","visible":true,"label":"Confirmar Presença","font":"EB Garamond","size":14,"bgColor":"#eab46e","bgOpacity":100,"textColor":"#ffffff","borderColor":"#ffffff","borderWidth":2,"shape":"round","radius":14,"shadow":25,"bold":true,"x":30,"y":82.80920738926643,"w":40,"h":1.328064038867354},{"id":"id_fj4kgtl","name":"Manual do convidado","action":"page","targetPageId":"aceite","waPhone":"5511953826452","waMsg":"Olá! Que emoção receber esse convite tão especial! Confirmo minha presença, nome ","pixKey":"","pixToast":"Chave Pix copiada!","url":"https://maps.app.goo.gl/85AnqiNKmLR7QPCG8","visible":true,"label":"Manual do convidado","font":"EB Garamond","size":14,"bgColor":"#eab46e","bgOpacity":100,"textColor":"#ffffff","borderColor":"#ffffff","borderWidth":2,"shape":"round","radius":14,"shadow":25,"bold":true,"x":30,"y":85.48230046872212,"w":40,"h":1.328064038867354},{"id":"id_hlzukg3","name":"Confirmar Presença (cópia)","action":"page","targetPageId":"manual","waPhone":"5511953826452","waMsg":"Olá! Que emoção receber esse convite tão especial! Confirmo minha presença, nome ","pixKey":"","pixToast":"Chave Pix copiada!","url":"https://maps.app.goo.gl/85AnqiNKmLR7QPCG8","visible":true,"label":"Sugestão de Presentes","font":"EB Garamond","size":14,"bgColor":"#eab46e","bgOpacity":100,"textColor":"#ffffff","borderColor":"#ffffff","borderWidth":2,"shape":"round","radius":14,"shadow":25,"bold":true,"x":30,"y":87.80130074444102,"w":40,"h":1.328064038867354}],"counters":[{"id":"id_epcvvhb","targetDate":"2027-01-23T14:00","label":"FALTAM PARA O GRANDE DIA","font":"EB Garamond","textColor":"#f8f1d2","showBg":false,"bgColor":"#ffffff","bgOpacity":75,"gap":6,"padding":8,"labelGap":4,"letterSpacing":0,"borderColor":"#c8a97e","showBorder":false,"radius":14,"x":19.2,"y":34.9,"w":62.2,"h":2.5}],"galleries":[],"guests":[],"fixedFrameLayer":"over","fixedFrameParallax":35,"fixedFrameShadow":20,"fixedFrameBg":"#ffffff","fixedFrame2":"","fixedFrame2Opacity":100,"fixedFrame2Layer":"under","fixedFrame2Parallax":35,"fixedFrame2Shadow":20,"videoLoop":true,"videoMuted":true,"videoAutoNext":false,"bgFixed":"https://res.cloudinary.com/dtshawz5x/image/upload/v1797964638/Convite_Anivers%C3%A1rio_de_15_Anos_Flores_Elegante_Vermelho_-_Gabi_3_rhfzrc.png"},{"id":"aceite","name":"Aceite","layout":"fixed","media":"https://res.cloudinary.com/dtshawz5x/image/upload/v1797964639/3_q2fteu.png","fixedFrame":"","fixedFrameOpacity":100,"hotspots":[{"id":"h4","name":"Voltar","action":"page","targetPageId":"pagina-2","waPhone":"5571999999999","waMsg":"Olá! Que emoção receber esse convite tão especial! Aceitamos com todo amor e carinho sermos padrinhos desse anjinho. Contem sempre conosco! 🤍✨","pixKey":"","pixToast":"Chave Pix copiada!","url":"","x":19.444444444444443,"y":63.27564102564102,"w":61.111111111111114,"h":4.287749287749288,"visible":true,"label":"Voltar","bgColor":"#fef7db","textColor":"#670a07"}],"counters":[],"galleries":[],"guests":[],"fixedFrameLayer":"over","fixedFrameParallax":35,"fixedFrameShadow":20,"fixedFrameBg":"#ffffff","fixedFrame2":"","fixedFrame2Opacity":100,"fixedFrame2Layer":"under","fixedFrame2Parallax":35,"fixedFrame2Shadow":20,"videoLoop":true,"videoMuted":true,"videoAutoNext":false},{"id":"manual","name":"Manual","layout":"fixed","media":"https://res.cloudinary.com/dtshawz5x/image/upload/v1797964639/4_aurnfs.png","fixedFrame":"","fixedFrameOpacity":100,"hotspots":[{"id":"h6","name":"Voltar","action":"page","targetPageId":"pagina-2","waPhone":"","waMsg":"","pixKey":"","pixToast":"Chave Pix copiada!","url":"","x":75,"y":2,"w":20,"h":4.287749287749288,"visible":true,"shape":"rect","radius":14,"bgColor":"#f6eecd","textColor":"#4d0603"},{"id":"id_6q0zfc8","name":"Botão 2","action":"pix","targetPageId":"nao","waPhone":"5571999999999","waMsg":"Olá! Que emoção receber esse convite tão especial! Aceitamos com todo amor e carinho sermos padrinhos desse anjinho. Contem sempre conosco! 🤍✨","pixKey":"00020101021126330014br.gov.bcb.pix0111541601878035204000053039865802BR5923GABRIELLE SILVA DA MOTA6009SAO PAULO62070503***63040033","pixToast":"Chave Pix copiada!","url":"","visible":true,"label":"Copiar Pix","font":"EB Garamond","size":16,"bgColor":"#f7edcb","bgOpacity":100,"textColor":"#510604","borderColor":"#ffffff","borderWidth":2,"shape":"round","radius":14,"shadow":25,"bold":true,"x":29.1,"y":80.99615384615385,"w":47.8,"h":5.5}],"counters":[],"galleries":[],"guests":[],"fixedFrameLayer":"over","fixedFrameParallax":35,"fixedFrameShadow":20,"fixedFrameBg":"#ffffff","fixedFrame2":"","fixedFrame2Opacity":100,"fixedFrame2Layer":"under","fixedFrame2Parallax":35,"fixedFrame2Shadow":20,"videoLoop":true,"videoMuted":true,"videoAutoNext":false},{"id":"nao","name":"Não","layout":"fixed","media":"","fixedFrame":"","fixedFrameOpacity":100,"hotspots":[{"id":"h7","name":"Mudar para Sim","action":"page","targetPageId":"aceite","waPhone":"","waMsg":"","pixKey":"","pixToast":"Chave Pix copiada!","url":"","x":5,"y":64,"w":90,"h":10},{"id":"h8","name":"Enviar resposta Não (WhatsApp)","action":"whatsapp","targetPageId":"","waPhone":"5571999999999","waMsg":"Olá! Ficamos muito honrados e emocionados com o convite tão especial, mas infelizmente não poderemos aceitar neste momento. Desejamos toda a luz e bênçãos! 🤍","pixKey":"","pixToast":"Chave Pix copiada!","url":"","x":5,"y":76,"w":90,"h":10}],"counters":[],"galleries":[]}]};
+    const stage = document.getElementById("stage");
+    const backdropImg = document.getElementById("backdropImg");
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let currentIdx = 0, busy = false, musicStarted = false, muted = false, timers = [];
+
+    function clearTimers() { timers.forEach(clearInterval); timers = []; }
+    function isVideoMedia(src) {
+      const s = String(src || "").trim();
+      if (!s) return false;
+      return /^data:video\//i.test(s) || /\.(mp4|webm|ogg|mov|m4v)(\?.*|#.*)?$/i.test(s);
+    }
+    function norm(str) { return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim(); }
+    function fontStack(name) {
+      const f = name || "Cormorant Garamond";
+      if (f === "Great Vibes" || f === "Alex Brush") return "'" + f + "', cursive";
+      if (f === "Montserrat" || f === "Poppins") return "'" + f + "', sans-serif";
+      return "'" + f + "', serif";
+    }
+    function frameCfg(p, n) {
+      const k = n === 2 ? "fixedFrame2" : "fixedFrame";
+      return {
+        src: p[k] || "",
+        opacity: Number(p[k + "Opacity"] ?? 100),
+        layer: p[k + "Layer"] || (n === 2 ? "under" : "over"),
+        parallax: Math.max(0, Math.min(100, Number(p[k + "Parallax"] ?? 35))),
+        shadow: Number(p[k + "Shadow"] ?? 20),
+        mode: p[k + "Mode"] === "speed" ? "speed" : "progress",
+        speed: Math.max(0, Math.min(100, Number(p[k + "Speed"] ?? 20))),
+        tile: p[k + "Tile"] === "repeat" ? "repeat" : "mirror"
+      };
+    }
+    function frameShadowCss(sh) {
+      return sh > 0 ? "drop-shadow(0 " + (sh * 0.12).toFixed(1) + "px " + (sh * 0.2).toFixed(1) + "px rgba(0,0,0," + (sh / 100 * 0.35).toFixed(2) + "))" : "none";
+    }
+    function frameMediaEl(src) {
+      if (isVideoMedia(src)) {
+        const v = document.createElement("video");
+        v.src = src; v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+        v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.setAttribute("muted", "");
+        v.style.pointerEvents = "none";
+        const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+        return v;
+      }
+      const i = document.createElement("img"); i.src = src; i.alt = ""; i.draggable = false; return i;
+    }
+    function frameIsSpeed(c) { return c.mode === "speed" && !isVideoMedia(c.src); }
+    function buildFrameBody(c) {
+      if (frameIsSpeed(c)) {
+        const strip = document.createElement("div"); strip.className = "frame-strip";
+        for (let i = 0; i < 3; i++) {
+          const im = frameMediaEl(c.src);
+          if (c.tile === "mirror" && i % 2 === 1) im.style.transform = "scaleY(-1)";
+          if (c.shadow > 0) im.style.filter = frameShadowCss(c.shadow);
+          strip.appendChild(im);
+        }
+        return strip;
+      }
+      const el = frameMediaEl(c.src); if (c.shadow > 0) el.style.filter = frameShadowCss(c.shadow); return el;
+    }
+    function frameSpeedUpdate(strip, c, H, scrollTop) {
+      const kids = strip.children;
+      for (let i = 0; i < kids.length; i++) kids[i].style.height = H + "px";
+      strip.style.height = (3 * H) + "px";
+      const period = (c.tile === "mirror" ? 2 : 1) * H;
+      const off = (((scrollTop * c.speed / 100) % period) + period) % period;
+      strip.style.transform = "translate3d(0," + (-off) + "px,0)";
+    }
+    function hotspotShape(h) {
+      return h.shape || (Number(h.radius ?? 999) >= 200 ? "pill" : "round");
+    }
+    function applyHotspotLook(el, h) {
+      const shape = hotspotShape(h);
+      el.style.fontFamily = fontStack(h.font || "Cormorant Garamond");
+      el.style.fontSize = ((Number(h.size ?? 16) / 360) * 100).toFixed(2) + "cqw";
+      el.style.fontWeight = h.bold === false ? "400" : "600";
+      el.style.color = h.textColor || "#ffffff";
+      el.style.background = hexToRgba(h.bgColor || "#1e2b5e", h.bgOpacity ?? 100);
+      const bw = Number(h.borderWidth ?? 2);
+      el.style.border = bw > 0 ? bw + "px solid " + (h.borderColor || "#ffffff") : "0";
+      let rad = "0";
+      if (shape === "circle") rad = "50%";
+      else if (shape === "pill") rad = "999px";
+      else if (shape === "round") rad = ((Number(h.radius ?? 14) / 360) * 100).toFixed(2) + "cqw";
+      el.style.borderRadius = rad;
+      if (shape === "circle" || shape === "square") { el.style.height = "auto"; el.style.aspectRatio = "1 / 1"; }
+      const sh = Number(h.shadow ?? 25);
+      el.style.boxShadow = sh > 0 ? "0 " + (sh * 0.12).toFixed(1) + "px " + (sh * 0.3).toFixed(1) + "px rgba(0,0,0," + (sh / 100 * 0.4).toFixed(2) + ")" : "none";
+      el.style.display = "flex"; el.style.alignItems = "center"; el.style.justifyContent = "center";
+      el.style.textAlign = "center"; el.style.padding = "0 4%"; el.style.whiteSpace = "nowrap";
+      el.style.overflow = "hidden"; el.style.textOverflow = "ellipsis"; el.style.lineHeight = "1.1"; el.style.letterSpacing = ".02em";
+      el.textContent = h.label || h.name || "Botão";
+    }
+    function hexToRgba(hex, op) {
+      const c = String(hex || "#ffffff").replace("#", "");
+      if (!/^[0-9a-f]{6}$/i.test(c)) return "rgba(255,255,255," + ((op ?? 75)/100) + ")";
+      const n = parseInt(c, 16);
+      return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + (Math.max(0,Math.min(100,Number(op ?? 75)))/100) + ")";
+    }
+
+    function showPixToast(text) {
+      const old = document.querySelector(".pix-toast"); if (old) old.remove();
+      const d = document.createElement("div"); d.className = "pix-toast"; d.textContent = text || "Chave Pix copiada!";
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 2200);
+    }
+
+    function copyPix(key, msg) {
+      if (!key) return alert("Chave Pix não configurada.");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(() => showPixToast(msg)).catch(() => fallbackCopy(key, msg));
+      } else fallbackCopy(key, msg);
+    }
+    function fallbackCopy(key, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = key;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, key.length); } catch {}
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+      if (ok) showPixToast(msg);
+      else prompt("Copie a Chave Pix:", key);
+    }
+
+    function startMusic() {
+      if (!DATA.music || !DATA.music.src || musicStarted || muted) return;
+      audio.play().then(() => { musicStarted = true; }).catch(() => {});
+    }
+
+    if (DATA.music && DATA.music.src) {
+      audio.src = DATA.music.src;
+      audio.volume = Math.max(0, Math.min(1, (DATA.music.volume ?? 55) / 100));
+      if (DATA.music.showButton !== false) {
+        musicBtn.hidden = false;
+        musicBtn.onclick = (e) => {
+          e.stopPropagation(); muted = !muted;
+          if (muted) { audio.pause(); musicBtn.textContent = "♫×"; }
+          else { audio.play().catch(() => {}); musicBtn.textContent = "♫"; }
+        };
+      }
+      ["pointerdown","touchstart","click"].forEach(ev => document.addEventListener(ev, startMusic, { passive: true }));
+    }
+
+    DATA.pages.forEach(p => {
+      if (p.media && !isVideoMedia(p.media)) { const i = new Image(); i.src = p.media; }
+      if (p.fixedFrame && !isVideoMedia(p.fixedFrame)) { const i = new Image(); i.src = p.fixedFrame; }
+      if (p.fixedFrame2 && !isVideoMedia(p.fixedFrame2)) { const i2 = new Image(); i2.src = p.fixedFrame2; }
+      if (p.bgFixed && !isVideoMedia(p.bgFixed)) { const i3 = new Image(); i3.src = p.bgFixed; }
+      (p.galleries || []).forEach(g => (g.images || []).forEach(src => { const i = new Image(); i.src = src; }));
+    });
+    if (DATA.coverInteraction && DATA.coverInteraction.dragMedia) { const i = new Image(); i.src = DATA.coverInteraction.dragMedia; }
+    if (DATA.pages[0] && DATA.pages[0].media) {
+      if (isVideoMedia(DATA.pages[0].media)) {
+        backdropImg.style.display = "none";
+        const bv = document.createElement("video");
+        bv.src = DATA.pages[0].media; bv.autoplay = true; bv.loop = true; bv.muted = true; bv.playsInline = true;
+        bv.setAttribute("muted", ""); bv.setAttribute("playsinline", "");
+        backdropImg.parentNode.appendChild(bv);
+        bv.play().catch(() => {});
+      } else {
+        backdropImg.src = DATA.pages[0].media;
+      }
+    }
+
+    function goToPage(idx, withShine) {
+      if (busy || idx < 0 || idx >= DATA.pages.length) return;
+      busy = true;
+      if (withShine) { const fx = document.createElement("div"); fx.className = "shine-fx"; stage.appendChild(fx); }
+      setTimeout(() => {
+        stage.classList.add("fading");
+        setTimeout(() => { currentIdx = idx; render(); stage.classList.remove("fading"); busy = false; }, 300);
+      }, withShine ? 180 : 0);
+    }
+
+    function render() {
+      clearTimers();
+      stage.querySelectorAll("video").forEach(v => { try { v.pause(); } catch {} });
+      const p = DATA.pages[currentIdx];
+      stage.innerHTML = "";
+      stage.classList.toggle("continuous", p.layout === "continuous");
+      stage.style.background = "";
+
+      const scrollArea = document.createElement("div"); scrollArea.className = "scroll-area";
+      const wrap = document.createElement("div"); wrap.className = "art-wrap";
+
+      if (p.media) {
+        if (isVideoMedia(p.media)) {
+          const vid = document.createElement("video");
+          vid.className = "bg-media";
+          vid.src = p.media;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.preload = "auto";
+          vid.setAttribute("playsinline", "");
+          vid.setAttribute("webkit-playsinline", "");
+          const autoNext = !!p.videoAutoNext;
+          vid.loop = autoNext ? false : (p.videoLoop !== false);
+          vid.muted = p.videoMuted !== false;
+          if (vid.muted) vid.setAttribute("muted", "");
+          if (autoNext) {
+            vid.addEventListener("ended", () => {
+              if (currentIdx + 1 < DATA.pages.length) goToPage(currentIdx + 1, false);
+            });
+          }
+          wrap.appendChild(vid);
+          const pr = vid.play();
+          if (pr && typeof pr.catch === "function") {
+            pr.catch(() => {
+              if (!vid.muted) {
+                vid.muted = true;
+                vid.play().catch(() => {});
+                const unmuteOnce = () => {
+                  vid.muted = false;
+                  vid.play().catch(() => {});
+                  document.removeEventListener("pointerdown", unmuteOnce);
+                  document.removeEventListener("touchstart", unmuteOnce);
+                };
+                document.addEventListener("pointerdown", unmuteOnce, { passive: true });
+                document.addEventListener("touchstart", unmuteOnce, { passive: true });
+              }
+            });
+          }
+        } else {
+          const img = document.createElement("img"); img.className = "bg-media"; img.src = p.media; img.alt = p.name || ""; wrap.appendChild(img);
+        }
+      }
+
+      let coverDragLayer = null;
+      if (currentIdx === 0 && DATA.pages.length > 1) {
+        const ci = DATA.coverInteraction || {}, mode = ci.mode || "drag";
+        if (mode === "drag") {
+          const dl = document.createElement("div"); dl.className = "drag-layer";
+          coverDragLayer = dl;
+          if (ci.dragMedia) dl.innerHTML = '<img src="' + ci.dragMedia + '" alt="">';
+          let dragging = false, sx = 0, sy = 0, dx = 0, dy = 0;
+          dl.addEventListener("pointerdown", (e) => { if (busy) return; e.preventDefault(); startMusic(); dragging = true; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0; dl.style.transition = "none"; try { dl.setPointerCapture(e.pointerId); } catch {} });
+          dl.addEventListener("pointermove", (e) => { if (!dragging) return; e.preventDefault(); dx = e.clientX - sx; dy = e.clientY - sy; dl.style.transform = "translate(" + dx + "px," + dy + "px)"; });
+          const endDrag = () => { if (!dragging) return; dragging = false; if (Math.hypot(dx, dy) >= 75) goToPage(1, true); else { dl.style.transition = "transform .28s ease"; dl.style.transform = "translate(0,0)"; } };
+          dl.addEventListener("pointerup", endDrag); dl.addEventListener("pointercancel", endDrag);
+          wrap.appendChild(dl);
+          if (ci.dragHint) { const h = document.createElement("div"); h.className = "hint"; h.textContent = ci.dragHint; wrap.appendChild(h); }
+        } else if (mode === "tap") {
+          const tap = document.createElement("button"); tap.type = "button"; tap.className = "tap-cover"; tap.setAttribute("aria-label", "Abrir convite");
+          tap.onclick = () => { startMusic(); goToPage(1, false); }; wrap.appendChild(tap);
+          if (ci.tapHint) { const h = document.createElement("div"); h.className = "hint"; h.textContent = ci.tapHint; wrap.appendChild(h); }
+        } else if (mode === "password") {
+          const pwd = ci.password || { word: "OUTONO", revealed: [], buttonText: "Acessar o convite", y: 76, accentColor: "#3a4a6b", bgColor: "#ffffff" };
+          const word = String(pwd.word || "").toUpperCase();
+          const box = document.createElement("div"); box.className = "pwd-box"; box.style.top = (pwd.y ?? 76) + "%";
+          const row = document.createElement("div"); row.className = "pwd-row";
+          const inputs = [], slots = [];
+          [...word].forEach((ch, idx) => {
+            if (ch === " ") return;
+            if ((pwd.revealed || []).includes(idx)) {
+              const sp = document.createElement("span"); sp.className = "pwd-cell fixed";
+              sp.style.borderColor = pwd.accentColor || "#3a4a6b"; sp.style.color = pwd.accentColor || "#3a4a6b"; sp.style.background = pwd.bgColor || "#ffffff";
+              sp.textContent = ch; row.appendChild(sp); slots.push({ fixed: true, char: ch });
+            } else {
+              const inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 1; inp.autocomplete = "off"; inp.className = "pwd-cell";
+              inp.style.borderColor = pwd.accentColor || "#3a4a6b"; inp.style.color = pwd.accentColor || "#3a4a6b"; inp.style.background = pwd.bgColor || "#ffffff";
+              const myPos = inputs.length;
+              inp.addEventListener("input", () => { inp.value = inp.value.slice(-1).toUpperCase(); if (inp.value && inputs[myPos + 1]) inputs[myPos + 1].focus(); });
+              inp.addEventListener("keydown", (ev) => { if (ev.key === "Backspace" && !inp.value && inputs[myPos - 1]) inputs[myPos - 1].focus(); if (ev.key === "Enter") checkPwd(); });
+              row.appendChild(inp); inputs.push(inp); slots.push({ fixed: false, el: inp });
+            }
+          });
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "pwd-btn";
+          btn.style.borderColor = pwd.accentColor || "#3a4a6b"; btn.style.color = pwd.accentColor || "#3a4a6b"; btn.style.background = pwd.bgColor || "#ffffff";
+          btn.textContent = pwd.buttonText || "Acessar o convite";
+          const err = document.createElement("div"); err.className = "pwd-err";
+          function checkPwd() {
+            startMusic();
+            const typed = slots.map(s => s.fixed ? s.char : (s.el.value || "")).join("");
+            if (norm(typed) === norm(word.replace(/\s+/g, ""))) { err.textContent = ""; goToPage(1, true); }
+            else { err.textContent = "Senha incorreta. Tente novamente!"; box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake"); }
+          }
+          btn.onclick = checkPwd; box.appendChild(row); box.appendChild(btn); box.appendChild(err); wrap.appendChild(box);
+        }
+      }
+
+      // Slides de Fotos ao vivo
+      (p.galleries || []).forEach(g => {
+        const imgs = g.images || []; if (!imgs.length) return;
+        const box = document.createElement("div"); box.className = "live-gallery";
+        box.style.left = g.x + "%"; box.style.top = g.y + "%"; box.style.width = g.w + "%"; box.style.height = g.h + "%";
+        box.style.borderRadius = (g.radius ?? 12) + "px";
+        box.style.border = g.showBorder !== false ? "1.5px solid " + (g.borderColor || "#c8a97e") : "none";
+
+        const imgEls = imgs.map((src, i) => {
+          const im = document.createElement("img"); im.src = src; im.alt = "Foto " + (i + 1);
+          if (i === 0) im.className = "active";
+          box.appendChild(im); return im;
+        });
+
+        let dotEls = [];
+        if (g.showDots !== false && imgs.length > 1) {
+          const dots = document.createElement("div"); dots.className = "gd";
+          dotEls = imgs.map((_, i) => { const s = document.createElement("span"); if (i === 0) s.className = "on"; dots.appendChild(s); return s; });
+          box.appendChild(dots);
+        }
+
+        let idx = 0, autoTimer = null;
+        function show(n) {
+          imgEls[idx].classList.remove("active"); if (dotEls[idx]) dotEls[idx].classList.remove("on");
+          idx = (n + imgs.length) % imgs.length;
+          imgEls[idx].classList.add("active"); if (dotEls[idx]) dotEls[idx].classList.add("on");
+        }
+        function startAuto() {
+          if (imgs.length > 1 && g.autoPlay !== false) {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => show(idx + 1), Math.max(1, Number(g.interval) || 4) * 1000);
+            timers.push(autoTimer);
+          }
+        }
+        if (g.showArrows !== false && imgs.length > 1) {
+          const prevBtn = document.createElement("button");
+          prevBtn.type = "button"; prevBtn.className = "ga prev"; prevBtn.setAttribute("aria-label", "Foto anterior"); prevBtn.textContent = "‹";
+          prevBtn.onclick = (e) => { e.stopPropagation(); startMusic(); show(idx - 1); startAuto(); };
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button"; nextBtn.className = "ga next"; nextBtn.setAttribute("aria-label", "Próxima foto"); nextBtn.textContent = "›";
+          nextBtn.onclick = (e) => { e.stopPropagation(); startMusic(); show(idx + 1); startAuto(); };
+          box.appendChild(prevBtn); box.appendChild(nextBtn);
+        }
+        box.onclick = (e) => { e.stopPropagation(); startMusic(); if (imgs.length > 1) { show(idx + 1); startAuto(); } };
+        startAuto();
+        wrap.appendChild(box);
+      });
+
+      // Cronômetros
+      (p.counters || []).forEach(c => {
+        const box = document.createElement("div"); box.className = "live-counter";
+        box.style.left = c.x + "%"; box.style.top = c.y + "%"; box.style.width = c.w + "%"; box.style.height = c.h + "%";
+        box.style.fontFamily = fontStack(c.font);
+        box.style.color = c.textColor || "#4a3b32";
+        const bgOn = c.showBg !== false && (c.bgOpacity ?? 75) > 0;
+        box.style.background = bgOn ? hexToRgba(c.bgColor || "#ffffff", c.bgOpacity ?? 75) : "transparent";
+        box.style.backdropFilter = bgOn ? "blur(6px)" : "none";
+        box.style.webkitBackdropFilter = bgOn ? "blur(6px)" : "none";
+        box.style.padding = (c.padding ?? 8) + "px";
+        box.style.borderRadius = (c.radius ?? 14) + "px";
+        box.style.border = c.showBorder !== false ? "1px solid " + (c.borderColor || "#c8a97e") : "none";
+        const gap = c.gap ?? 6;
+        const labelGap = c.labelGap ?? 4;
+        const ls = c.letterSpacing ?? 0;
+        function tick() {
+          const target = c.targetDate ? new Date(c.targetDate).getTime() : Date.now();
+          const diff = Math.max(0, (Number.isFinite(target) ? target : Date.now()) - Date.now());
+          const d = String(Math.floor(diff / 86400000)).padStart(2, "0");
+          const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+          const m = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+          const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+          box.innerHTML = (c.label ? '<div class="cl" style="margin-bottom:' + labelGap + 'px;">' + c.label + '</div>' : '') +
+            '<div class="cg" style="gap:' + gap + 'px;"><div class="cc"><b style="letter-spacing:' + ls + 'px;">' + d + '</b><i>Dias</i></div><div class="cc"><b style="letter-spacing:' + ls + 'px;">' + h + '</b><i>Horas</i></div><div class="cc"><b style="letter-spacing:' + ls + 'px;">' + m + '</b><i>Min</i></div><div class="cc"><b style="letter-spacing:' + ls + 'px;">' + s + '</b><i>Seg</i></div></div>';
+        }
+        tick(); timers.push(setInterval(tick, 1000)); wrap.appendChild(box);
+      });
+
+      // Nomes do Convidado (#nome)
+      (p.guests || []).forEach(gn => {
+        const guestVal = getGuestNameFromHash() || (gn.fallback || "");
+        if (!guestVal) return;
+        const box = document.createElement("div"); box.className = "live-guest";
+        box.style.left = gn.x + "%"; box.style.top = gn.y + "%"; box.style.width = gn.w + "%"; box.style.height = gn.h + "%";
+        box.style.transform = "rotate(" + (gn.rotate ?? 0) + "deg) translateZ(0)";
+        const sp = document.createElement("span");
+        sp.style.fontFamily = fontStack(gn.font || "Great Vibes");
+        sp.style.fontSize = (((gn.size ?? 28) / 360) * 100).toFixed(2) + "cqw";
+        sp.style.color = gn.color || "#3a2e2a";
+        sp.style.textAlign = gn.align || "center";
+        sp.style.letterSpacing = (gn.letterSpacing ?? 0) + "px";
+        sp.style.textShadow = gn.shadow ? "0 2px 6px rgba(0,0,0,.35)" : "none";
+        sp.textContent = (gn.prefix || "") + guestVal + (gn.suffix || "");
+        box.appendChild(sp);
+        (coverDragLayer || wrap).appendChild(box);
+      });
+
+      // Hotspots
+      (p.hotspots || []).forEach(h => {
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "hotspot"; btn.setAttribute("aria-label", h.name || "Abrir");
+        btn.style.left = h.x + "%"; btn.style.top = h.y + "%"; btn.style.width = h.w + "%"; btn.style.height = h.h + "%";
+        if (h.visible) { btn.classList.add("vis"); applyHotspotLook(btn, h); }
+        btn.onclick = (e) => {
+          e.stopPropagation(); startMusic();
+          if (h.action === "rsvp") {
+            openRsvpModal(h.rsvpPhone || "");
+          } else if (h.action === "messages") {
+            openMessagesModal();
+          } else if (h.action === "whatsapp") {
+            const phone = String(h.waPhone || "").replace(/\D/g, "");
+            if (!phone) return alert("Número de WhatsApp não configurado.");
+            window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(h.waMsg || "Olá!"), "_blank");
+          } else if (h.action === "pix") {
+            copyPix(String(h.pixKey || "").trim(), h.pixToast || "Chave Pix copiada!");
+          } else if (h.action === "url") {
+            if (h.url) window.open(h.url, "_blank");
+          } else {
+            const dest = DATA.pages.findIndex(pg => pg.id === h.targetPageId);
+            if (dest >= 0) goToPage(dest, false);
+          }
+        };
+        wrap.appendChild(btn);
+      });
+
+      scrollArea.appendChild(wrap);
+      stage.appendChild(scrollArea);
+
+      if (window.__frameResizes) { window.__frameResizes.forEach((fn) => window.removeEventListener("resize", fn)); }
+      window.__frameResizes = [];
+      if (p.layout === "continuous") {
+        [1, 2].forEach((n) => {
+          const c = frameCfg(p, n); if (!c.src) return;
+          const under = c.layer === "under";
+          const speed = frameIsSpeed(c);
+          const ff = document.createElement("div"); ff.className = "fixed-frame" + (under ? " under" : "") + (speed ? " speed" : "");
+          ff.style.opacity = c.opacity / 100;
+          const body = buildFrameBody(c); ff.appendChild(body);
+          const par = c.parallax;
+          let upd = null;
+          if (under) {
+            stage.style.background = p.fixedFrameBg || "#ffffff";
+            scrollArea.style.background = "transparent";
+            stage.insertBefore(ff, scrollArea);
+            if (speed) upd = () => { frameSpeedUpdate(body, c, stage.clientHeight, scrollArea.scrollTop); };
+            else if (par > 0) upd = () => {
+              const H = stage.clientHeight, R = (par / 100) * 0.10 * H;
+              const max = scrollArea.scrollHeight - scrollArea.clientHeight;
+              const prog = max > 0 ? Math.max(0, Math.min(1, scrollArea.scrollTop / max)) : 0;
+              ff.style.top = (-R) + "px"; ff.style.bottom = (-R) + "px";
+              ff.style.transform = "translate3d(0," + (R - 2 * R * prog) + "px,0)";
+            };
+          } else {
+            const anchor = document.createElement("div"); anchor.className = "frame-anchor";
+            ff.classList.add("in-flow"); anchor.appendChild(ff);
+            wrap.classList.add("has-frame");
+            const prev = wrap.querySelectorAll(".frame-anchor");
+            if (prev.length) wrap.insertBefore(anchor, prev[prev.length - 1].nextSibling); else wrap.insertBefore(anchor, wrap.firstChild);
+            if (speed) upd = () => {
+              const H = scrollArea.clientHeight || stage.clientHeight;
+              ff.style.top = "0px"; ff.style.height = H + "px";
+              frameSpeedUpdate(body, c, H, scrollArea.scrollTop);
+            };
+            else upd = () => {
+              const H = scrollArea.clientHeight || stage.clientHeight, R = (par / 100) * 0.10 * H;
+              const max = scrollArea.scrollHeight - scrollArea.clientHeight;
+              const prog = max > 0 ? Math.max(0, Math.min(1, scrollArea.scrollTop / max)) : 0;
+              ff.style.top = (-R) + "px"; ff.style.height = (H + 2 * R) + "px";
+              ff.style.transform = "translate3d(0," + (R - 2 * R * prog) + "px,0)";
+            };
+          }
+          if (upd) {
+            scrollArea.addEventListener("scroll", upd, { passive: true });
+            window.__frameResizes.push(upd); window.addEventListener("resize", upd);
+            upd();
+          }
+        });
+        if (p.bgFixed) {
+          const bg = document.createElement("div"); bg.className = "fixed-bg";
+          bg.appendChild(frameMediaEl(p.bgFixed));
+          if (Number(p.bgFixedTintOpacity) > 0) {
+            const tint = document.createElement("div"); tint.className = "fixed-bg-tint";
+            tint.style.background = hexToRgba(p.bgFixedTint || "#ffffff", Number(p.bgFixedTintOpacity));
+            bg.appendChild(tint);
+          }
+          stage.insertBefore(bg, stage.firstChild);
+          scrollArea.style.background = "transparent";
+        }
+      }
+    }
+
+
+    const SHEETS_API = (DATA.sheets && DATA.sheets.apiUrl) ? String(DATA.sheets.apiUrl).trim() : "";
+    const SHEETS_ACCENT = (DATA.sheets && DATA.sheets.accentColor) ? DATA.sheets.accentColor : "#1e3a8a";
+    document.documentElement.style.setProperty("--sh-accent", SHEETS_ACCENT);
+
+    function escHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function formatMsgDate(raw) {
+      if (!raw) return "";
+      const d = new Date(raw);
+      if (!isNaN(d.getTime()) && String(raw).length > 12) return d.toLocaleDateString("pt-BR");
+      return String(raw);
+    }
+
+    async function fetchSheetData() {
+      if (!SHEETS_API) return { messages: [], rsvps: [], noApi: true };
+      const res = await fetch(SHEETS_API + (SHEETS_API.includes("?") ? "&" : "?") + "t=" + Date.now());
+      return await res.json();
+    }
+
+    async function postSheetData(payload) {
+      if (!SHEETS_API) return { skipped: true };
+      await fetch(SHEETS_API, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return { ok: true };
+    }
+
+    // ---- MODAL RSVP ----
+    const rsvpOverlay = document.getElementById("rsvpOverlay");
+    function openRsvpModal(waPhone) {
+      let attendance = "Sim, com certeza eu vou!";
+      let companions = [];
+
+      function renderRsvp() {
+        const isYes = attendance.indexOf("Sim") === 0;
+        let adults = isYes ? 1 : 0, k612 = 0, k05 = 0;
+        if (isYes) {
+          companions.forEach(c => {
+            if (c.age === "6-12") k612++;
+            else if (c.age === "0-5") k05++;
+            else adults++;
+          });
+        }
+        const total = adults + k612 + k05;
+
+        rsvpOverlay.innerHTML =
+          '<div class="sheet-card">' +
+            '<button type="button" class="sheet-close" id="closeRsvpBtn">×</button>' +
+            '<div class="sheet-eyebrow">SUA PRESENÇA É NOSSO MAIOR PRESENTE</div>' +
+            '<h3 class="sheet-title">Confirmação de Presença</h3>' +
+            '<p class="sheet-sub">Informe se você poderá comparecer e quantas pessoas irá levar em cada faixa de idade.</p>' +
+            '<label class="sheet-label">SEU NOME COMPLETO *</label>' +
+            '<input type="text" id="rsvpName" class="sheet-input" placeholder="Ex: Cris Oliveira">' +
+            '<div class="rsvp-choices">' +
+              '<button type="button" class="rsvp-choice ' + (isYes ? 'active' : '') + '" id="rsvpYesBtn">🥂<br>Sim, com certeza eu vou!</button>' +
+              '<button type="button" class="rsvp-choice ' + (!isYes ? 'active' : '') + '" id="rsvpNoBtn">🤍<br>Infelizmente não poderei ir</button>' +
+            '</div>' +
+            (isYes ? (
+              '<div class="comp-box">' +
+                '<div class="comp-head"><div><b>Acompanhantes</b><small>Você já está contado(a) automaticamente como 1 adulto.</small></div>' +
+                '<button type="button" class="btn-add-comp" id="addCompBtn">+ Add Acompanhante</button></div>' +
+                '<div id="compList"></div>' +
+                '<div class="sum-bar"><span>SOMA AUTOMÁTICA</span><span class="sum-pill">Total: ' + total + ' pessoa(s)</span></div>' +
+                '<div class="sum-grid">' +
+                  '<div class="sum-cell"><b>' + adults + '</b><i>ADULTOS (+12)</i></div>' +
+                  '<div class="sum-cell"><b>' + k612 + '</b><i>CRIANÇAS (6–12)</i></div>' +
+                  '<div class="sum-cell"><b>' + k05 + '</b><i>CRIANÇAS (0–5)</i></div>' +
+                '</div>' +
+              '</div>'
+            ) : '') +
+            '<input type="text" id="rsvpNote" class="sheet-input" placeholder="Observação opcional (ex: restrição alimentar)">' +
+            '<button type="button" class="sheet-submit" id="sendRsvpBtn">' + (waPhone ? 'Enviar Confirmação pelo WhatsApp' : 'Confirmar Presença') + '</button>' +
+          '</div>';
+
+        const nameVal = rsvpOverlay._name || "";
+        const noteVal = rsvpOverlay._note || "";
+        document.getElementById("rsvpName").value = nameVal;
+        document.getElementById("rsvpNote").value = noteVal;
+        document.getElementById("rsvpName").oninput = (e) => rsvpOverlay._name = e.target.value;
+        document.getElementById("rsvpNote").oninput = (e) => rsvpOverlay._note = e.target.value;
+        document.getElementById("closeRsvpBtn").onclick = () => rsvpOverlay.classList.remove("open");
+        document.getElementById("rsvpYesBtn").onclick = () => { attendance = "Sim, com certeza eu vou!"; renderRsvp(); };
+        document.getElementById("rsvpNoBtn").onclick = () => { attendance = "Infelizmente não poderei ir"; renderRsvp(); };
+
+        if (isYes) {
+          document.getElementById("addCompBtn").onclick = () => { companions.push({ name: "", age: "adulto" }); renderRsvp(); };
+          const cl = document.getElementById("compList");
+          if (!companions.length) {
+            cl.innerHTML = '<div style="text-align:center;font-size:12px;font-style:italic;color:#94a3b8;padding:8px 0;">Nenhum acompanhante adicionado (apenas você).</div>';
+          } else {
+            companions.forEach((c, i) => {
+              const row = document.createElement("div"); row.className = "comp-row";
+              row.innerHTML = '<input type="text" class="sheet-input" placeholder="Nome do acompanhante" value="' + escHtml(c.name) + '">' +
+                '<select class="sheet-select"><option value="adulto"' + (c.age==="adulto"?" selected":"") + '>Adulto (+12)</option><option value="6-12"' + (c.age==="6-12"?" selected":"") + '>Criança (6–12)</option><option value="0-5"' + (c.age==="0-5"?" selected":"") + '>Criança (0–5)</option></select>' +
+                '<button type="button" class="comp-del">×</button>';
+              row.children[0].oninput = (e) => c.name = e.target.value;
+              row.children[1].onchange = (e) => { c.age = e.target.value; renderRsvp(); };
+              row.children[2].onclick = () => { companions.splice(i, 1); renderRsvp(); };
+              cl.appendChild(row);
+            });
+          }
+        }
+
+        document.getElementById("sendRsvpBtn").onclick = async () => {
+          const name = (document.getElementById("rsvpName").value || "").trim();
+          if (!name) return showPixToast("Por favor, digite seu nome completo.");
+          const note = (document.getElementById("rsvpNote").value || "").trim();
+          const btn = document.getElementById("sendRsvpBtn");
+          btn.disabled = true; btn.textContent = "Enviando...";
+          const compStr = isYes ? companions.filter(c => c.name.trim()).map(c => c.name.trim() + " (" + c.age + ")").join(", ") : "";
+          const payload = {
+            type: "rsvp",
+            date: new Date().toLocaleString("pt-BR"),
+            name: name,
+            attendance: attendance,
+            adults: adults,
+            kids6to12: k612,
+            kids0to5: k05,
+            total: total,
+            companions: compStr,
+            note: note
+          };
+          try { await postSheetData(payload); } catch {}
+          rsvpOverlay._name = ""; rsvpOverlay._note = "";
+          rsvpOverlay.classList.remove("open");
+          showPixToast("Confirmação registrada com sucesso!");
+          const phone = String(waPhone || "").replace(/\D/g, "");
+          if (phone) {
+            const msg = "Olá! Confirmação de Presença:\nNome: " + name + "\nResposta: " + attendance +
+              (isYes ? ("\nTotal: " + total + " pessoa(s) (Adultos: " + adults + ", Crianças 6-12: " + k612 + ", Crianças 0-5: " + k05 + ")" + (compStr ? "\nAcompanhantes: " + compStr : "")) : "") +
+              (note ? "\nObs: " + note : "");
+            window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
+          }
+        };
+      }
+      renderRsvp();
+      rsvpOverlay.classList.add("open");
+    }
+    rsvpOverlay.onclick = (e) => { if (e.target === rsvpOverlay) rsvpOverlay.classList.remove("open"); };
+
+    // ---- MODAL MURAL DE RECADOS ----
+    const msgOverlay = document.getElementById("msgOverlay");
+    function openMessagesModal() {
+      msgOverlay.innerHTML =
+        '<div class="sheet-card">' +
+          '<button type="button" class="sheet-close" id="closeMsgBtn">×</button>' +
+          '<div class="sheet-eyebrow">CARINHO EM PALAVRAS</div>' +
+          '<h3 class="sheet-title">Mural de Recados</h3>' +
+          '<p class="sheet-sub">Deixe uma mensagem especial! Quem não puder estar presente fisicamente também pode registrar seu carinho aqui.</p>' +
+          '<input type="text" id="msgName" class="sheet-input" placeholder="Seu Nome *">' +
+          '<select id="msgRelation" class="sheet-select">' +
+            '<option value="Família • Estarei lá!">Família • Estarei lá!</option>' +
+            '<option value="Amigo(a) • Estarei lá!">Amigo(a) • Estarei lá!</option>' +
+            '<option value="Padrinho / Madrinha">Padrinho / Madrinha</option>' +
+            '<option value="Não poderei ir, mas envio meu carinho">Não poderei ir, mas envio meu carinho</option>' +
+            '<option value="Convidado(a)">Convidado(a)</option>' +
+          '</select>' +
+          '<textarea id="msgText" class="sheet-textarea" placeholder="Escreva seus votos de felicidade..."></textarea>' +
+          '<button type="button" class="sheet-submit" id="sendMsgBtn">🪶 Publicar no Mural</button>' +
+          '<div class="msg-wall-head"><span class="msg-badge" id="msgCountBadge">Carregando...</span><span id="msgShowing"></span></div>' +
+          '<div id="msgListBox"></div>' +
+        '</div>';
+
+      document.getElementById("closeMsgBtn").onclick = () => msgOverlay.classList.remove("open");
+      msgOverlay.classList.add("open");
+
+      async function loadWall() {
+        const box = document.getElementById("msgListBox");
+        const badge = document.getElementById("msgCountBadge");
+        const showing = document.getElementById("msgShowing");
+        if (!SHEETS_API) {
+          badge.textContent = "API não configurada";
+          box.innerHTML = '<div style="font-size:12px;color:#64748b;text-align:center;padding:12px;">Configure a URL da Planilha Google na aba 3 do Studio para ativar o mural em tempo real.</div>';
+          return;
+        }
+        try {
+          const data = await fetchSheetData();
+          const msgs = data.messages || [];
+          badge.textContent = msgs.length + (msgs.length === 1 ? " MENSAGEM DE CARINHO" : " MENSAGENS DE CARINHO");
+          showing.textContent = msgs.length ? ("Mostrando " + msgs.length + " de " + msgs.length) : "";
+          if (!msgs.length) {
+            box.innerHTML = '<div style="font-size:12px;color:#64748b;text-align:center;padding:14px;">Seja o primeiro a deixar um recado especial!</div>';
+            return;
+          }
+          box.innerHTML = msgs.map(m =>
+            '<div class="msg-item">' +
+              '<div class="msg-item-top"><b>' + escHtml(m.name) + '</b><span>' + escHtml(m.relation) + '</span></div>' +
+              '<p>"' + escHtml(m.message) + '"</p>' +
+              '<small>' + escHtml(formatMsgDate(m.date)) + '</small>' +
+            '</div>'
+          ).join("");
+        } catch {
+          badge.textContent = "Erro ao carregar";
+          box.innerHTML = '<div style="font-size:12px;color:#b91c1c;text-align:center;padding:12px;">Não foi possível carregar os recados agora.</div>';
+        }
+      }
+
+      document.getElementById("sendMsgBtn").onclick = async () => {
+        const name = (document.getElementById("msgName").value || "").trim();
+        const relation = document.getElementById("msgRelation").value;
+        const message = (document.getElementById("msgText").value || "").trim();
+        if (!name || !message) return showPixToast("Preencha seu nome e sua mensagem.");
+        const btn = document.getElementById("sendMsgBtn");
+        btn.disabled = true; btn.textContent = "Publicando...";
+        try {
+          await postSheetData({ type: "message", date: new Date().toLocaleDateString("pt-BR"), name: name, relation: relation, message: message });
+          document.getElementById("msgName").value = "";
+          document.getElementById("msgText").value = "";
+          showPixToast("Recado publicado no mural!");
+          setTimeout(loadWall, 700);
+        } catch { showPixToast("Erro ao enviar recado."); }
+        btn.disabled = false; btn.textContent = "🪶 Publicar no Mural";
+      };
+
+      loadWall();
+    }
+    msgOverlay.onclick = (e) => { if (e.target === msgOverlay) msgOverlay.classList.remove("open"); };
+
+    // ---- PAINEL DO ANFITRIÃO (#admin) ----
+    const adminPanel = document.getElementById("adminPanel");
+    let adminTab = "rsvp", adminData = { messages: [], rsvps: [] };
+
+    async function openAdminPanel() {
+      adminPanel.classList.add("open");
+      adminPanel.innerHTML = '<div class="admin-wrap"><div class="admin-top"><h2>Painel do Anfitrião</h2><button class="admin-btn" id="exitAdminBtn">← Voltar ao Convite</button></div><p style="font-size:13px;color:#64748b;">Carregando dados em tempo real da Planilha Google...</p></div>';
+      document.getElementById("exitAdminBtn").onclick = () => { virtualHash = ""; try { location.hash = ""; } catch {} adminPanel.classList.remove("open"); try { window.parent.postMessage({ type: "adminClosed" }, "*"); } catch {} render(); };
+      try {
+        adminData = await fetchSheetData();
+        renderAdmin();
+      } catch {
+        adminPanel.innerHTML = '<div class="admin-wrap"><div class="admin-top"><h2>Painel do Anfitrião</h2><button class="admin-btn" id="exitAdminBtn">← Voltar ao Convite</button></div><p style="color:#b91c1c;font-size:13px;">Erro ao conectar na Planilha Google. Verifique a URL /exec configurada.</p></div>';
+        document.getElementById("exitAdminBtn").onclick = () => { virtualHash = ""; try { location.hash = ""; } catch {} adminPanel.classList.remove("open"); try { window.parent.postMessage({ type: "adminClosed" }, "*"); } catch {} render(); };
+      }
+    }
+
+    function renderAdmin() {
+      const rsvps = adminData.rsvps || [], msgs = adminData.messages || [];
+      let yesCount = 0, noCount = 0, totPeople = 0, totAdults = 0, tot612 = 0, tot05 = 0;
+      rsvps.forEach(r => {
+        const isYes = String(r.attendance || "").toLowerCase().indexOf("sim") === 0;
+        if (isYes) { yesCount++; totPeople += Number(r.total)||0; totAdults += Number(r.adults)||0; tot612 += Number(r.kids6to12)||0; tot05 += Number(r.kids0to5)||0; }
+        else noCount++;
+      });
+
+      adminPanel.innerHTML =
+        '<div class="admin-wrap">' +
+          '<div class="admin-top">' +
+            '<h2>Painel do Anfitrião</h2>' +
+            '<div class="admin-actions">' +
+              '<button class="admin-btn primary" id="admRefreshBtn">↻ Atualizar</button>' +
+              '<button class="admin-btn" id="admCsvBtn">⬇ Exportar CSV</button>' +
+              '<button class="admin-btn" id="exitAdminBtn">← Voltar ao Convite</button>' +
+            '</div>' +
+          '</div>' +
+          (adminData.noApi ? '<div class="admin-card" style="border-color:#f59e0b;background:#fffbeb;font-size:12.5px;">URL da API Google Sheets ainda não configurada na aba <b>3. Projeto & SEO</b>.</div>' : '') +
+          '<div class="admin-kpis">' +
+            '<div class="admin-kpi"><b>' + yesCount + '</b><span>Confirmados (Sim)</span></div>' +
+            '<div class="admin-kpi"><b>' + noCount + '</b><span>Não irão</span></div>' +
+            '<div class="admin-kpi"><b>' + totPeople + '</b><span>Total Pessoas</span></div>' +
+            '<div class="admin-kpi"><b>' + totAdults + '</b><span>Adultos (+12)</span></div>' +
+            '<div class="admin-kpi"><b>' + (tot612 + tot05) + '</b><span>Crianças (0–12)</span></div>' +
+            '<div class="admin-kpi"><b>' + msgs.length + '</b><span>Recados</span></div>' +
+          '</div>' +
+          '<div class="admin-tabs">' +
+            '<button class="admin-tab ' + (adminTab==="rsvp"?"active":"") + '" id="admTabRsvp">Confirmações (' + rsvps.length + ')</button>' +
+            '<button class="admin-tab ' + (adminTab==="msgs"?"active":"") + '" id="admTabMsgs">Recados (' + msgs.length + ')</button>' +
+          '</div>' +
+          '<div id="admList"></div>' +
+        '</div>';
+
+      document.getElementById("admRefreshBtn").onclick = openAdminPanel;
+      document.getElementById("exitAdminBtn").onclick = () => { virtualHash = ""; try { location.hash = ""; } catch {} adminPanel.classList.remove("open"); try { window.parent.postMessage({ type: "adminClosed" }, "*"); } catch {} render(); };
+      document.getElementById("admTabRsvp").onclick = () => { adminTab = "rsvp"; renderAdmin(); };
+      document.getElementById("admTabMsgs").onclick = () => { adminTab = "msgs"; renderAdmin(); };
+      document.getElementById("admCsvBtn").onclick = () => {
+        const rows = [["Data","Nome","Resposta","Adultos","Criancas_6_12","Criancas_0_5","Total","Acompanhantes","Observacao"]];
+        rsvps.forEach(r => rows.push([r.date, r.name, r.attendance, r.adults, r.kids6to12, r.kids0to5, r.total, r.companions, r.note]));
+        const csv = rows.map(r => r.map(v => '"' + String(v||"").replace(/"/g,'""') + '"').join(",")).join("\n");
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "confirmacoes-rsvp.csv"; a.click();
+      };
+
+      const list = document.getElementById("admList");
+      if (adminTab === "rsvp") {
+        if (!rsvps.length) list.innerHTML = '<div class="admin-card" style="text-align:center;color:#64748b;font-size:13px;">Nenhuma confirmação recebida ainda.</div>';
+        else list.innerHTML = rsvps.map(r => {
+          const isYes = String(r.attendance || "").toLowerCase().indexOf("sim") === 0;
+          return '<div class="admin-card">' +
+            '<div class="admin-row-head"><strong>' + escHtml(r.name) + '</strong><span class="admin-pill ' + (isYes?'yes':'no') + '">' + escHtml(r.attendance) + '</span></div>' +
+            '<div style="font-size:12px;color:#475569;">Total: <b>' + r.total + '</b> (Adultos: ' + r.adults + ' • 6–12: ' + r.kids6to12 + ' • 0–5: ' + r.kids0to5 + ')</div>' +
+            (r.companions ? '<div style="font-size:12px;color:#334155;margin-top:4px;"><b>Acompanhantes:</b> ' + escHtml(r.companions) + '</div>' : '') +
+            (r.note ? '<div style="font-size:12px;color:#64748b;margin-top:4px;"><b>Obs:</b> ' + escHtml(r.note) + '</div>' : '') +
+            '<div style="font-size:10.5px;color:#94a3b8;margin-top:6px;">' + escHtml(formatMsgDate(r.date)) + '</div>' +
+          '</div>';
+        }).join("");
+      } else {
+        if (!msgs.length) list.innerHTML = '<div class="admin-card" style="text-align:center;color:#64748b;font-size:13px;">Nenhum recado recebido ainda.</div>';
+        else list.innerHTML = msgs.map(m =>
+          '<div class="admin-card">' +
+            '<div class="admin-row-head"><strong>' + escHtml(m.name) + '</strong><span style="font-size:11px;color:#64748b;">' + escHtml(m.relation) + '</span></div>' +
+            '<p style="margin:6px 0;font-size:13px;font-style:italic;">"' + escHtml(m.message) + '"</p>' +
+            '<div style="font-size:10.5px;color:#94a3b8;">' + escHtml(formatMsgDate(m.date)) + '</div>' +
+          '</div>'
+        ).join("");
+      }
+    }
+
+    let virtualHash = null;
+    function getActiveHash() {
+      return virtualHash !== null ? virtualHash : (location.hash || "");
+    }
+
+    function getGuestNameFromHash() {
+      const raw = getActiveHash().replace(/^#+/, "").trim();
+      if (!raw || raw.toLowerCase() === "admin") return "";
+      let decoded = raw;
+      try { decoded = decodeURIComponent(raw); } catch {}
+      const lowerWords = new Set(["e","da","de","do","das","dos"]);
+      return decoded.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().split(" ").map((w, i) => {
+        if (!w) return "";
+        const lw = w.toLowerCase();
+        if (i > 0 && lowerWords.has(lw)) return lw;
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      }).join(" ");
+    }
+
+    function checkAdminHash() {
+      const h = getActiveHash().toLowerCase();
+      if (h === "#admin") openAdminPanel();
+      else { adminPanel.classList.remove("open"); render(); }
+    }
+    window.addEventListener("hashchange", () => { virtualHash = null; checkAdminHash(); });
+    window.addEventListener("message", (ev) => {
+      if (!ev.data || ev.data.type !== "studioHash") return;
+      virtualHash = String(ev.data.hash || "");
+      try { location.hash = virtualHash; } catch {}
+      checkAdminHash();
+    });
+    if (getActiveHash().toLowerCase() === "#admin") openAdminPanel();
+
+    render();
+  </script>
+</body>
+</html>
