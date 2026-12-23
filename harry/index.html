@@ -1,159 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Aventura Mágica</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#241a48">
+<title>O Reino das Sete Estrelas — Uma aventura mágica</title>
 <style>
-  *{box-sizing:border-box; touch-action:none;}
-  body{margin:0; font-family:Arial,sans-serif; background:#1a0a2e; color:white; text-align:center; overflow:hidden; height:100vh;}
-  .tela{display:none; padding:15px; height:100vh; flex-direction:column; justify-content:center; align-items:center;}
-  .tela.ativa{display:flex;}
-  h1{color:#FFD700; font-size:26px; margin:5px;}
-  .grade{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
-  .card{background:white; border-radius:18px; padding:8px; width:78px; cursor:pointer; border:4px solid transparent;}
-  .card img{width:100%; height:95px; object-fit:contain; border-radius:12px;}
-  .card span{color:#1a0a2e; font-weight:bold; font-size:13px;}
-  .card.selecionado{border-color:#FFD700; transform:scale(1.08);}
-  input{padding:14px; font-size:18px; border-radius:12px; border:3px solid #FFD700; width:85%; max-width:300px; text-align:center; margin:12px 0;}
-  button{background:#FFD700; color:#1a0a2e; border:none; padding:16px 30px; font-size:19px; font-weight:bold; border-radius:30px; cursor:pointer;}
-  #areaJogo{position:relative; width:100%; height:55vh; background:linear-gradient(#2a1a4a,#4a2a7a); border-radius:20px; overflow:hidden; border:3px solid #FFD700;}
-  .item{position:absolute; font-size:48px;}
-  #placar{font-weight:bold; color:#FFD700; font-size:20px; margin:10px;}
-  #frase{color:#7CFFB2; font-weight:bold; min-height:40px;}
-  #jogador{width:75px; height:110px; position:absolute; left:20px; top:50%; transform:translateY(-50%); background:white; border-radius:15px; border:2px solid white; overflow:hidden;}
-  #jogador img{width:100%; height:100%; object-fit:contain;}
-  .memoria{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; width:90%; max-width:320px;}
-  .cartaMem{aspect-ratio:1; background:#FFD700; border-radius:15px; font-size:38px; display:flex; align-items:center; justify-content:center; cursor:pointer;}
-  .cartaMem.virada{background:white;}
+:root{--ink:#21183e;--plum:#35245d;--gold:#ffd982;--cream:#fff8e9;--pink:#f5a8c9;--blue:#a9d9ef}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:#17132d}button,input{font:inherit}button{cursor:pointer}
+body{background:radial-gradient(ellipse at 50% 0%,#59417f 0,#211a42 55%,#15132a 100%);overflow-x:hidden}
+.screen{display:none;min-height:100svh;padding:24px;position:relative;overflow:hidden}.screen.active{display:flex;align-items:center;justify-content:center}
+.screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 80% 28%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 70% 80%,#fff7 0 1px,transparent 2px);background-size:170px 150px,230px 190px,190px 210px;opacity:.5}
+.panel{position:relative;z-index:1;width:min(100%,1000px);border:1px solid #f6d99588;border-radius:28px;background:linear-gradient(145deg,#30234eeF,#211a3cee);box-shadow:0 25px 90px #090718aa,inset 0 1px #fff3;padding:clamp(20px,4vw,44px)}
+.eyebrow{text-transform:uppercase;letter-spacing:.25em;color:var(--gold);font:700 11px Arial,sans-serif;text-align:center}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-align:center;color:#fff3d7;text-shadow:0 4px 0 #8d5a72,0 10px 28px #090718; margin:14px auto 12px;max-width:780px}
+.subtitle{text-align:center;color:#f4d9e9;font-size:clamp(15px,2vw,20px);line-height:1.5;max-width:640px;margin:0 auto 24px}
+.btn{border:1px solid #ffe6a7;background:linear-gradient(180deg,#ffe5a0,#e5ae55);color:#38234b;font-weight:bold;padding:14px 24px;border-radius:999px;box-shadow:0 5px 0 #9c653c,0 10px 24px #09071866;transition:.18s;letter-spacing:.02em}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:#ffffff14;color:#fff3d7;border-color:#ffffff66;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.center{text-align:center}.hero-art{height:clamp(170px,30vw,280px);border-radius:22px;overflow:hidden;position:relative;margin:20px auto 24px;max-width:780px;border:1px solid #ffe3a077;box-shadow:0 14px 40px #08051688}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 58%;filter:saturate(1.05)}.hero-art:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#241a48cc)}
+.name-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.name-row input{width:min(100%,290px);border:1px solid #ffe0a5aa;background:#fff;color:#2c2145;border-radius:12px;padding:13px 15px;outline:none}
+.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px auto;max-width:760px}.character{border:1px solid #ffffff40;background:#ffffff0b;border-radius:16px;padding:10px 6px;color:#fff;min-width:0}.character.selected{border:2px solid var(--gold);background:#ffe0a522;box-shadow:0 0 0 3px #ffd98222}.character img{height:112px;max-width:100%;object-fit:contain;display:block;margin:auto}.character span{font:12px Arial,sans-serif;display:block;margin-top:6px}
+.map-panel{max-width:1050px}.map-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.map-head h2{font-size:clamp(26px,4vw,42px);color:#fff0cb;margin:8px 0}.progress-wrap{background:#130f29;border:1px solid #ffffff30;border-radius:99px;height:12px;overflow:hidden;min-width:150px}.progress-fill{height:100%;background:linear-gradient(90deg,#f7a9c6,#ffdc83);width:0%;transition:width .4s}.map-art{position:relative;margin:18px 0 12px;min-height:390px;border-radius:22px;overflow:hidden;border:1px solid #ffe1a077;background:linear-gradient(#8b78b0,#f2b5ad 55%,#58785f);}.map-art>img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.58;filter:saturate(.85)}.map-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#20183a77,#20183a22,#20183a77)}.map-path{position:absolute;z-index:1;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;align-items:center;justify-items:center;padding:18px 5%}.stage-node{position:relative;z-index:2;border:2px solid #ffe3a7;background:linear-gradient(145deg,#59427d,#30204f);color:#fff;border-radius:50%;width:66px;height:66px;box-shadow:0 5px 0 #211435,0 8px 18px #130e2b99;font: bold 23px Georgia;display:flex;align-items:center;justify-content:center}.stage-node small{position:absolute;top:72px;white-space:nowrap;font:12px Arial,sans-serif;color:#fff;text-shadow:0 2px 4px #211435}.stage-node.locked{filter:grayscale(1);opacity:.5}.stage-node.done{background:linear-gradient(145deg,#f9d982,#c17a45);color:#37214a}.stage-node.current{outline:5px solid #fff6a955;animation:pulse 1.8s infinite}.stage-node:nth-child(1){grid-column:1;grid-row:2}.stage-node:nth-child(2){grid-column:2;grid-row:2}.stage-node:nth-child(3){grid-column:3;grid-row:2}.stage-node:nth-child(4){grid-column:4;grid-row:2}.stage-node:nth-child(5){grid-column:4;grid-row:1}.stage-node:nth-child(6){grid-column:3;grid-row:1}.stage-node:nth-child(7){grid-column:2;grid-row:1}
+@keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 0 10px #ffe8a522,0 5px 0 #211435}}
+.map-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#f6dfed;font:13px Arial,sans-serif}
+#gameScreen{padding:12px;align-items:center}.game-shell{width:min(1100px,100%);position:relative;z-index:1}.game-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}.game-title{font-size:18px;color:#ffe8b4}.hud{display:flex;gap:8px;align-items:center;font:13px Arial,sans-serif}.hud-pill{background:#21183ddd;border:1px solid #ffffff45;border-radius:99px;padding:8px 12px}.game-frame{position:relative;border:2px solid #f7d48c;border-radius:18px;overflow:hidden;background:#42356a;box-shadow:0 18px 60px #08051699;touch-action:none}.game-frame canvas{width:100%;height:auto;display:block;aspect-ratio:16/9;touch-action:none}.game-hint{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#e9d8ed;font:12px Arial,sans-serif;margin:9px 4px}.touch-controls{display:none;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;user-select:none}.touch-group{display:flex;gap:10px}.touch-btn{width:62px;height:58px;border-radius:17px;border:1px solid #ffe3a7;background:#342552dd;color:#fff;font:24px Arial,sans-serif;box-shadow:0 4px 0 #17112b;touch-action:none}.touch-btn.jump{width:76px;background:#a45e9b}.touch-btn:active{transform:translateY(3px);box-shadow:none}
+.modal{position:absolute;z-index:5;inset:0;background:#140f2bd9;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.quiz-card{width:min(520px,100%);background:#fff8e9;color:#2c2145;border-radius:22px;padding:24px;box-shadow:0 18px 70px #080516aa;text-align:center}.quiz-card h2{font-size:27px;color:#53336c;margin-bottom:8px}.quiz-card p{line-height:1.45}.answers{display:grid;gap:9px;margin:16px 0}.answer{border:1px solid #c9b5d0;background:#fff;border-radius:12px;padding:12px;color:#35244d;text-align:left}.answer:hover{background:#f7e8f1;border-color:#9b6caa}.answer:disabled{opacity:.7}.feedback{font-weight:bold;min-height:24px;color:#6e477e}.win-card{text-align:center;max-width:540px}.win-card .big-star{font-size:54px}
+#certificate{background:#fff9ec;color:#322449;padding:28px;border:10px double #c99b55;border-radius:12px;text-align:center}.cert-title{font-size:clamp(28px,5vw,48px);color:#704b83}.cert-name{font-size:32px;color:#a25d79;border-bottom:1px solid #c99b55;display:inline-block;padding:8px 24px;margin:10px}.cert-seal{font-size:38px;color:#b77d42}
+@media(max-width:650px){.screen{padding:12px}.panel{padding:20px 15px;border-radius:20px}.character-grid{grid-template-columns:repeat(2,1fr);gap:8px}.character img{height:90px}.map-art{min-height:350px}.map-path{padding:10px 2%}.stage-node{width:54px;height:54px;font-size:19px}.stage-node small{font-size:10px;top:60px}.touch-controls{display:flex}.game-hint .desktop-hint{display:none}.game-title{font-size:15px}.hud-pill{padding:7px 9px;font-size:12px}}
+@media(min-width:900px){.touch-controls{display:none}}
+@media print{body{background:white!important}.screen,.game-shell,.modal{display:none!important}#printCert{display:block!important;position:fixed;inset:0;padding:25px;background:white}}
+.print-cert{display:none}
 </style>
 </head>
 <body>
-
-<div id="tela1" class="tela ativa">
-  <div style="font-size:40px;">⚡🧹✨</div>
-  <h1>AVENTURA MÁGICA</h1>
-  <p>Olha seus amigos! Escolha um:</p>
-  <div class="grade">
-    <div class="card selecionado" data-pers="Harry" data-arquivo="harry.png" onclick="escolher(this)"><img src="harry.png" onerror="this.style.display='none'"><br><span>Harry</span></div>
-    <div class="card" data-pers="Hermione" data-arquivo="hermione.png" onclick="escolher(this)"><img src="hermione.png" onerror="this.style.display='none'"><br><span>Hermione</span></div>
-    <div class="card" data-pers="Rony" data-arquivo="rony.png" onclick="escolher(this)"><img src="rony.png" onerror="this.style.display='none'"><br><span>Rony</span></div>
-    <div class="card" data-pers="Luna" data-arquivo="luna.png" onclick="escolher(this)"><img src="luna.png" onerror="this.style.display='none'"><br><span>Luna</span></div>
+<section id="startScreen" class="screen active">
+ <div class="panel">
+  <div class="eyebrow">Uma jornada de coragem, amizade e descobertas</div>
+  <h1>O Reino das<br>Sete Estrelas</h1>
+  <p class="subtitle">Um portal encantado se abriu. Escolha seu pequeno aventureiro e atravesse sete mundos mágicos para devolver a luz ao reino.</p>
+  <div class="hero-art"><img src="assets/cenario-reino.webp" alt="Reino mágico ao pôr do sol"></div>
+  <div class="center"><div class="eyebrow">Quem vai viver esta aventura?</div></div>
+  <div class="character-grid" id="characterGrid">
+   <button class="character selected" data-char="0"><img src="assets/personagens/mago-oculos.png"><span>Mago dos Óculos</span></button>
+   <button class="character" data-char="1"><img src="assets/personagens/feiticeira-livros.png"><span>Guardiã dos Livros</span></button>
+   <button class="character" data-char="2"><img src="assets/personagens/bruxo-ruivo.png"><span>Bruxinho Ruivo</span></button>
+   <button class="character" data-char="3"><img src="assets/personagens/feiticeira-luna.png"><span>Exploradora Lunar</span></button>
   </div>
-  <input id="nome" placeholder="Digite seu nome aqui...">
-  <button onclick="comecar()">COMEÇAR A AVENTURA ▶</button>
-</div>
-
-<div id="tela2" class="tela">
-  <h2>FASE 1 - PEGUE AS CARTINHAS ✉️</h2>
-  <div id="placar">Cartinhas: 0 / 5</div>
-  <div id="areaJogo"></div>
-  <div id="frase">Toque nas cartinhas voando!</div>
-</div>
-
-<div id="tela3" class="tela">
-  <h2>FASE 2 - VOO NA VASSOURA 🧹</h2>
-  <div id="placar2">Pomo de Ouro: 0 / 3</div>
-  <div id="areaJogo2" style="position:relative; width:100%; height:55vh; background:linear-gradient(#87CEEB,#1a0a2e); border-radius:20px; overflow:hidden; border:3px solid #FFD700;">
-    <div id="jogador"><img id="imgJogador" src="harry.png"></div>
+  <div class="name-row"><input id="playerName" maxlength="24" placeholder="Nome do(a) aventureiro(a)" aria-label="Nome do aventureiro"></div>
+  <div class="center"><button class="btn" id="beginBtn">Começar a aventura ✦</button></div>
+  <p class="center" style="font:11px Arial,sans-serif;color:#cbb9d7;margin:22px 0 0">O progresso fica salvo neste dispositivo.</p>
+ </div>
+</section>
+<section id="mapScreen" class="screen">
+ <div class="panel map-panel">
+  <div class="map-head"><div><div class="eyebrow" style="text-align:left">Sua jornada</div><h2>Mapa do Reino</h2></div><div style="min-width:180px"><div style="font:12px Arial,sans-serif;margin-bottom:7px">Estrelas recuperadas: <b id="mapStars">0</b> / 35</div><div class="progress-wrap"><div class="progress-fill" id="mapProgress"></div></div></div></div>
+  <p style="color:#e9d8ed;font-size:15px">Cada portal guarda um desafio. Complete a missão para desbloquear o próximo mundo.</p>
+  <div class="map-art"><img src="assets/cenario-reino.webp" alt=""><div class="map-path" id="mapPath"></div></div>
+  <div class="map-footer"><span id="mapWelcome">A aventura espera por você!</span><div style="display:flex;gap:9px"><button class="btn secondary" id="resetBtn">Recomeçar</button><button class="btn" id="continueBtn">Jogar fase 1</button></div></div>
+ </div>
+</section>
+<section id="gameScreen" class="screen">
+ <div class="game-shell">
+  <div class="game-top"><div class="game-title" id="levelTitle">Fase 1 — O Jardim dos Começos</div><div class="hud"><span class="hud-pill">⭐ <b id="starCount">0</b></span><span class="hud-pill">✦ <b id="totalStars">0</b></span><button class="btn secondary" id="soundBtn" style="padding:7px 12px">♫ Som</button><button class="btn secondary" id="mapBtn" style="padding:7px 12px">Mapa</button></div></div>
+  <div class="game-frame">
+   <canvas id="gameCanvas" width="960" height="540" aria-label="Jogo de plataforma"></canvas>
+   <div class="modal" id="quizModal"><div class="quiz-card"><div class="eyebrow" style="color:#9a6b9e">Desafio do guardião</div><h2 id="quizTitle">Uma pergunta mágica</h2><p id="quizQuestion"></p><div class="answers" id="quizAnswers"></div><div class="feedback" id="quizFeedback"></div><button class="btn" id="quizContinue" style="display:none">Continuar ✦</button></div></div>
+   <div class="modal" id="levelModal"><div class="quiz-card win-card"><div class="big-star">🌟</div><h2 id="levelWinTitle">Estrela recuperada!</h2><p id="levelWinText">Você completou a missão.</p><button class="btn" id="nextLevelBtn">Próxima fase</button><button class="btn secondary" id="backMapBtn" style="margin-left:8px">Ver mapa</button></div></div>
   </div>
-  <div id="frase2">Deslize o dedo pra CIMA e pra BAIXO!</div>
-</div>
-
-<div id="tela4" class="tela">
-  <h2>FASE 3 - JOGO DA MEMÓRIA 🧠</h2>
-  <div class="memoria" id="memoria"></div>
-  <div id="frase3">Toque nas cartas para virar!</div>
-</div>
-
-<div id="tela5" class="tela">
-  <div style="font-size:50px;">🎉🏆✨</div>
-  <h1 id="tituloFinal">PARABÉNS!</h1>
-  <p id="textoFinal"></p>
-  <img id="imgFinal" src="harry.png" style="width:120px; background:white; border-radius:20px; padding:5px;">
-  <button onclick="location.reload()">JOGAR DE NOVO 🔄</button>
-</div>
-
+  <div class="game-hint"><span class="desktop-hint">← → ou A/D para andar · Shift para correr · Espaço / ↑ para pular</span><span>Encontre o portal dourado para chegar ao desafio.</span></div>
+  <div class="touch-controls"><div class="touch-group"><button class="touch-btn" data-key="left">◀</button><button class="touch-btn" data-key="right">▶</button></div><div class="touch-group"><button class="touch-btn jump" data-key="jump">PULAR</button></div></div>
+ </div>
+</section>
+<div id="printCert" class="screen print-cert"><div id="certificate"><div class="cert-seal">✦ ✧ ✦</div><div class="eyebrow" style="color:#a77942">Reino das Sete Estrelas</div><div class="cert-title">Certificado de Aventureiro(a)</div><p>Concedido a</p><div class="cert-name" id="certName"></div><p>Por concluir as sete fases, superar desafios e devolver a luz ao reino mágico.</p><div style="font-size:18px;margin:25px">🌟 Coragem · Sabedoria · Amizade 🌟</div><p id="certDate"></p></div><div style="text-align:center;margin:18px"><button class="btn" onclick="window.print()">Imprimir / Salvar PDF</button></div></div>
 <script>
-let nome="", pers="Harry", arquivoAtual="harry.png", pontos1=0, pontos2=0, pares=0;
-let frases1=["Muito bem!","Você é demais!","Isso mesmo!","Uau! Que rápido!","Hogwarts te espera!"];
-let frases2=["Uau! Você pegou!","Que voo lindo!","Você é uma ótima apanhadora!"];
-let audioCtx=null;
-function tocarSom(tipo){
-  try{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    let o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.connect(g); g.connect(audioCtx.destination);
-    o.frequency.value = tipo==='plim'?880 : tipo==='pomo'?1200 : 660;
-    o.start(); o.stop(audioCtx.currentTime+0.25);
-  }catch(e){}
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const chars=[
+ {name:'Mago dos Óculos',idle:'mago-oculos.png',jump:'mago-voador.png'},
+ {name:'Guardiã dos Livros',idle:'feiticeira-livros.png',jump:'feiticeira-voadora.png'},
+ {name:'Bruxinho Ruivo',idle:'bruxo-ruivo.png',jump:'ruivo-voador.png'},
+ {name:'Exploradora Lunar',idle:'feiticeira-luna.png',jump:'luna-voadora.png'}
+];
+const levels=[
+ {name:'O Jardim dos Começos',sky:'#f3b8b0',q:'Quantas patas tem uma aranha?',a:['6 patas','8 patas','10 patas'],c:1,tip:'As aranhas têm oito patas!'},
+ {name:'A Ponte dos Números',q:'Quanto é 7 + 5?',a:['10','11','12'],c:2,tip:'Sete mais cinco é igual a doze!'},
+ {name:'A Floresta das Palavras',q:'Qual destas palavras está escrita corretamente?',a:['Xícara','Chícara','Sícara'],c:0,tip:'Xícara começa com X!'},
+ {name:'O Lago das Formas',q:'Qual forma tem três lados?',a:['Quadrado','Triângulo','Círculo'],c:1,tip:'O triângulo tem três lados!'},
+ {name:'A Montanha da Natureza',q:'O que as plantas precisam para produzir seu alimento?',a:['Luz do sol','Som alto','Areia colorida'],c:0,tip:'A luz do sol participa da fotossíntese!'},
+ {name:'A Biblioteca das Estrelas',q:'Qual é o plural de “flor”?',a:['Flors','Flores','Florais'],c:1,tip:'O plural de flor é flores!'},
+ {name:'O Castelo da Sabedoria',q:'Qual planeta é conhecido como Planeta Vermelho?',a:['Vênus','Marte','Júpiter'],c:1,tip:'Marte é conhecido como Planeta Vermelho!'}
+];
+const stageNames=levels.map(x=>x.name);
+const saved=JSON.parse(localStorage.getItem('reinoSeteEstrelas')||'{}');
+let playerName=saved.name||'',charIndex=Number.isInteger(saved.char)?saved.char:0,unlocked=Math.max(1,saved.unlocked||1),completed=saved.completed||[],total=saved.total||0;
+let current=0,keys={},touch={},player,stars=[],platforms=[],portalX=1810,cam=0,raf=0,last=0,levelStarCount=0,gameActive=false,soundOn=true,audioCtx=null;
+const canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
+const sprites=chars.map(c=>{let idle=new Image(),jump=new Image();idle.src='assets/personagens/'+c.idle;jump.src='assets/personagens/'+c.jump;return{idle,jump}});
+const bg=new Image();bg.src='assets/cenario-reino.webp';
+function save(){localStorage.setItem('reinoSeteEstrelas',JSON.stringify({name:playerName,char:charIndex,unlocked,completed,total}));}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
+function sound(freq=660,dur=.12,type='sine'){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+document.querySelectorAll('.character').forEach(b=>b.addEventListener('click',()=>{charIndex=+b.dataset.char;document.querySelectorAll('.character').forEach(x=>x.classList.toggle('selected',x===b));sound(520)}));
+$('playerName').value=playerName;
+$('beginBtn').onclick=()=>{playerName=$('playerName').value.trim()||'Aventureiro(a)';save();renderMap();show('mapScreen');sound(660)};
+function renderMap(){
+ $('mapWelcome').textContent='Boa jornada, '+playerName+'!';$('mapStars').textContent=total;$('mapProgress').style.width=(completed.length/7*100)+'%';
+ $('mapPath').innerHTML='';
+ for(let i=0;i<7;i++){let b=document.createElement('button');b.className='stage-node '+(completed.includes(i)?'done':i<unlocked?'current':'locked');b.innerHTML=(completed.includes(i)?'✓':i+1)+'<small>'+['Jardim','Ponte','Floresta','Lago','Montanha','Biblioteca','Castelo'][i]+'</small>';b.disabled=i>=unlocked;b.title=stageNames[i];b.onclick=()=>startLevel(i);$('mapPath').appendChild(b)}
+ $('continueBtn').textContent=completed.length===7?'Ver certificado':'Continuar aventura';$('continueBtn').onclick=()=>completed.length===7?certificate():startLevel(Math.min(unlocked-1,6));
 }
-function escolher(el){
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('selecionado'));
-  el.classList.add('selecionado');
-  pers=el.dataset.pers; arquivoAtual=el.dataset.arquivo;
-  document.getElementById('imgJogador').src=arquivoAtual;
-  document.getElementById('imgFinal').src=arquivoAtual;
+$('resetBtn').onclick=()=>{if(confirm('Deseja apagar o progresso desta aventura neste dispositivo?')){unlocked=1;completed=[];total=0;save();renderMap()}};
+$('mapBtn').onclick=()=>{stopGame();renderMap();show('mapScreen')};
+$('soundBtn').onclick=()=>{$('soundBtn').textContent=soundOn?'♫ Som off':'♫ Som';soundOn=!soundOn;if(soundOn)sound()};
+$('backMapBtn').onclick=()=>{stopGame();$('levelModal').classList.remove('show');renderMap();show('mapScreen')};
+$('nextLevelBtn').onclick=()=>{ $('levelModal').classList.remove('show');if(current<6)startLevel(current+1);else certificate()};
+function startLevel(i){current=i;levelStarCount=0;cam=0;keys={};touch={};let w=1900;
+ platforms=[{x:0,y:460,w:360,h:80},{x:420,y:405,w:240,h:35},{x:720,y:350,w:220,h:35},{x:1010,y:420,w:260,h:35},{x:1330,y:360,w:220,h:35},{x:1610,y:460,w:290,h:80}];
+ stars=[];let positions=[[220,405],[500,350],[800,295],[1090,365],[1400,305],[1690,405],[1770,405]];
+ positions.forEach((p,j)=>stars.push({x:p[0],y:p[1],got:false,phase:j}));
+ player={x:55,y:390,vx:0,vy:0,w:72,h:92,ground:false,face:1,run:0};
+ $('levelTitle').textContent='Fase '+(i+1)+' — '+levels[i].name;$('starCount').textContent='0';$('totalStars').textContent=total;
+ $('quizModal').classList.remove('show');$('levelModal').classList.remove('show');gameActive=true;show('gameScreen');cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);
 }
-function mostrar(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa')); document.getElementById(id).classList.add('ativa'); }
-function comecar(){
-  nome=document.getElementById('nome').value.trim() || "Pequeno Bruxo";
-  mostrar('tela2'); criarCarta();
+function stopGame(){gameActive=false;cancelAnimationFrame(raf);keys={};touch={}}
+function loop(t){if(!gameActive)return;let dt=Math.min((t-last)/16.67,2);last=t;update(dt);draw();raf=requestAnimationFrame(loop)}
+function update(dt){
+ const left=keys.ArrowLeft||keys.KeyA||touch.left,right=keys.ArrowRight||keys.KeyD||touch.right,jump=keys.Space||keys.ArrowUp||keys.KeyW||touch.jump;
+ let speed=(keys.ShiftLeft||keys.ShiftRight)?6.2:4.1;
+ player.vx=left?-speed:right?speed:0;if(player.vx)player.face=player.vx>0?1:-1;
+ player.x=Math.max(0,Math.min(1825,player.x+player.vx*dt));player.vy+=.62*dt;player.y+=player.vy*dt;player.ground=false;
+ platforms.forEach(p=>{if(player.x+player.w-14>p.x&&player.x+14<p.x+p.w&&player.y+player.h>=p.y&&player.y+player.h-player.vy*dt<=p.y+8&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.ground=true}});
+ if(jump&&player.ground){player.vy=-12.5;player.ground=false;sound(430,.09,'triangle')}
+ player.run+=Math.abs(player.vx)*.04*dt;
+ stars.forEach(s=>{if(!s.got&&Math.abs((player.x+player.w/2)-s.x)<45&&Math.abs((player.y+player.h/2)-s.y)<48){s.got=true;levelStarCount++;total++;$('starCount').textContent=levelStarCount;$('totalStars').textContent=total;sound(820,.15,'sine');save()}});
+ cam=Math.max(0,Math.min(960,player.x-300));
+ if(player.x>portalX-45){gameActive=false;showQuiz()}
+ if(player.y>600){player.x=55;player.y=360;player.vy=0}
 }
-function criarCarta(){
-  if(pontos1>=5){ setTimeout(()=>{ mostrar('tela3'); iniciarFase2(); },800); return; }
-  let area=document.getElementById('areaJogo');
-  let c=document.createElement('div'); c.className='item'; c.innerText='✉️';
-  c.style.left=Math.random()*80+'%'; c.style.top=Math.random()*75+'%';
-  c.onclick=()=>{ tocarSom('plim'); pontos1++; document.getElementById('placar').innerText=`Cartinhas: ${pontos1} / 5`; document.getElementById('frase').innerText=`${frases1[pontos1-1]} ${nome}!`; c.remove(); if(pontos1<5) criarCarta(); else setTimeout(()=>{ mostrar('tela3'); iniciarFase2(); },900); };
-  area.appendChild(c);
-  setTimeout(()=>{ if(c.parentNode){ c.style.left=Math.random()*80+'%'; c.style.top=Math.random()*75+'%'; } },1000);
+function draw(){
+ const W=960,H=540;
+ let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#8b80c1');grad.addColorStop(.55,'#efb5ad');grad.addColorStop(1,'#6b8b72');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ if(bg.complete&&bg.naturalWidth){ctx.save();ctx.globalAlpha=.58;ctx.drawImage(bg,0,0,720,1080,0,0,W,H);ctx.restore()}
+ // distant magical glow and drifting stars
+ for(let i=0;i<45;i++){let x=(i*137-cam*.18+3000)%W,y=(i*71)%300;ctx.fillStyle='rgba(255,244,198,'+(0.25+Math.sin(performance.now()/500+i)*.2)+')';ctx.beginPath();ctx.arc(x,y,1.5+(i%3)*.4,0,Math.PI*2);ctx.fill()}
+ ctx.save();ctx.translate(-cam,0);
+ // ground platforms
+ platforms.forEach((p,i)=>{ctx.fillStyle=i%2?'#527c68':'#426d5d';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle='#9ecb8c';ctx.fillRect(p.x,p.y,p.w,9);ctx.fillStyle='#355443';for(let x=p.x+12;x<p.x+p.w;x+=28)ctx.fillRect(x,p.y+18,13,4)});
+ // flowers and decorative mushrooms
+ for(let x=30;x<1900;x+=115){ctx.fillStyle='#f6b6d1';ctx.beginPath();ctx.arc(x,pseudoY(x),5,0,7);ctx.fill();ctx.fillStyle='#ffe39c';ctx.beginPath();ctx.arc(x,pseudoY(x),2,0,7);ctx.fill()}
+ // collectibles
+ stars.forEach(s=>{if(s.got)return;let pulse=1+Math.sin(performance.now()/180+s.x)*.12;ctx.save();ctx.translate(s.x,s.y);ctx.scale(pulse,pulse);ctx.shadowColor='#fff0a1';ctx.shadowBlur=18;ctx.fillStyle='#ffe17a';ctx.beginPath();for(let k=0;k<10;k++){let r=k%2?8:19,a=-Math.PI/2+k*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore()});
+ // portal
+ ctx.save();ctx.translate(portalX,395);ctx.shadowColor='#ffe69a';ctx.shadowBlur=28;ctx.strokeStyle='#ffd77c';ctx.lineWidth=12;ctx.beginPath();ctx.ellipse(0,0,42,64,0,Math.PI,Math.PI*2);ctx.lineTo(42,60);ctx.stroke();ctx.fillStyle='#fff2b4';ctx.globalAlpha=.35;ctx.beginPath();ctx.ellipse(0,0,32,56,0,Math.PI,Math.PI*2);ctx.fill();ctx.restore();
+ // player sprite
+ let spr=sprites[charIndex][player.ground?'idle':'jump'];if(spr.complete&&spr.naturalWidth){ctx.save();if(player.face<0){ctx.translate(player.x+player.w,player.y);ctx.scale(-1,1);ctx.drawImage(spr,0,0,player.w,player.h)}else ctx.drawImage(spr,player.x,player.y,player.w,player.h);ctx.restore()}else{ctx.fillStyle='#39264e';ctx.fillRect(player.x+15,player.y+12,40,70)}
+ ctx.restore();
+ // top location strip
+ ctx.fillStyle='#20183a99';ctx.fillRect(18,16,300,34);ctx.fillStyle='#fff4d6';ctx.font='16px Georgia';ctx.fillText('✦ '+levels[current].name,30,39);
 }
-let yJog=50;
-function iniciarFase2(){
-  let area=document.getElementById('areaJogo2');
-  document.getElementById('imgJogador').src=arquivoAtual;
-  let mover=(y)=>{ yJog=Math.max(5,Math.min(90,y)); document.getElementById('jogador').style.top=yJog+'%'; };
-  area.addEventListener('touchmove', e=>{ let r=area.getBoundingClientRect(); mover((e.touches[0].clientY-r.top)/r.height*100); });
-  area.addEventListener('mousemove', e=>{ let r=area.getBoundingClientRect(); mover((e.clientY-r.top)/r.height*100); });
-  criarPomo();
+function pseudoY(x){return 450+Math.sin(x*.07)*7}
+function showQuiz(){
+ const q=levels[current];$('quizTitle').textContent='O enigma da fase '+(current+1);$('quizQuestion').textContent=q.q;$('quizFeedback').textContent='';$('quizContinue').style.display='none';$('quizAnswers').innerHTML='';
+ q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=(i+1)+'. '+a;b.onclick=()=>{document.querySelectorAll('.answer').forEach(x=>x.disabled=true);if(i===q.c){$('quizFeedback').textContent='Resposta correta! '+q.tip;$('quizFeedback').style.color='#32815a';$('quizContinue').style.display='inline-block';sound(920,.2)}else{$('quizFeedback').textContent='Quase! Tente novamente. Leia com atenção.';$('quizFeedback').style.color='#b24e68';setTimeout(()=>{document.querySelectorAll('.answer').forEach(x=>x.disabled=false);$('quizFeedback').textContent=''},1100);sound(180,.18,'triangle')}};$('quizAnswers').appendChild(b)});
+ $('quizModal').classList.add('show');
 }
-function criarPomo(){
-  if(pontos2>=3){ setTimeout(()=>{ mostrar('tela4'); iniciarMemoria(); },800); return; }
-  let area=document.getElementById('areaJogo2');
-  let p=document.createElement('div'); p.className='item'; p.innerText='🟡'; p.style.left='90%'; p.style.top=Math.random()*80+'%'; area.appendChild(p);
-  let x=90;
-  let inter=setInterval(()=>{
-    x-=1.2; p.style.left=x+'%';
-    let topPomo=parseFloat(p.style.top);
-    if(x<18 && Math.abs(yJog-topPomo)<15){
-      clearInterval(inter); p.remove(); pontos2++; tocarSom('pomo');
-      document.getElementById('placar2').innerText=`Pomo de Ouro: ${pontos2} / 3`;
-      document.getElementById('frase2').innerText=`${frases2[pontos2-1]} ${nome}!`;
-      if(pontos2<3) criarPomo(); else setTimeout(()=>{ mostrar('tela4'); iniciarMemoria(); },900);
-    }
-    if(x<0){ clearInterval(inter); p.remove(); criarPomo(); }
-  },30);
-}
-function iniciarMemoria(){
-  let simbolos=['🦉','🦉','🪄','🪄','🟡','🟡']; simbolos.sort(()=>Math.random()-0.5);
-  let mem=document.getElementById('memoria'); mem.innerHTML=''; let primeira=null, travado=false;
-  simbolos.forEach(sim=>{
-    let d=document.createElement('div'); d.className='cartaMem'; d.innerText='⭐'; d.dataset.sim=sim;
-    d.onclick=()=>{
-      if(travado || d.classList.contains('virada')) return;
-      d.classList.add('virada'); d.innerText=sim;
-      if(!primeira){ primeira=d; }
-      else{
-        if(primeira.dataset.sim===d.dataset.sim){
-          tocarSom('plim'); pares++; document.getElementById('frase3').innerText=`Acertou, ${nome}! Muito bem!`; primeira=null;
-          if(pares===3){ setTimeout(()=>{ document.getElementById('tituloFinal').innerText=`PARABÉNS, ${nome.toUpperCase()}!`; document.getElementById('textoFinal').innerText=`Você completou com ${pers}!`; document.getElementById('imgFinal').src=arquivoAtual; mostrar('tela5'); },800); }
-        } else { travado=true; setTimeout(()=>{ primeira.classList.remove('virada'); primeira.innerText='⭐'; d.classList.remove('virada'); d.innerText='⭐'; primeira=null; travado=false; },900); }
-      }
-    };
-    mem.appendChild(d);
-  });
-}
+$('quizContinue').onclick=()=>{ $('quizModal').classList.remove('show');if(!completed.includes(current))completed.push(current);unlocked=Math.max(unlocked,Math.min(7,current+2));save();$('levelWinTitle').textContent=current===6?'O reino está salvo!':'Estrela recuperada!';$('levelWinText').textContent='Você venceu '+levels[current].name+' e conquistou '+levelStarCount+' estrela(s) nesta fase.';$('nextLevelBtn').textContent=current===6?'Receber certificado':'Próxima fase';$('levelModal').classList.add('show');sound(740,.3)};
+function certificate(){stopGame();$('certName').textContent=playerName;$('certDate').textContent='Concluído em '+new Date().toLocaleDateString('pt-BR');show('printCert');}
+document.querySelectorAll('.touch-btn').forEach(b=>{let k=b.dataset.key;const on=e=>{e.preventDefault();touch[k]=true};const off=e=>{e.preventDefault();touch[k]=false};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off))});
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true});window.addEventListener('keyup',e=>keys[e.code]=false);window.addEventListener('blur',()=>{keys={};touch={}});
+if(saved.name){$('playerName').value=saved.name;charIndex=Math.max(0,Math.min(3,saved.char||0));document.querySelectorAll('.character').forEach(b=>b.classList.toggle('selected',+b.dataset.char===charIndex))}
+})();
 </script>
 </body>
 </html>
