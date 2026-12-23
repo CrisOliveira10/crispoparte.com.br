@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#241a48">
+<meta name="theme-color" content="#3c285e">
 <meta name="description" content="O Reino Mágico — Duas grandes aventuras interativas.">
 <title>O Reino Mágico — Duas grandes aventuras</title>
 <style>
@@ -52,21 +52,34 @@ h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-align:center;color:#fff3d
 .stage-node.current{outline:5px solid #fff6a955;animation:pulse 1.8s infinite}
 @keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 0 10px #ffe8a522,0 5px 0 #211435}}
 .map-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#f6dfed;font:13px Arial,sans-serif}
-#gameScreen{padding:12px;align-items:center}
-.game-shell{width:min(1100px,100%);position:relative;z-index:1}
-.game-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.game-title{font-size:18px;color:#ffe8b4}
-.hud{display:flex;gap:8px;align-items:center;font:13px Arial,sans-serif}
-.hud-pill{background:#21183ddd;border:1px solid #ffffff45;border-radius:99px;padding:8px 12px}
+
+/* TELA DO JOGO (Desktop + Mobile Ampliado) */
+#gameScreen{padding:14px;align-items:center;background:#3f2d5e}
+.game-shell{width:min(1040px,100%);position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.game-banner{background:linear-gradient(180deg,#f9f0d9,#efe0be);color:#35244d;border:2px solid #dfc58f;border-radius:18px;padding:8px 16px;text-align:center;box-shadow:0 4px 12px #160e2a44}
+.game-banner small{display:block;font:700 11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#785b8c}
+.game-banner strong{display:block;font:700 20px Georgia,serif;color:#2e1f45;margin-top:2px}
+.game-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hud-group{display:flex;align-items:center;gap:8px}
+.pill-btn{border:none;background:#fff;color:#32224a;font:700 14px Arial,sans-serif;padding:9px 18px;border-radius:999px;box-shadow:0 3px 8px #150e2b44}
+.pill-btn.icon{width:42px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;font-size:17px}
+.pill-score{background:linear-gradient(180deg,#fff3c4,#f6d36b);color:#462e10;font:700 14px Arial,sans-serif;padding:9px 15px;border-radius:999px;box-shadow:0 3px 8px #150e2b44;white-space:nowrap}
+.pill-hoops{background:#21183ddd;color:#ffe9a8;border:1px solid #ffd98288;font:700 13px Arial,sans-serif;padding:8px 13px;border-radius:999px;display:none}
+.pill-hoops.show{display:inline-flex;align-items:center}
+
 .game-frame{position:relative;border:2px solid #f7d48c;border-radius:18px;overflow:hidden;background:#42356a;box-shadow:0 18px 60px #08051699;touch-action:none}
 .game-frame canvas{width:100%;height:auto;display:block;aspect-ratio:16/9;touch-action:none}
-.game-hint{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#e9d8ed;font:12px Arial,sans-serif;margin:9px 4px}
-.touch-controls{display:none;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;user-select:none}
-.touch-group{display:flex;gap:10px}
-.touch-btn{width:62px;height:58px;border-radius:17px;border:1px solid #ffe3a7;background:#342552dd;color:#fff;font:24px Arial,sans-serif;box-shadow:0 4px 0 #17112b;touch-action:none}
-.touch-btn.jump{width:110px;background:#a45e9b;font-size:14px;font-weight:bold}
-.touch-btn:active{transform:translateY(3px);box-shadow:none}
-#fullscreenBtn{padding:7px 12px}
+.mission-pill{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;background:#fff8e8ee;color:#35244d;font:700 13px Arial,sans-serif;padding:7px 16px;border-radius:999px;border:1px solid #e6cda0;box-shadow:0 4px 12px #130c2944;max-width:92%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.desktop-hint{text-align:center;color:#e9d8ed;font:12px Arial,sans-serif;margin:2px 0 0}
+
+/* Controles touch circulares estilo referência */
+.touch-controls{display:none;justify-content:space-between;align-items:center;gap:12px;padding:8px 4px 4px;user-select:none}
+.touch-group{display:flex;gap:12px}
+.touch-btn{width:62px;height:62px;border-radius:50%;border:2px solid #e9d7ff;background:radial-gradient(circle at 35% 30%,#a95de0,#6f34a8);color:#fff;font:700 22px Arial,sans-serif;box-shadow:0 5px 0 #321852,0 8px 16px #11092466;touch-action:none;display:flex;align-items:center;justify-content:center}
+.touch-btn.text-btn{font-size:13px;letter-spacing:.01em}
+.touch-btn.jump{background:radial-gradient(circle at 35% 30%,#f5c55a,#cf8d2a);border-color:#fff2c2;color:#382008;box-shadow:0 5px 0 #704710,0 8px 16px #11092466}
+.touch-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #261240}
+
 .modal{position:absolute;z-index:5;inset:0;background:#140f2bd9;display:none;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
 .quiz-card{width:min(520px,100%);background:#fff8e9;color:#2c2145;border-radius:22px;padding:24px;box-shadow:0 18px 70px #080516aa;text-align:center}
@@ -85,7 +98,9 @@ h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-align:center;color:#fff3d
 .cert-name{font-size:32px;color:#a25d79;border-bottom:1px solid #c99b55;display:inline-block;padding:8px 24px;margin:10px}
 .cert-seal{font-size:38px;color:#b77d42}
 .cert-actions{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-@media(max-width:650px){
+
+/* MOBILE VERTICAL: JOGO AMPLIADO EM TELA CHEIA */
+@media(max-width:768px){
  .screen{padding:12px}
  .panel{padding:20px 15px;border-radius:20px}
  .character-grid{grid-template-columns:repeat(2,1fr);gap:8px}
@@ -93,22 +108,23 @@ h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-align:center;color:#fff3d
  .map-art{min-height:300px}
  .stage-node{width:60px;height:60px;font-size:20px}
  .stage-node small{font-size:11px;top:68px}
- .game-hint .desktop-hint{display:none}
- #gameScreen{padding:10px;min-height:100svh;align-items:flex-start}
- .game-shell{width:100%;max-width:100%;margin:auto}
- .game-top{align-items:flex-start}
- .game-title{max-width:100%;font-size:14px}
- .hud{flex-wrap:wrap;justify-content:flex-end;gap:5px}
- .hud-pill{padding:6px 8px;font-size:11px}
- #soundBtn,#fullscreenBtn,#mapBtn{font-size:11px!important;padding:6px 9px!important}
- .game-frame{width:100%;border-radius:12px}
- .touch-controls{display:flex;position:relative;margin-top:14px;gap:12px}
- .touch-btn{width:58px;height:54px;font-size:22px}
- .touch-btn.jump{width:104px;font-size:13px}
- .game-hint{font-size:11px;line-height:1.4}
+
+ #gameScreen{padding:8px 8px 12px;height:100dvh;min-height:100dvh;align-items:stretch}
+ .game-shell{width:100%;height:100%;gap:8px}
+ .game-banner{padding:7px 12px;border-radius:14px}
+ .game-banner strong{font-size:17px}
+ .pill-btn{padding:8px 14px;font-size:13px}
+ .pill-btn.icon{width:38px;height:36px}
+ .pill-score{padding:8px 12px;font-size:13px}
+ .pill-hoops{padding:7px 10px;font-size:12px}
+ .game-frame{flex:1;min-height:0;border-radius:16px;border-width:1.5px;display:flex}
+ .game-frame canvas{width:100%;height:100%;aspect-ratio:auto}
+ .mission-pill{font-size:12px;padding:6px 12px;top:8px}
+ .desktop-hint{display:none}
+ .touch-controls{display:flex;padding:4px 2px 2px}
+ .touch-btn{width:60px;height:60px}
 }
-@media(min-width:651px) and (max-width:899px){.touch-controls{display:flex}}
-@media(min-width:900px){.touch-controls{display:none}}
+@media(min-width:769px) and (max-width:960px){.touch-controls{display:flex}}
 @media print{
  body{background:white!important}
  .screen,.game-shell,.modal,.cert-actions{display:none!important}
@@ -160,17 +176,23 @@ h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-align:center;color:#fff3d
 
 <section id="gameScreen" class="screen">
  <div class="game-shell">
-  <div class="game-top">
-   <div class="game-title" id="levelTitle">Fase 1 — O Jardim dos Começos</div>
-   <div class="hud">
-    <span class="hud-pill">⭐ <b id="starCount">0</b></span>
-    <span class="hud-pill">✦ <b id="totalStars">0</b></span>
-    <button type="button" class="btn secondary" id="soundBtn" style="padding:7px 12px">♫ Som</button>
-    <button type="button" class="btn secondary" id="fullscreenBtn" style="padding:7px 12px">⛶ Tela</button>
-    <button type="button" class="btn secondary" id="mapBtn" style="padding:7px 12px">Mapa</button>
+  <div class="game-banner">
+   <small id="levelNumber">FASE 1</small>
+   <strong id="levelTitle">O Jardim dos Começos</strong>
+  </div>
+  <div class="game-bar">
+   <div class="hud-group">
+    <button type="button" class="pill-btn" id="mapBtn">Mapa</button>
+    <span class="pill-hoops" id="hoopsPill">Arcos: <b id="hoopCount">0</b>/4</span>
+   </div>
+   <div class="hud-group">
+    <span class="pill-score">✨ <b id="starCount">0</b> / <b id="starGoal">7</b></span>
+    <button type="button" class="pill-btn icon" id="fullscreenBtn" aria-label="Tela cheia">⛶</button>
+    <button type="button" class="pill-btn icon" id="soundBtn" aria-label="Alternar som">🔊</button>
    </div>
   </div>
-  <div class="game-frame">
+  <div class="game-frame" id="gameFrame">
+   <div class="mission-pill" id="gameObjective">Colete estrelas e encontre o portal dourado!</div>
    <canvas id="gameCanvas" width="960" height="540" aria-label="Jogo de plataforma"></canvas>
    <div class="modal" id="quizModal">
     <div class="quiz-card">
@@ -192,17 +214,15 @@ h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-align:center;color:#fff3d
     </div>
    </div>
   </div>
-  <div class="game-hint">
-   <span class="desktop-hint" id="controlHint">← → ou A/D para andar · Shift para correr · Espaço / ↑ para pular</span>
-   <span id="gameObjective">Encontre o portal dourado!</span>
-  </div>
+  <div class="desktop-hint" id="controlHint">← → ou A/D para andar · Shift para correr · Espaço / ↑ para pular</div>
   <div class="touch-controls">
    <div class="touch-group">
     <button type="button" class="touch-btn" data-key="left" aria-label="Mover para a esquerda">◀</button>
     <button type="button" class="touch-btn" data-key="right" aria-label="Mover para a direita">▶</button>
    </div>
    <div class="touch-group">
-    <button type="button" class="touch-btn jump" data-key="jump" aria-label="Pular ou voar">PULAR / VOAR</button>
+    <button type="button" class="touch-btn text-btn" data-key="run" id="runBtn" aria-label="Correr">Correr</button>
+    <button type="button" class="touch-btn text-btn jump" data-key="jump" id="jumpBtn" aria-label="Pular ou voar">Pular</button>
    </div>
   </div>
  </div>
@@ -236,8 +256,8 @@ const chars=[
  {name:'Luna',idle:'feiticeira-luna.png',jump:'luna-voadora.png'}
 ];
 const levels=[
- {name:'O Jardim dos Começos',kind:'ground',q:'Quantas patas tem uma aranha?',a:['6 patas','8 patas','10 patas'],c:1,tip:'As aranhas têm oito patas!'},
- {name:'O Voo dos Magos',kind:'flight'}
+ {name:'O Jardim dos Começos',kind:'ground',goal:7,q:'Quantas patas tem uma aranha?',a:['6 patas','8 patas','10 patas'],c:1,tip:'As aranhas têm oito patas!'},
+ {name:'O Voo dos Magos',kind:'flight',goal:8}
 ];
 const stageNames=levels.map(x=>x.name);
 let saved={};
@@ -251,6 +271,19 @@ const pigeonSprite=new Image();let pigeonSpriteReady=false,pigeonTriedPng=false;
 pigeonSprite.onload=()=>{pigeonSpriteReady=true};
 pigeonSprite.onerror=()=>{pigeonSpriteReady=false;if(!pigeonTriedPng){pigeonTriedPng=true;pigeonSprite.src='assets/pombo.png'}};
 pigeonSprite.src='assets/pombo.gif';
+
+function resizeCanvas(){
+ const frame=$('gameFrame');
+ if(window.innerWidth<=768&&frame.clientHeight>0){
+  const ratio=frame.clientWidth/frame.clientHeight;
+  canvas.height=540;
+  canvas.width=Math.max(360,Math.min(960,Math.round(540*ratio)));
+ }else{
+  canvas.width=960;
+  canvas.height=540;
+ }
+}
+window.addEventListener('resize',()=>{if(gameActive)resizeCanvas()});
 
 function save(){try{localStorage.setItem('reinoSeteEstrelas',JSON.stringify({name:playerName,char:charIndex,unlocked,completed,total}))}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
@@ -297,7 +330,7 @@ function renderMap(){
 $('resetBtn').onclick=()=>{if(confirm('Deseja apagar o progresso desta aventura neste dispositivo?')){unlocked=1;completed=[];total=0;save();renderMap()}};
 $('mapBtn').onclick=()=>{stopGame();renderMap();show('mapScreen')};
 $('certBackBtn').onclick=()=>{renderMap();show('mapScreen')};
-$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫ Som':'♫ Som off';if(soundOn)sound()};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';if(soundOn)sound()};
 $('backMapBtn').onclick=()=>{stopGame();$('levelModal').classList.remove('show');renderMap();show('mapScreen')};
 $('nextLevelBtn').onclick=()=>{$('levelModal').classList.remove('show');if(current===0)startLevel(1);else certificate()};
 $('fullscreenBtn').onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}catch(e){}};
@@ -310,31 +343,40 @@ function startLevel(i){
   [[220,405],[500,350],[800,295],[1090,365],[1400,305],[1690,405],[1770,405]].forEach((p,j)=>stars.push({x:p[0],y:p[1],got:false,phase:j}));
   player={x:55,y:368,vx:0,vy:0,w:72,h:92,ground:false,face:1,run:0};
   $('controlHint').textContent='← → ou A/D para andar · Shift para correr · Espaço / ↑ para pular';
-  $('gameObjective').textContent='Colete estrelas e encontre o portal dourado.';
+  $('gameObjective').textContent='Colete as estrelas e encontre o portal dourado!';
+  $('hoopsPill').classList.remove('show');
+  $('runBtn').style.display='flex';
+  $('jumpBtn').textContent='Pular';
  }else{
   portalX=1900;platforms=[];
   [[230,260],[430,165],[650,310],[870,190],[1100,280],[1320,150],[1540,270],[1760,180]].forEach((p,j)=>pigeons.push({x:p[0],y:p[1],got:false,phase:j}));
   [[340,255],[760,220],[1190,210],[1600,205]].forEach((p,j)=>hoops.push({x:p[0],y:p[1],passed:false,phase:j}));
   player={x:55,y:245,vx:0,vy:0,w:88,h:78,ground:false,face:1,run:0};
-  $('controlHint').textContent='← → para avançar · ↑ / Espaço / PULAR para subir · solte para planar';
-  $('gameObjective').textContent='Atravesse os 4 arcos dourados e recolha os 8 pombos de ouro!';
+  $('controlHint').textContent='← → para avançar · ↑ / Espaço / Voar para subir · solte para planar';
+  $('gameObjective').textContent='Atravesse os 4 arcos dourados e recolha os 8 pombos!';
+  $('hoopsPill').classList.add('show');
+  $('hoopCount').textContent='0';
+  $('runBtn').style.display='none';
+  $('jumpBtn').textContent='Voar';
  }
- $('levelTitle').textContent='Fase '+(i+1)+' — '+levels[i].name;
+ $('levelNumber').textContent='FASE '+(i+1);
+ $('levelTitle').textContent=levels[i].name;
  $('starCount').textContent='0';
- $('totalStars').textContent=total;
+ $('starGoal').textContent=levels[i].goal;
  $('quizModal').classList.remove('show');
  $('levelModal').classList.remove('show');
  gameActive=true;show('gameScreen');
- cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);
+ requestAnimationFrame(()=>{resizeCanvas();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)});
 }
 
 function stopGame(){gameActive=false;cancelAnimationFrame(raf);keys={};touch={}}
 function loop(t){if(!gameActive)return;let dt=Math.min((t-last)/16.67,2);last=t;update(dt);draw();raf=requestAnimationFrame(loop)}
 
 function update(dt){
- const left=keys.ArrowLeft||keys.KeyA||touch.left,right=keys.ArrowRight||keys.KeyD||touch.right,jump=keys.Space||keys.ArrowUp||keys.KeyW||touch.jump;
+ const left=keys.ArrowLeft||keys.KeyA||touch.left,right=keys.ArrowRight||keys.KeyD||touch.right,jump=keys.Space||keys.ArrowUp||keys.KeyW||touch.jump,run=keys.ShiftLeft||keys.ShiftRight||touch.run;
+ const worldW=current===0?1920:2020;
  if(current===0){
-  let speed=(keys.ShiftLeft||keys.ShiftRight)?6.2:4.1;
+  let speed=run?6.2:4.1;
   player.vx=left?-speed:right?speed:0;
   if(player.vx)player.face=player.vx>0?1:-1;
   player.x=Math.max(0,Math.min(1825,player.x+player.vx*dt));
@@ -347,7 +389,7 @@ function update(dt){
   if(jump&&player.ground){player.vy=-12.5;player.ground=false;sound(430,.09,'triangle')}
   stars.forEach(s=>{
    if(!s.got&&Math.abs((player.x+player.w/2)-s.x)<45&&Math.abs((player.y+player.h/2)-s.y)<48){
-    s.got=true;levelStarCount++;total++;$('starCount').textContent=levelStarCount;$('totalStars').textContent=total;sound(820,.15,'sine');save();
+    s.got=true;levelStarCount++;total++;$('starCount').textContent=levelStarCount;sound(820,.15,'sine');save();
    }
   });
   if(player.x>portalX-45){gameActive=false;showQuiz()}
@@ -361,18 +403,18 @@ function update(dt){
   player.y=Math.max(55,Math.min(440,player.y+player.vy*dt));
   pigeons.forEach(b=>{
    if(!b.got&&Math.hypot(player.x+player.w/2-b.x,player.y+player.h/2-b.y)<58){
-    b.got=true;levelStarCount++;total++;$('starCount').textContent=levelStarCount;$('totalStars').textContent=total;sound(980,.16,'sine');save();
+    b.got=true;levelStarCount++;total++;$('starCount').textContent=levelStarCount;sound(980,.16,'sine');save();
    }
   });
   hoops.forEach(h=>{
    if(!h.passed&&Math.abs(player.x+player.w/2-h.x)<26&&Math.abs(player.y+player.h/2-h.y)<65){
-    h.passed=true;flightPassed++;sound(700,.12,'triangle');
+    h.passed=true;flightPassed++;$('hoopCount').textContent=flightPassed;sound(700,.12,'triangle');
    }
   });
   if(player.x>portalX-30){gameActive=false;completeFlight()}
  }
  player.run+=Math.abs(player.vx)*.04*dt;
- cam=Math.max(0,Math.min(current===0?960:1050,player.x-300));
+ cam=Math.max(0,Math.min(Math.max(0,worldW-canvas.width),player.x-canvas.width*.35));
 }
 
 function drawCover(img,W,H){
@@ -395,13 +437,13 @@ function drawSpriteContain(spr,x,y,w,h,face){
 }
 
 function draw(){
- const W=960,H=540;let t=performance.now();
+ const W=canvas.width,H=canvas.height;let t=performance.now();
  let grad=ctx.createLinearGradient(0,0,0,H);
  grad.addColorStop(0,current===1?'#6e8bd4':'#8b80c1');
  grad.addColorStop(.55,current===1?'#f5c4d0':'#efb5ad');
  grad.addColorStop(1,current===1?'#f5dca2':'#6b8b72');
  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- if(bg.complete&&bg.naturalWidth){ctx.save();ctx.globalAlpha=current===1?.72:.58;drawCover(bg,W,H);ctx.restore()}
+ if(bg.complete&&bg.naturalWidth){ctx.save();ctx.globalAlpha=current===1?.78:.64;drawCover(bg,W,H);ctx.restore()}
  for(let i=0;i<45;i++){
   let x=(i*137-cam*.18+3000)%W,y=(i*71)%300;
   ctx.fillStyle='rgba(255,244,198,'+(0.25+Math.sin(t/500+i)*.2)+')';
@@ -454,12 +496,6 @@ function draw(){
  if(spr.complete&&spr.naturalWidth)drawSpriteContain(spr,player.x,player.y,player.w,player.h,player.face);
  else{ctx.fillStyle='#39264e';ctx.fillRect(player.x+15,player.y+12,40,70)}
  ctx.restore();
- ctx.fillStyle='#20183a99';ctx.fillRect(18,16,360,34);
- ctx.fillStyle='#fff4d6';ctx.font='16px Georgia';ctx.fillText('✦ '+levels[current].name,30,39);
- if(current===1){
-  ctx.fillStyle='#20183a99';ctx.fillRect(18,56,230,30);
-  ctx.fillStyle='#fff2b2';ctx.font='bold 15px Georgia';ctx.fillText('Arcos atravessados: '+flightPassed+'/4',30,76);
- }
 }
 
 function pseudoY(x){return 450+Math.sin(x*.07)*7}
