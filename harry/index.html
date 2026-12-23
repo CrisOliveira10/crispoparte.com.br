@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aventura Mágica</title>
+<style>
+  *{box-sizing:border-box; touch-action:none;}
+  body{margin:0; font-family:Arial,sans-serif; background:#1a0a2e; color:white; text-align:center; overflow:hidden; height:100vh;}
+  .tela{display:none; padding:15px; height:100vh; flex-direction:column; justify-content:center; align-items:center;}
+  .tela.ativa{display:flex;}
+  h1{color:#FFD700; font-size:26px; margin:5px;}
+  .grade{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .card{background:white; border-radius:18px; padding:8px; width:78px; cursor:pointer; border:4px solid transparent;}
+  .card img{width:100%; height:95px; object-fit:contain; border-radius:12px;}
+  .card span{color:#1a0a2e; font-weight:bold; font-size:13px;}
+  .card.selecionado{border-color:#FFD700; transform:scale(1.08);}
+  input{padding:14px; font-size:18px; border-radius:12px; border:3px solid #FFD700; width:85%; max-width:300px; text-align:center; margin:12px 0;}
+  button{background:#FFD700; color:#1a0a2e; border:none; padding:16px 30px; font-size:19px; font-weight:bold; border-radius:30px; cursor:pointer;}
+  #areaJogo{position:relative; width:100%; height:55vh; background:linear-gradient(#2a1a4a,#4a2a7a); border-radius:20px; overflow:hidden; border:3px solid #FFD700;}
+  .item{position:absolute; font-size:48px;}
+  #placar{font-weight:bold; color:#FFD700; font-size:20px; margin:10px;}
+  #frase{color:#7CFFB2; font-weight:bold; min-height:40px;}
+  #jogador{width:75px; height:110px; position:absolute; left:20px; top:50%; transform:translateY(-50%); background:white; border-radius:15px; border:2px solid white; overflow:hidden;}
+  #jogador img{width:100%; height:100%; object-fit:contain;}
+  .memoria{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; width:90%; max-width:320px;}
+  .cartaMem{aspect-ratio:1; background:#FFD700; border-radius:15px; font-size:38px; display:flex; align-items:center; justify-content:center; cursor:pointer;}
+  .cartaMem.virada{background:white;}
+</style>
+</head>
+<body>
+
+<div id="tela1" class="tela ativa">
+  <div style="font-size:40px;">⚡🧹✨</div>
+  <h1>AVENTURA MÁGICA</h1>
+  <p>Olha seus amigos! Escolha um:</p>
+  <div class="grade">
+    <div class="card selecionado" data-pers="Harry" data-arquivo="harry.png" onclick="escolher(this)"><img src="harry.png" onerror="this.style.display='none'"><br><span>Harry</span></div>
+    <div class="card" data-pers="Hermione" data-arquivo="hermione.png" onclick="escolher(this)"><img src="hermione.png" onerror="this.style.display='none'"><br><span>Hermione</span></div>
+    <div class="card" data-pers="Rony" data-arquivo="rony.png" onclick="escolher(this)"><img src="rony.png" onerror="this.style.display='none'"><br><span>Rony</span></div>
+    <div class="card" data-pers="Luna" data-arquivo="luna.png" onclick="escolher(this)"><img src="luna.png" onerror="this.style.display='none'"><br><span>Luna</span></div>
+  </div>
+  <input id="nome" placeholder="Digite seu nome aqui...">
+  <button onclick="comecar()">COMEÇAR A AVENTURA ▶</button>
+</div>
+
+<div id="tela2" class="tela">
+  <h2>FASE 1 - PEGUE AS CARTINHAS ✉️</h2>
+  <div id="placar">Cartinhas: 0 / 5</div>
+  <div id="areaJogo"></div>
+  <div id="frase">Toque nas cartinhas voando!</div>
+</div>
+
+<div id="tela3" class="tela">
+  <h2>FASE 2 - VOO NA VASSOURA 🧹</h2>
+  <div id="placar2">Pomo de Ouro: 0 / 3</div>
+  <div id="areaJogo2" style="position:relative; width:100%; height:55vh; background:linear-gradient(#87CEEB,#1a0a2e); border-radius:20px; overflow:hidden; border:3px solid #FFD700;">
+    <div id="jogador"><img id="imgJogador" src="harry.png"></div>
+  </div>
+  <div id="frase2">Deslize o dedo pra CIMA e pra BAIXO!</div>
+</div>
+
+<div id="tela4" class="tela">
+  <h2>FASE 3 - JOGO DA MEMÓRIA 🧠</h2>
+  <div class="memoria" id="memoria"></div>
+  <div id="frase3">Toque nas cartas para virar!</div>
+</div>
+
+<div id="tela5" class="tela">
+  <div style="font-size:50px;">🎉🏆✨</div>
+  <h1 id="tituloFinal">PARABÉNS!</h1>
+  <p id="textoFinal"></p>
+  <img id="imgFinal" src="harry.png" style="width:120px; background:white; border-radius:20px; padding:5px;">
+  <button onclick="location.reload()">JOGAR DE NOVO 🔄</button>
+</div>
+
+<script>
+let nome="", pers="Harry", arquivoAtual="harry.png", pontos1=0, pontos2=0, pares=0;
+let frases1=["Muito bem!","Você é demais!","Isso mesmo!","Uau! Que rápido!","Hogwarts te espera!"];
+let frases2=["Uau! Você pegou!","Que voo lindo!","Você é uma ótima apanhadora!"];
+let audioCtx=null;
+function tocarSom(tipo){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    let o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = tipo==='plim'?880 : tipo==='pomo'?1200 : 660;
+    o.start(); o.stop(audioCtx.currentTime+0.25);
+  }catch(e){}
+}
+function escolher(el){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('selecionado'));
+  el.classList.add('selecionado');
+  pers=el.dataset.pers; arquivoAtual=el.dataset.arquivo;
+  document.getElementById('imgJogador').src=arquivoAtual;
+  document.getElementById('imgFinal').src=arquivoAtual;
+}
+function mostrar(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa')); document.getElementById(id).classList.add('ativa'); }
+function comecar(){
+  nome=document.getElementById('nome').value.trim() || "Pequeno Bruxo";
+  mostrar('tela2'); criarCarta();
+}
+function criarCarta(){
+  if(pontos1>=5){ setTimeout(()=>{ mostrar('tela3'); iniciarFase2(); },800); return; }
+  let area=document.getElementById('areaJogo');
+  let c=document.createElement('div'); c.className='item'; c.innerText='✉️';
+  c.style.left=Math.random()*80+'%'; c.style.top=Math.random()*75+'%';
+  c.onclick=()=>{ tocarSom('plim'); pontos1++; document.getElementById('placar').innerText=`Cartinhas: ${pontos1} / 5`; document.getElementById('frase').innerText=`${frases1[pontos1-1]} ${nome}!`; c.remove(); if(pontos1<5) criarCarta(); else setTimeout(()=>{ mostrar('tela3'); iniciarFase2(); },900); };
+  area.appendChild(c);
+  setTimeout(()=>{ if(c.parentNode){ c.style.left=Math.random()*80+'%'; c.style.top=Math.random()*75+'%'; } },1000);
+}
+let yJog=50;
+function iniciarFase2(){
+  let area=document.getElementById('areaJogo2');
+  document.getElementById('imgJogador').src=arquivoAtual;
+  let mover=(y)=>{ yJog=Math.max(5,Math.min(90,y)); document.getElementById('jogador').style.top=yJog+'%'; };
+  area.addEventListener('touchmove', e=>{ let r=area.getBoundingClientRect(); mover((e.touches[0].clientY-r.top)/r.height*100); });
+  area.addEventListener('mousemove', e=>{ let r=area.getBoundingClientRect(); mover((e.clientY-r.top)/r.height*100); });
+  criarPomo();
+}
+function criarPomo(){
+  if(pontos2>=3){ setTimeout(()=>{ mostrar('tela4'); iniciarMemoria(); },800); return; }
+  let area=document.getElementById('areaJogo2');
+  let p=document.createElement('div'); p.className='item'; p.innerText='🟡'; p.style.left='90%'; p.style.top=Math.random()*80+'%'; area.appendChild(p);
+  let x=90;
+  let inter=setInterval(()=>{
+    x-=1.2; p.style.left=x+'%';
+    let topPomo=parseFloat(p.style.top);
+    if(x<18 && Math.abs(yJog-topPomo)<15){
+      clearInterval(inter); p.remove(); pontos2++; tocarSom('pomo');
+      document.getElementById('placar2').innerText=`Pomo de Ouro: ${pontos2} / 3`;
+      document.getElementById('frase2').innerText=`${frases2[pontos2-1]} ${nome}!`;
+      if(pontos2<3) criarPomo(); else setTimeout(()=>{ mostrar('tela4'); iniciarMemoria(); },900);
+    }
+    if(x<0){ clearInterval(inter); p.remove(); criarPomo(); }
+  },30);
+}
+function iniciarMemoria(){
+  let simbolos=['🦉','🦉','🪄','🪄','🟡','🟡']; simbolos.sort(()=>Math.random()-0.5);
+  let mem=document.getElementById('memoria'); mem.innerHTML=''; let primeira=null, travado=false;
+  simbolos.forEach(sim=>{
+    let d=document.createElement('div'); d.className='cartaMem'; d.innerText='⭐'; d.dataset.sim=sim;
+    d.onclick=()=>{
+      if(travado || d.classList.contains('virada')) return;
+      d.classList.add('virada'); d.innerText=sim;
+      if(!primeira){ primeira=d; }
+      else{
+        if(primeira.dataset.sim===d.dataset.sim){
+          tocarSom('plim'); pares++; document.getElementById('frase3').innerText=`Acertou, ${nome}! Muito bem!`; primeira=null;
+          if(pares===3){ setTimeout(()=>{ document.getElementById('tituloFinal').innerText=`PARABÉNS, ${nome.toUpperCase()}!`; document.getElementById('textoFinal').innerText=`Você completou com ${pers}!`; document.getElementById('imgFinal').src=arquivoAtual; mostrar('tela5'); },800); }
+        } else { travado=true; setTimeout(()=>{ primeira.classList.remove('virada'); primeira.innerText='⭐'; d.classList.remove('virada'); d.innerText='⭐'; primeira=null; travado=false; },900); }
+      }
+    };
+    mem.appendChild(d);
+  });
+}
+</script>
+</body>
+</html>
