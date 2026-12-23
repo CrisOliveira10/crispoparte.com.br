@@ -29,21 +29,24 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-a
 #certificate{background:#fff9ec;color:#322449;padding:28px;border:10px double #c99b55;border-radius:12px;text-align:center}.cert-title{font-size:clamp(28px,5vw,48px);color:#704b83}.cert-name{font-size:32px;color:#a25d79;border-bottom:1px solid #c99b55;display:inline-block;padding:8px 24px;margin:10px}.cert-seal{font-size:38px;color:#b77d42}
 @media(max-width:650px){.screen{padding:12px}.panel{padding:20px 15px;border-radius:20px}.character-grid{grid-template-columns:repeat(2,1fr);gap:8px}.character img{height:90px}.map-art{min-height:350px}.map-path{padding:10px 2%}.stage-node{width:54px;height:54px;font-size:19px}.stage-node small{font-size:10px;top:60px}.touch-controls{display:flex}.game-hint .desktop-hint{display:none}.game-title{font-size:15px}.hud-pill{padding:7px 9px;font-size:12px}}
 @media(min-width:900px){.touch-controls{display:none}}
-/* Experiência mobile em paisagem: mantém a área de jogo 16:9 e controles fora do cenário. */
-@media (max-width:900px) and (orientation:landscape){
- #gameScreen{position:fixed;inset:0;width:100vw;height:100svh;min-height:0;padding:5px 9px;overflow:hidden;}
- .game-shell{width:min(100%, calc((100svh - 76px) * 1.7778));max-width:150vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;height:100%;}
- .game-top{margin:0;min-height:28px;flex-wrap:nowrap}.game-title{font-size:clamp(12px,2.1vw,17px);white-space:nowrap}.hud{gap:5px}.hud-pill{padding:5px 8px;font-size:11px}.game-frame{height:100%;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:10px}.game-frame canvas{width:100%;height:100%;max-height:100%;object-fit:contain;aspect-ratio:16/9}
- .game-hint{display:none}.touch-controls{display:flex;margin:0;min-height:39px;align-items:center}.touch-group{gap:8px}.touch-btn{width:54px;height:39px;border-radius:12px;font-size:19px}.touch-btn.jump{width:112px;font-size:13px;font-weight:bold}
- .rotate-notice{display:none!important}
+/* Mobile: jogo permanece utilizável na vertical, com canvas 16:9 e controles abaixo. */
+@media(max-width:650px){
+ #gameScreen{padding:10px;min-height:100svh;align-items:flex-start}
+ .game-shell{width:100%;max-width:100%;margin:auto}
+ .game-top{align-items:flex-start}
+ .game-title{max-width:100%;font-size:14px}
+ .hud{flex-wrap:wrap;justify-content:flex-end;gap:5px}
+ .hud-pill{padding:6px 8px;font-size:11px}
+ #soundBtn,#fullscreenBtn,#mapBtn{font-size:11px!important;padding:6px 9px!important}
+ .game-frame{width:100%;border-radius:12px}
+ .game-frame canvas{width:100%;height:auto;aspect-ratio:16/9}
+ .touch-controls{display:flex;position:relative;margin-top:14px;gap:12px}
+ .touch-group{gap:10px}
+ .touch-btn{width:58px;height:54px;font-size:22px}
+ .touch-btn.jump{width:94px;font-size:13px;font-weight:bold}
+ .game-hint{font-size:11px;line-height:1.4}
 }
-@media (max-width:900px) and (orientation:portrait){
- #gameScreen{padding:0;min-height:100svh}.game-shell{display:none}
- #gameScreen .rotate-notice{position:fixed;inset:0;z-index:20;display:flex!important;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#59417f,#17132d)}
- .rotate-card{max-width:330px}.rotate-icon{font:64px Arial,sans-serif;display:block;margin-bottom:18px;animation:turnPhone 1.8s ease-in-out infinite alternate}
- .rotate-card h2{color:#ffe8b4;font-size:28px}.rotate-card p{font:15px/1.5 Arial,sans-serif;color:#fff0dd}
-}
-@keyframes turnPhone{to{transform:rotate(90deg)}}
+@media(min-width:651px) and (max-width:899px){.touch-controls{display:flex}}
 @media print{body{background:white!important}.screen,.game-shell,.modal{display:none!important}#printCert{display:block!important;position:fixed;inset:0;padding:25px;background:white}}
 #printCert{display:none}
 </style>
@@ -57,10 +60,10 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-a
   <div class="hero-art"><img src="assets/cenario-reino.webp" alt="Reino mágico ao pôr do sol"></div>
   <div class="center"><div class="eyebrow">Quem vai viver esta aventura?</div></div>
   <div class="character-grid" id="characterGrid">
-   <button class="character selected" data-char="0"><img src="assets/personagens/mago-oculos.png"><span>Mago dos Óculos</span></button>
-   <button class="character" data-char="1"><img src="assets/personagens/feiticeira-livros.png"><span>Guardiã dos Livros</span></button>
-   <button class="character" data-char="2"><img src="assets/personagens/bruxo-ruivo.png"><span>Bruxinho Ruivo</span></button>
-   <button class="character" data-char="3"><img src="assets/personagens/feiticeira-luna.png"><span>Exploradora Lunar</span></button>
+   <button class="character selected" data-char="0"><img src="assets/personagens/mago-oculos.png"><span>Harry</span></button>
+   <button class="character" data-char="1"><img src="assets/personagens/feiticeira-livros.png"><span>Hermione</span></button>
+   <button class="character" data-char="2"><img src="assets/personagens/bruxo-ruivo.png"><span>Rony</span></button>
+   <button class="character" data-char="3"><img src="assets/personagens/feiticeira-luna.png"><span>Luna</span></button>
   </div>
   <div class="name-row"><input id="playerName" maxlength="24" placeholder="Nome do(a) aventureiro(a)" aria-label="Nome do aventureiro"></div>
   <div class="center"><button class="btn" id="beginBtn">Começar a aventura ✦</button></div>
@@ -86,7 +89,6 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-a
   <div class="game-hint"><span class="desktop-hint" id="controlHint">← → ou A/D para andar · Shift para correr · Espaço / ↑ para pular</span><span id="gameObjective">Encontre o portal dourado!</span></div>
   <div class="touch-controls"><div class="touch-group"><button class="touch-btn" data-key="left">◀</button><button class="touch-btn" data-key="right">▶</button></div><div class="touch-group"><button class="touch-btn jump" data-key="jump">PULAR / VOAR</button></div></div>
  </div>
- <div class="rotate-notice"><div class="rotate-card"><span class="rotate-icon">▱</span><h2>Vamos jogar de lado?</h2><p>Gire o celular para a horizontal para entrar no Reino Mágico com a tela ampla.</p></div></div>
 </section>
 <div id="printCert" class="screen"><div id="certificate"><div class="cert-seal">✦ ✧ ✦</div><div class="eyebrow" style="color:#a77942">Reino das Sete Estrelas</div><div class="cert-title">Certificado de Aventureiro(a)</div><p>Concedido a</p><div class="cert-name" id="certName"></div><p>Por concluir as duas aventuras, demonstrar coragem e espalhar a magia pelo reino.</p><div style="font-size:18px;margin:25px">🌟 Coragem · Sabedoria · Amizade 🌟</div><p id="certDate"></p></div><div style="text-align:center;margin:18px"><button class="btn" onclick="window.print()">Imprimir / Salvar PDF</button></div></div>
 <script>
@@ -94,10 +96,10 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-a
 'use strict';
 const $=id=>document.getElementById(id);
 const chars=[
- {name:'Mago dos Óculos',idle:'mago-oculos.png',jump:'mago-voador.png'},
- {name:'Guardiã dos Livros',idle:'feiticeira-livros.png',jump:'feiticeira-voadora.png'},
- {name:'Bruxinho Ruivo',idle:'bruxo-ruivo.png',jump:'ruivo-voador.png'},
- {name:'Exploradora Lunar',idle:'feiticeira-luna.png',jump:'luna-voadora.png'}
+ {name:'Harry',idle:'mago-oculos.png',jump:'mago-voador.png'},
+ {name:'Hermione',idle:'feiticeira-livros.png',jump:'feiticeira-voadora.png'},
+ {name:'Rony',idle:'bruxo-ruivo.png',jump:'ruivo-voador.png'},
+ {name:'Luna',idle:'feiticeira-luna.png',jump:'luna-voadora.png'}
 ];
 const levels=[
  {name:'O Jardim dos Começos',kind:'ground',sky:'#f3b8b0',q:'Quantas patas tem uma aranha?',a:['6 patas','8 patas','10 patas'],c:1,tip:'As aranhas têm oito patas!'},
@@ -110,11 +112,14 @@ let current=0,keys={},touch={},player,stars=[],pigeons=[],hoops=[],platforms=[],
 const canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
 const sprites=chars.map(c=>{let idle=new Image(),jump=new Image();idle.src='assets/personagens/'+c.idle;jump.src='assets/personagens/'+c.jump;return{idle,jump}});
 const bg=new Image();bg.src='assets/cenario-reino.webp';
-// Imagem dos pombos: coloque assets/pombo.gif (animado) ou assets/pombo.png (estático).
-// O GIF é priorizado automaticamente; se não existir, usa o PNG.
-const pigeonSprite=new Image();let pigeonSpriteReady=false;
+// Coloque seu arquivo em /assets/pombo.gif (preferencial) ou /assets/pombo.png.
+// Se o GIF não existir ou estiver inválido, o jogo tenta automaticamente o PNG.
+const pigeonSprite=new Image();let pigeonSpriteReady=false,pigeonTriedPng=false;
 pigeonSprite.onload=()=>{pigeonSpriteReady=true};
-pigeonSprite.onerror=()=>{if(!pigeonSprite.dataset.pngFallback){pigeonSprite.dataset.pngFallback='1';pigeonSprite.src='assets/pombo.png'}else{pigeonSpriteReady=false}};
+pigeonSprite.onerror=()=>{
+ pigeonSpriteReady=false;
+ if(!pigeonTriedPng){pigeonTriedPng=true;pigeonSprite.src='assets/pombo.png'}
+};
 pigeonSprite.src='assets/pombo.gif';
 function save(){localStorage.setItem('reinoSeteEstrelas',JSON.stringify({name:playerName,char:charIndex,unlocked,completed,total}));}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
@@ -133,13 +138,8 @@ $('mapBtn').onclick=()=>{stopGame();renderMap();show('mapScreen')};
 $('soundBtn').onclick=()=>{$('soundBtn').textContent=soundOn?'♫ Som off':'♫ Som';soundOn=!soundOn;if(soundOn)sound()};
 $('backMapBtn').onclick=()=>{stopGame();$('levelModal').classList.remove('show');renderMap();show('mapScreen')};
 $('nextLevelBtn').onclick=()=>{ $('levelModal').classList.remove('show');if(current===0)startLevel(1);else certificate()};
-async function requestGameOrientation(){
- try{if(!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();}catch(e){}
- try{if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');}catch(e){}
-}
-$('fullscreenBtn').onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape')}else{await document.exitFullscreen()}}catch(e){/* Alguns navegadores móveis não permitem travar orientação; o aviso de rotação continua ativo. */}};
+$('fullscreenBtn').onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}catch(e){/* Tela cheia opcional; o jogo continua funcionando sem ela. */}};
 function startLevel(i){
- requestGameOrientation();
  current=i;levelStarCount=0;cam=0;keys={};touch={};stars=[];pigeons=[];hoops=[];flightPassed=0;
  if(i===0){
   portalX=1810;platforms=[{x:0,y:460,w:360,h:80},{x:420,y:405,w:240,h:35},{x:720,y:350,w:220,h:35},{x:1010,y:420,w:260,h:35},{x:1330,y:360,w:220,h:35},{x:1610,y:460,w:290,h:80}];
